@@ -7,7 +7,8 @@ scenes, then adapt it to a new scene **without references**, using the renderer'
 LR samples from future frames (traced back with exact jitter + motion vectors) as L2 targets.
 
 Design notes, rules, and the weekly plan are in [CLAUDE.md](CLAUDE.md).
-Data conventions are in [docs/data_conventions.md](docs/data_conventions.md).
+Data conventions are in [docs/data_conventions.md](docs/data_conventions.md); the team data
+interface (tensor names, shapes, coordinates) is in [docs/interface.md](docs/interface.md).
 
 ## 1. Setup
 
@@ -52,7 +53,8 @@ Extract under `data/qrisp/` (layout: TBD, see `docs/data_conventions.md`).
 
 | Step | Command | Status |
 |---|---|---|
-| Generate mock data | `python scripts/make_mock_data.py` | WIP |
+| Generate mock data (~1 min) | `python scripts/make_mock_data.py` | done |
+| Unit tests | `pytest -q` | done |
 | Stage 1 training | `python scripts/train.py --config configs/default.yaml` | WIP |
 | Evaluation | TBD | TBD |
 | Stage 2 adaptation | TBD | TBD |
