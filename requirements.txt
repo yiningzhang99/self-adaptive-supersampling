@@ -1,0 +1,10 @@
+# torch / torchvision are installed via environment.yml (CUDA build).
+numpy>=1.24,<2.0
+pyyaml>=6.0
+imageio>=2.31
+opencv-python>=4.8
+scikit-image>=0.21
+lpips>=0.1.4
+tqdm>=4.66
+matplotlib>=3.7
+pytest>=7.4

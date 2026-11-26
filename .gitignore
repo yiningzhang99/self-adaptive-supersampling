@@ -1,0 +1,32 @@
+# --- Data & artifacts: NEVER commit (CLAUDE.md hard rule 5) ---
+data/
+checkpoints/
+runs/
+outputs/
+cache/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.exr
+*.zip
+
+# Local config overrides
+configs/local.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json

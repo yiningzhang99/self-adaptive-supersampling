@@ -1,0 +1,46 @@
+# Single source of truth for paths, splits and hyperparameters.
+# Every script reads this file (optionally overridden by configs/local.yaml, which is git-ignored).
+
+paths:
+  data_root: data            # put QRISP under data/qrisp, mock data under data/mock
+  qrisp_root: data/qrisp
+  mock_root: data/mock
+  checkpoint_dir: checkpoints
+  run_dir: runs
+
+dataset:
+  name: mock                 # mock | qrisp
+  scale: 2                   # we only use 2x (540p -> 1080p)
+
+# Scene splits. Real names TBD after A inspects QRISP (CLAUDE.md §4.1). B chooses the dev scene.
+splits:
+  source_train: [mock_scene_0, mock_scene_1]   # QRISP: 9 of 10 training scenes
+  source_val_fraction: 0.2                     # 80/20 clip split
+  adapt_dev: [mock_scene_2]                    # QRISP: 1 held-out training scene
+  test: [mock_scene_3]                         # QRISP: 3 official test scenes
+  # Test segments: first half -> adaptation (LR + buffers only), second half -> scoring (HR).
+  test_adapt_fraction: 0.5
+
+train:                       # Stage 1 (supervised). Starting values; record actual values used.
+  loss: l1
+  lr: 1.0e-4
+  batch_size: 4
+  clip_len: 6
+  crop_hr: 128
+  amp: true
+  max_steps: 200000
+  log_every: 50
+  val_every: 1000
+  seed: 0
+
+adapt:                       # Stage 2 (reference-free). Tune on adapt_dev ONLY.
+  loss: l2                   # must be L2 (hard rule 3)
+  future_offsets: [1, 2]     # targets only from frames not yet ingested (hard rule 4)
+  lr: 1.0e-5
+  steps: 500
+  anchor_lambda: 1.0e-3
+  freeze_prefix: []          # module name prefixes to freeze
+
+model:
+  base_channels: 32
+  num_blocks: 4
