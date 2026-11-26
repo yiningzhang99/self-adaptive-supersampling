@@ -1,9 +1,9 @@
 # --- Data & artifacts: NEVER commit (CLAUDE.md hard rule 5) ---
-data/
-checkpoints/
-runs/
-outputs/
-cache/
+/data/
+/checkpoints/
+/runs/
+/outputs/
+/cache/
 *.pt
 *.pth
 *.ckpt
