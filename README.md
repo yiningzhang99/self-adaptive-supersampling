@@ -16,7 +16,19 @@ conda env create -f environment.yml
 conda activate nss
 ```
 
-Tested on Windows 11 + RTX 2060 (6 GB), CUDA 12.1 wheels.
+If conda refuses with `CondaToSNonInteractiveError` (Anaconda default-channel Terms of Service),
+either accept the terms yourself, or create the env from conda-forge only:
+
+```bash
+conda create -y -n nss --override-channels -c conda-forge python=3.10 pip
+conda activate nss
+pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+pip install -r requirements.txt
+```
+
+Check: `python -c "import torch; print(torch.cuda.is_available())"` should print `True`.
+
+Tested on Windows 11 + RTX 2060 (6 GB), torch 2.5.1+cu121.
 
 ## 2. Data
 
