@@ -30,3 +30,6 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Local-only project notes for Claude Code (not shared)
+CLAUDE.md

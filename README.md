@@ -6,7 +6,6 @@ We pretrain a small temporal neural supersampling (NSS) model with HR references
 scenes, then adapt it to a new scene **without references**, using the renderer's own jittered
 LR samples from future frames (traced back with exact jitter + motion vectors) as L2 targets.
 
-Design notes, rules, and the weekly plan are in [CLAUDE.md](CLAUDE.md).
 Data conventions are in [docs/data_conventions.md](docs/data_conventions.md); the team data
 interface (tensor names, shapes, coordinates) is in [docs/interface.md](docs/interface.md).
 
