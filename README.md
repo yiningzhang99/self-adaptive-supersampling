@@ -22,13 +22,15 @@ either accept the terms yourself, or create the env from conda-forge only:
 ```bash
 conda create -y -n nss --override-channels -c conda-forge python=3.10 pip
 conda activate nss
-pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 ```
 
 Check: `python -c "import torch; print(torch.cuda.is_available())"` should print `True`.
 
-Tested on Windows 11 + RTX 2060 (6 GB), torch 2.5.1+cu121.
+One build (torch 2.7.1 + CUDA 12.8) for all team GPUs; tested on Windows 11 with an RTX 2060
+(6 GB, NVIDIA driver 555) and intended for RTX 5070 (Blackwell needs the CUDA 12.8 build).
+Long trainings run on the RTX 5070 machines.
 
 ## 2. Data
 
