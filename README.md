@@ -7,7 +7,8 @@ scenes, then adapt it to a new scene **without references**, using the renderer'
 LR samples from future frames (traced back with exact jitter + motion vectors) as L2 targets.
 
 Data conventions are in [docs/data_conventions.md](docs/data_conventions.md); the team data
-interface (tensor names, shapes, coordinates) is in [docs/interface.md](docs/interface.md).
+interface (tensor names, shapes, coordinates) is in [docs/interface.md](docs/interface.md); team
+tasks and file ownership are in [docs/tasks.md](docs/tasks.md).
 
 ## 1. Setup
 
