@@ -1,5 +1,4 @@
 """Tests for conventions, the mock renderer and the clip dataset. Run: pytest -q"""
-import json
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -12,7 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data.conventions import (MOCK, QRISP, UnverifiedConventionError, halton,  # noqa: E402
                                   halton_jitter, to_canonical_mv)
 from src.data.dataset import ClipDataset, make_windows  # noqa: E402
-from src.data.mock import MockScene, MockSceneParams  # noqa: E402
+from src.data.mock import MockScene  # noqa: E402
+from conftest import TINY_PARAMS  # noqa: E402
 from src.data.sources import MockSource  # noqa: E402
 
 
@@ -35,23 +35,6 @@ def test_mv_conversion_units_and_signs():
     conv = replace(MOCK, mv_units="uv", mv_y_down=False, mv_cur_to_prev=False)
     mv = to_canonical_mv(raw, conv)
     assert np.allclose(mv[0], -0.25 * 8) and np.allclose(mv[1], 0.5 * 4)
-
-
-@pytest.fixture(scope="module")
-def tiny_root(tmp_path_factory):
-    """A tiny mock scene written in the same layout as scripts/make_mock_data.py."""
-    root = tmp_path_factory.mktemp("mock")
-    p = MockSceneParams("tiny", seed=5, lr_h=24, lr_w=40, num_frames=24, stationary=(0, 16))
-    sc = MockScene(p)
-    frames = [sc.render_frame(t, hr_supersample=4) for t in range(p.num_frames)]
-    d = root / "tiny"
-    d.mkdir()
-    for k in ("color", "depth", "mv", "hr"):
-        np.save(d / f"{k}.npy", np.stack([f[k] for f in frames]))
-    (d / "meta.json").write_text(json.dumps(dict(
-        segments=[[0, p.num_frames]], stationary_segments=[[0, 16]],
-        jitter=[f["jitter"].tolist() for f in frames])))
-    return root
 
 
 def _static_accumulate(src, scene, sign=(1, 1)):
@@ -86,7 +69,7 @@ def test_mock_mv_is_cur_to_prev(tiny_root):
     """Background MV must equal cam(t) - cam(t-1) (in LR px) and be 0 in the stationary segment."""
     src = MockSource(tiny_root)
     assert torch.all(src.load_frame("tiny", 5)["mv"] == 0)
-    p = MockSceneParams("tiny", seed=5, lr_h=24, lr_w=40, num_frames=24, stationary=(0, 16))
+    p = TINY_PARAMS
     sc = MockScene(p)
     expected = (sc.cam(20) - sc.cam(19)) / p.scale
     mv = src.load_frame("tiny", 20)["mv"]
