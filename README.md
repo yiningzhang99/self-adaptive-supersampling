@@ -56,7 +56,8 @@ Extract under `data/qrisp/` (layout: TBD, see `docs/data_conventions.md`).
 |---|---|---|
 | Generate mock data (~1 min) | `python scripts/make_mock_data.py` | done |
 | Unit tests | `pytest -q` | done |
-| Stage 1 training | `python scripts/train.py --config configs/default.yaml` | WIP |
+| Stage 1 training | `python scripts/train.py [--max-steps N] [--run-name NAME]` | runs on mock |
+| Memory/speed benchmark | `python scripts/benchmark.py [--crop 128]` | done |
 | Evaluation | TBD | TBD |
 | Stage 2 adaptation | TBD | TBD |
 
