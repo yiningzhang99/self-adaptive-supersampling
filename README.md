@@ -59,6 +59,7 @@ Extract under `data/qrisp/` (layout: TBD, see `docs/data_conventions.md`).
 | Unit tests | `pytest -q` | done |
 | Stage 1 training | `python scripts/train.py [--max-steps N] [--run-name NAME]` | runs on mock |
 | Memory/speed benchmark | `python scripts/benchmark.py [--crop 128]` | done |
+| Dynamic signal check (model-free) | `python scripts/run_dynamic_check.py [--split source_train]` | runs on mock |
 | Evaluation | TBD | TBD |
 | Stage 2 adaptation | TBD | TBD |
 

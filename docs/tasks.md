@@ -42,6 +42,13 @@ from src.geometry import (
     upsample_mv,           # (mv_lr (B,2,h,w), scale) -> mv_hr (B,2,H,W) in HR pixels
     backward_warp,         # (img_prev, mv, mode) -> warped, inside ; out(p) = prev(p + mv(p))
     history_validity,      # (depth_cur_lr, depth_prev_lr, mv_hr, scale, rel_thr) -> valid (B,1,H,W)
+    trace_to_past,         # (pos_k, k, t, mv (B,T,2,h,w), depth (B,T,1,h,w)) -> pos_t (B,2,h,w), valid (B,1,h,w); k > t
+    project_future,        # (pred_hr_t, clip, t, k, scale) -> P_{k->t}(H_t) (B,3,h,w), V_{k->t} (B,1,h,w)
+)
+from src.checks.dynamic_signal import (
+    load_clip,             # (source, scene, start, length, hr_at) -> clip dict with batch axis 1
+    accumulate_future,     # (clip, t, ks, scale) -> avg (B,3,H,W), counts (B,1,H,W), valid_frac
+    dynamic_signal,        # (source, scene, t, num_future, variant) -> {psnr, coverage, spp, valid_frac}
 )
 from src.models.nss import NSSModel              # model = NSSModel.from_config(cfg); out, state = model(clip)
 from src.eval.metrics import psnr                # (pred, target) in [0,1]
@@ -180,6 +187,28 @@ The method's premise: averaging jittered LR samples per HR pixel reproduces the 
 - QRISP stops are ~10 frames: report coverage and samples per pixel, since 10 frames give fewer
   samples than one full Halton cycle.
 - Done when: runs on mock with the numbers above; on QRISP as soon as A4 lands.
+- Shortcut: `dynamic_signal(source, scene, s, e - s - 1)` on a stationary segment is the same
+  accumulation using future frames only (tested in `tests/test_backtrace.py`). Write the static
+  check either on top of `accumulate_future` / `apply_variant`, or directly with
+  `accumulate_to_hr` as above, but add the flipped-x control there too.
+
+### B7. Dynamic signal check (code exists) — `src/checks/dynamic_signal.py` + `scripts/run_dynamic_check.py`
+The premise for moving frames: LR samples of frames t+1 .. t+N, traced back to frame t through
+MVs (`trace_to_past`) and filtered by the depth test, average to `hr_t`. This is the model-free
+gate before Stage 2. C wrote the code and tests; **B owns it from now on** (runs, reports, extends).
+- Run: `python scripts/run_dynamic_check.py --split source_train --num-future 16` (also with
+  `--reject-edges`). Output: per target frame, PSNR for the variants `correct`, `negated_mv`,
+  `zero_mv`, `flip_mv_y`, `flip_jitter_y`, plus coverage, samples per covered pixel (spp) and
+  fraction of samples kept by the validity test. CSV in `runs/checks/`.
+- Mock reference (N = 16): correct 30–34 dB; negated / zero / flipped MV 13–17 dB; flipped
+  jitter 21–30 dB. Correct grows with N (N=4: 28.7, 16: 33.5, 40: 35.3 dB on mock_scene_0),
+  i.e. the gap to the static 36–38 dB is sampling noise, not bias. Traced positions match the
+  analytic motion to < 1e-4 px.
+- Coverage can be low for small N: camera motion can push the samples of several consecutive
+  frames into the same HR sub-pixel (mock_scene_0: coverage 0.28 at N=4). Report it on QRISP.
+- On QRISP: run once A4 + A5 pass. Done when correct ≫ all wrong variants on moving segments of
+  the source scenes; put the table in the PR and tell C the numbers (they decide whether Stage 2
+  goes ahead).
 
 ### B6. Visualization — `src/viz/`
 - `crops.py`: given a frame index and a box, save a grid of zoomed crops
@@ -188,7 +217,7 @@ The method's premise: averaging jittered LR samples per HR pixel reproduces the 
 - Mask view: show `alpha` and `valid` from `model(clip, return_aux=True)` as images.
 
 **B dates:** B1, B2, B5 on mock by **Nov 30** · B3 (QRISP) and B4 within one day of A4 ·
-B6 by **Dec 4**.
+B7 on QRISP within one day of A5 · B6 by **Dec 4**.
 
 ---
 
@@ -197,13 +226,13 @@ B6 by **Dec 4**.
 | Who | Task |
 |---|---|
 | A | Pretraining runs on the 5070 (with C's settings); dynamic signal check data support |
-| B | Dynamic signal check (needs C's `src/geometry/backtrace.py`); generalization-gap evaluation on the dev scene; report sections (Data, Evaluation) |
-| C | `backtrace.py` (P_{k→t}, V_{k→t}); `SelfAdaptTrainer` (Stage 2); pretraining settings; report sections (Method) |
+| B | Dynamic signal check on QRISP (B7); generalization-gap evaluation on the dev scene; report sections (Data, Evaluation) |
+| C | `SelfAdaptTrainer` (Stage 2, on top of `project_future`); pretraining settings; report sections (Method) |
 
 ## 5. Who owns which files
 
 | Path | Owner | Others |
 |---|---|---|
 | `src/data/conventions.py` (QRISP part), `src/data/sources.py` (QrispSource), `src/data/cache.py`, `src/checks/warp_check.py`, `docs/data_conventions.md` | A | read only |
-| `src/eval/`, `src/checks/static_signal.py`, `src/viz/`, `configs/default.yaml` (splits) | B | read only |
+| `src/eval/`, `src/checks/static_signal.py`, `src/checks/dynamic_signal.py`, `scripts/run_dynamic_check.py`, `src/viz/`, `configs/default.yaml` (splits) | B | read only |
 | `src/geometry/`, `src/models/`, `src/train/`, `src/adapt/`, `src/data/dataset.py`, `src/data/mock.py` | C | ask C before changing |
