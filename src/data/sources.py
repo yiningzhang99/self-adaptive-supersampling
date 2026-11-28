@@ -158,6 +158,10 @@ class QrispSource(FrameSource):
         j = cam["jitterOffset"][f]
         return to_canonical_jitter(np.array([j["x"], j["y"]], np.float32), self.conventions)
 
+    def is_test_scene(self, scene: str) -> bool:
+        """True for the official test scenes (stored under <root>/TestSet/)."""
+        return self._scene_dir(scene).parent.name == "TestSet"
+
     # ----------------------------------------------------------------- FrameSource API
     def scenes(self):
         return sorted(self._dirs)
@@ -211,4 +215,13 @@ def make_source(cfg: dict) -> FrameSource:
         return MockSource(cfg["paths"]["mock_root"])
     if name == "qrisp":
         return QrispSource(cfg["paths"]["qrisp_root"])
+    if name == "qrisp_cache":                     # pre-decoded frames (scripts/build_cache.py)
+        from .cache import CachedSource
+        return CachedSource(cache_root(cfg))
     raise ValueError(f"unknown dataset {name}")
+
+
+def cache_root(cfg: dict) -> Path:
+    """Folder of the QRISP frame cache: paths.cache_root, default <data_root>/cache/qrisp."""
+    p = cfg["paths"].get("cache_root")
+    return Path(p) if p else Path(cfg["paths"]["data_root"]) / "cache" / "qrisp"
