@@ -211,6 +211,10 @@ gate before Stage 2. C wrote the code and tests; **B owns it from now on** (runs
   goes ahead).
 
 ### B6. Visualization — `src/viz/`
+- Starting point: `scripts/compare_frames.py` (temporary, written by C) already draws LR input |
+  bicubic | NSS | HR with zoomed crops, error maps, alpha / valid masks, per-frame PSNR and a GIF
+  into `outputs/compare/`. Limits: mock data only, one model, GIF only. Build B6 on top of it,
+  then delete the script once `src/viz/` covers it.
 - `crops.py`: given a frame index and a box, save a grid of zoomed crops
   (bicubic | pretrained | adapted | reference), nearest-neighbour zoom.
 - `video.py`: side-by-side mp4 of two or more methods over a segment (`imageio`).
