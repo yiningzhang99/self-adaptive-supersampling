@@ -16,9 +16,10 @@ Status legend: TBD / mock-assumed / **confirmed** (with evidence: script + resul
 | MV sign convention (+y up or down?) | +y up (`mv_y_down=False`) | **confirmed** | `scripts/inspect_qrisp.py mv`: y-down variant 18.5 dB vs 25.3 dB |
 | Does MV include jitter? | `MotionVectorsMipBiasMinus1Jittered`: **yes**, MV = scene motion + (j_cur − j_prev) in canonical units (`mv_includes_jitter=True`; the converter subtracts it). Plain `MotionVectorsMipBiasMinus1`: no | **confirmed** | `scripts/inspect_qrisp.py mv_jitter`: jittered − plain MV = (−0.615, −0.336) px vs j_cur − j_prev = (−0.625, −0.333); after subtraction the folders agree to a median 0.004–0.02 px |
 | Per-frame jitter stored? Where / format | Yes: `540p/CameraData/<seg>/<frame>.json` → `jitter_offset {x, y}` (same values in `1080p/CameraData` and in `CameraData/<seg>.json` → `jitterOffset[]`). Range x [−0.469, 0.438], y [−0.463, 0.389] (`jitter_source='stored'`) | **confirmed** | file inspection + `scripts/inspect_qrisp.py jitter` |
+| Camera pose source (segment vs per-frame JSON) | Use the segment file `CameraData/<seg>.json` (`nearClip`, `farClip`, `FOV`, `jitterOffset[]`, `position[]`, `rotation[]`, one entry per frame). Jitter is identical in both files in every scene, but in **SpaceShipDemo the per-frame poses are wrong** (all 600 frames differ) | **confirmed** | `scripts/inspect_qrisp.py camera`: SpaceShipDemo depth reprojection with the per-frame pose 17–71 px vs 0.001–0.024 px with the segment pose; poses identical in the 6 other scenes |
 | If not stored: Halton(2,3) index ↔ frame index mapping | Not needed: jitter is stored per frame | n/a |  |
 | Jitter units and sign (LR pixels, origin at pixel center?) | 540p (LR) pixels, offset from the pixel center; x right, **y up** → canonical `(x, −y)` (`jitter_units='lr_pixels'`, `jitter_y_down=False`) | **confirmed** | `scripts/inspect_qrisp.py jitter`: measured sub-pixel shift of `MipBiasMinus1Jittered` vs `MipBiasMinus1` (same frame) = +1.004·x and −0.991·y, corr ≥ 0.995, n = 99 frames in 3 scenes; residual vs `to_canonical_jitter` median 0.011 px |
-| Stationary-camera segments (scene, frame ranges) | Frames whose camera pose (position + rotation in the JSON) is exactly the same; see [Static-camera ranges](#static-camera-ranges) | **confirmed** | `scripts/inspect_qrisp.py stops` |
+| Stationary-camera segments (scene, frame ranges) | Frames whose camera pose (position + rotation in `CameraData/<seg>.json`) is exactly the same; see [Static-camera ranges](#static-camera-ranges) | **confirmed** | `scripts/inspect_qrisp.py stops` |
 | Test segment boundaries (scene, frame ranges) | AbandonedSchool: segments 0000, 0001; SeaPort: 0000; SpaceShipDemo: 0000, 0001. Every test segment is its own folder of 300 frames (0000–0299) | **confirmed** | `scripts/inspect_qrisp.py stops`, folder listing |
 
 ## Directory layout
@@ -69,7 +70,8 @@ Notes for the loader (A4):
 ## Static-camera ranges
 
 From `python scripts/inspect_qrisp.py stops`: per segment, `[start, end)` local frame numbers of
-runs of ≥ 2 frames with exactly the same camera pose. Characters can still move during a stop.
+runs of ≥ 2 frames with exactly the same camera pose, taken from the segment file
+`CameraData/<seg>.json` (see the camera-file row above). Characters can still move during a stop.
 
 | Scene | Static ranges |
 |---|---|
@@ -78,7 +80,7 @@ runs of ≥ 2 frames with exactly the same camera pose. Characters can still mov
 | SunTempleBush | every segment: 9–19 |
 | ScifiFacility | seg 9: 2–5, 10–21, 21–23 |
 | SeaPort (test) | seg 0: 19–39, 204–224 |
-| SpaceShipDemo (test) | seg 0: 183–223 (40 frames) plus short runs 154–160, 180–183, 234–236; seg 1: short runs of 2–8 frames in 239–300 |
+| SpaceShipDemo (test) | seg 0: 170–181 plus short runs 119–122, 156–159; seg 1: short runs 272–274, 285–294 |
 | AbandonedSchool (test) | seg 1 only, short runs: 79–82, 87–91, 99–101, 218–232, 273–293, 295–298 |
 
 Neighbouring runs (e.g. 87–89 and 89–91) are separated by a tiny camera change. A4's
@@ -88,8 +90,8 @@ Neighbouring runs (e.g. 87–89 and 89–91) are separated by a tiny camera chan
 
 `conventions.QRISP` describes the inputs we train on: `540p/MipBiasMinus1Jittered` (color),
 `540p/DepthMipBiasMinus1Jittered` (depth), `540p/MotionVectorsMipBiasMinus1Jittered` (MVs, jitter
-included: `to_canonical_mv` needs the canonical jitter of this and the previous frame), jitter and
-near/far from `540p/CameraData/<seg>/<frame>.json`, and `1080p/Enhanced` (HR reference, same color
+included: `to_canonical_mv` needs the canonical jitter of this and the previous frame), jitter, near/far
+and poses from the segment file `CameraData/<seg>.json`, and `1080p/Enhanced` (HR reference, same color
 convention). For the plain MV folder use `replace(QRISP, mv_includes_jitter=False)`.
 
 ## Mock data (generated directly in the canonical format)

@@ -220,8 +220,8 @@ MOCK = Conventions(
 
 # QRISP, verified on the real files with scripts/inspect_qrisp.py (evidence in
 # docs/data_conventions.md). Describes the 540p "...MipBiasMinus1Jittered" folders (color,
-# depth, MVs) and the 1080p "Enhanced" reference; jitter and near/far come from
-# 540p/CameraData/<seg>/<frame>.json.
+# depth, MVs) and the 1080p "Enhanced" reference; jitter and near/far come from the segment
+# camera file CameraData/<seg>.json.
 QRISP = Conventions(
     name="qrisp",
     color_space="srgb", color_max=255.0, color_has_alpha=True,      # 8-bit RGBA PNG, alpha unused

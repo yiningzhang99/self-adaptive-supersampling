@@ -12,7 +12,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .conventions import Conventions, MOCK, QRISP
+from .conventions import (MOCK, QRISP, Conventions, to_canonical_color, to_canonical_depth,
+                          to_canonical_jitter, to_canonical_mv)
+from .qrisp_io import frame_path, list_segments, read_exr_rgba, read_json, read_png_rgba
 
 
 class FrameSource(ABC):
@@ -84,24 +86,123 @@ class MockSource(FrameSource):
 
 
 class QrispSource(FrameSource):
-    """TODO (A): implement once the QRISP layout is known.
+    """QRISP frames in the canonical format (layout and conventions: docs/data_conventions.md).
 
-    Read raw files, then convert with conventions.to_canonical_{color,depth,mv,jitter}
-    using the QRISP Conventions (fill those in first; unverified fields raise).
+    Scenes: every folder with a `540p/` subfolder directly under the root or under
+    `<root>/TestSet/`, named by its folder name (e.g. 'ScifiFacility', 'SeaPort').
+
+    Global frame index (one scheme for every scene): the scene's segments are numbered back to
+    back in folder order. Segment k with n_k frames covers indices
+    [offset_k, offset_k + n_k), offset_k = n_0 + ... + n_{k-1}; index offset_k + f is file
+    `<seg k>/<f:04d>.*`. Training scenes: segment k = indices 30k .. 30k+29; test scenes:
+    300-frame segments.
+
+    Per frame: color = 540p/MipBiasMinus1Jittered, depth = 540p/DepthMipBiasMinus1Jittered,
+    mv = 540p/MotionVectorsMipBiasMinus1Jittered, hr = 1080p/Enhanced; jitter, near/far and
+    camera poses from the segment file CameraData/<seg>.json. All conversion goes through
+    conventions.to_canonical_* with conventions.QRISP.
+
+    The first frame of a segment has no previous frame in the dataset, so its jitter
+    difference cannot be removed: its mv is all zeros (clips never use history across a
+    segment start anyway).
     """
     conventions = QRISP
+    COLOR = "MipBiasMinus1Jittered"
+    DEPTH = "DepthMipBiasMinus1Jittered"
+    MV = "MotionVectorsMipBiasMinus1Jittered"
+    HR = "Enhanced"
 
-    def __init__(self, root: str | Path):
+    def __init__(self, root: str | Path, min_stationary_len: int = 4):
+        """root: folder holding the scenes (data/qrisp). min_stationary_len: shortest
+        static-camera run (frames) returned by stationary_segments."""
         self.root = Path(root)
+        if not self.root.exists():
+            raise FileNotFoundError(f"{self.root} not found (see docs/data_conventions.md)")
+        self.min_stationary_len = min_stationary_len
+        dirs = [p.parent for p in sorted(self.root.glob("*/540p")) + sorted(self.root.glob("TestSet/*/540p"))]
+        self._dirs = {d.name: d for d in dirs}
+        self._segs: dict[str, list[tuple[int, int, int]]] = {}   # scene -> [(seg, offset, n)]
+        self._cams: dict[tuple[str, int], dict] = {}
 
+    # ----------------------------------------------------------------- index helpers
+    def _scene_dir(self, scene: str) -> Path:
+        if scene not in self._dirs:
+            raise KeyError(f"unknown QRISP scene {scene!r}; available: {sorted(self._dirs)}")
+        return self._dirs[scene]
+
+    def _segment_table(self, scene: str) -> list[tuple[int, int, int]]:
+        """[(segment number, global offset, number of frames), ...] for one scene."""
+        if scene not in self._segs:
+            table, offset = [], 0
+            for seg, n in list_segments(self._scene_dir(scene)):
+                table.append((seg, offset, n))
+                offset += n
+            self._segs[scene] = table
+        return self._segs[scene]
+
+    def locate(self, scene: str, idx: int) -> tuple[int, int]:
+        """Global frame index -> (segment number, frame number inside the segment)."""
+        for seg, offset, n in self._segment_table(scene):
+            if offset <= idx < offset + n:
+                return seg, idx - offset
+        raise IndexError(f"{scene}: frame {idx} out of range")
+
+    def _camera(self, scene: str, seg: int) -> dict:
+        """Segment camera file CameraData/<seg>.json (near/far, per-frame jitter and pose)."""
+        key = (scene, seg)
+        if key not in self._cams:
+            self._cams[key] = read_json(self._scene_dir(scene) / "CameraData" / f"{seg:04d}.json")
+        return self._cams[key]
+
+    def _jitter(self, cam: dict, f: int) -> np.ndarray:
+        j = cam["jitterOffset"][f]
+        return to_canonical_jitter(np.array([j["x"], j["y"]], np.float32), self.conventions)
+
+    # ----------------------------------------------------------------- FrameSource API
     def scenes(self):
-        raise NotImplementedError("A: QRISP loader")
+        return sorted(self._dirs)
 
     def segments(self, scene):
-        raise NotImplementedError("A: QRISP loader")
+        return [(offset, offset + n) for _, offset, n in self._segment_table(scene)]
+
+    def stationary_segments(self, scene):
+        """Global [start, end) ranges where the camera pose (position + rotation) is exactly the
+        same on every frame, at least min_stationary_len frames long."""
+        out = []
+        for seg, offset, n in self._segment_table(scene):
+            cam = self._camera(scene, seg)
+            poses = [tuple(cam["position"][f][k] for k in "xyz") + tuple(cam["rotation"][f][k] for k in "xyz")
+                     for f in range(n)]
+            f = 0
+            while f < n:
+                e = f + 1
+                while e < n and poses[e] == poses[f]:
+                    e += 1
+                if e - f >= self.min_stationary_len:
+                    out.append((offset + f, offset + e))
+                f = e
+        return out
 
     def load_frame(self, scene, idx, with_hr=True):
-        raise NotImplementedError("A: QRISP loader")
+        """Canonical frame: color (3,540,960), depth (1,540,960), mv (2,540,960), jitter (2,),
+        hr (3,1080,1920) if with_hr; all torch.float32."""
+        conv = self.conventions
+        sd = self._scene_dir(scene)
+        seg, f = self.locate(scene, idx)
+        cam = self._camera(scene, seg)
+        jitter = self._jitter(cam, f)
+        color = to_canonical_color(read_png_rgba(frame_path(sd, "540p", self.COLOR, seg, f, "png")), conv)
+        depth = to_canonical_depth(read_png_rgba(frame_path(sd, "540p", self.DEPTH, seg, f, "png")), conv,
+                                   near=cam["nearClip"], far=cam["farClip"])
+        if f == 0:
+            mv = np.zeros((2,) + color.shape[1:], np.float32)
+        else:
+            raw = read_exr_rgba(frame_path(sd, "540p", self.MV, seg, f, "exr"))[:2]
+            mv = to_canonical_mv(raw, conv, jitter_cur=jitter, jitter_prev=self._jitter(cam, f - 1))
+        out = {"color": color, "depth": depth, "mv": mv, "jitter": jitter}
+        if with_hr:
+            out["hr"] = to_canonical_color(read_png_rgba(frame_path(sd, "1080p", self.HR, seg, f, "png")), conv)
+        return {k: torch.from_numpy(np.ascontiguousarray(v, dtype=np.float32)) for k, v in out.items()}
 
 
 def make_source(cfg: dict) -> FrameSource:

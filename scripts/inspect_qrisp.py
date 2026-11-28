@@ -39,6 +39,15 @@ def jitter_raw(sd, seg, t):
     return np.array([j["x"], j["y"]], np.float32)
 
 
+def segment_cam(sd, seg, t):
+    """Camera of frame t from the segment file CameraData/<seg>.json, as a per-frame-style dict
+    (fov, near, far, camera_position, camera_rotation). The segment file is the reliable pose
+    source (see check_camera)."""
+    segj = read_json(Path(sd) / "CameraData" / f"{seg:04d}.json")
+    return {"fov": segj["FOV"], "near": segj["nearClip"], "far": segj["farClip"],
+            "camera_position": segj["position"][t], "camera_rotation": segj["rotation"][t]}
+
+
 def warp(img, mv):
     """backward_warp on numpy arrays: img (C,h,w), mv (2,h,w) -> warped (C,h,w), inside (h,w) bool."""
     w, inside = backward_warp(torch.from_numpy(img)[None].float(), torch.from_numpy(mv)[None].float())
@@ -197,8 +206,7 @@ def check_depth(root):
     }
     for scene, seg, t in MOVING:
         sd = root / scene
-        jsn = lambda k: read_json(frame_path(sd, "540p", "CameraData", seg, k, "json"))  # noqa: E731
-        cam, cam0 = jsn(t), jsn(t - 1)
+        cam, cam0 = segment_cam(sd, seg, t), segment_cam(sd, seg, t - 1)
         packed = read_png_rgba(frame_path(sd, "540p", DEPTH, seg, t, "png"))
         dec = decode_packed_rgba(packed)[0]
         mv = to_canonical_mv(read_exr_rgba(frame_path(sd, "540p", MV, seg, t, "exr"))[:2],
@@ -221,14 +229,42 @@ def pose(cam):
     return tuple(cam["camera_position"][k] for k in "xyz") + tuple(cam["camera_rotation"][k] for k in "xyz")
 
 
+def all_scenes(root):
+    return [p.parent for p in sorted(root.glob("*/540p")) + sorted(root.glob("TestSet/*/540p"))]
+
+
+def check_camera(root):
+    """Segment file CameraData/<seg>.json vs per-frame 540p/CameraData/<seg>/<frame>.json."""
+    for sd in all_scenes(root):
+        bad = []
+        for seg, n in list_segments(sd):
+            segj = read_json(sd / "CameraData" / f"{seg:04d}.json")
+            for t in range(n):
+                fr = read_json(frame_path(sd, "540p", "CameraData", seg, t, "json"))
+                if [fr["jitter_offset"]["x"], fr["jitter_offset"]["y"]] != [segj["jitterOffset"][t][k] for k in "xy"]:
+                    raise AssertionError(f"{sd.name} seg{seg} t{t}: jitter differs between the JSON files")
+                if pose(fr) != pose(segment_cam(sd, seg, t)):
+                    bad.append((seg, t))
+        print(f"{sd.name}: jitter identical in both files; pose differs on {len(bad)} frames")
+        for seg, t in bad[:: max(1, len(bad) // 3)][:3]:
+            z = to_canonical_depth(read_png_rgba(frame_path(sd, "540p", DEPTH, seg, t, "png")), QRISP,
+                                   *(segment_cam(sd, seg, t)[k] for k in ("near", "far")))[0].astype(np.float64)
+            mv = to_canonical_mv(read_exr_rgba(frame_path(sd, "540p", MV, seg, t, "exr"))[:2],
+                                 replace(QRISP, mv_includes_jitter=False))
+            fj = lambda k: read_json(frame_path(sd, "540p", "CameraData", seg, k, "json"))  # noqa: E731
+            e_f = np.median(np.linalg.norm(camera_flow(z, fj(t), fj(t - 1)) - mv, axis=0)) if t else float("nan")
+            e_s = np.median(np.linalg.norm(camera_flow(z, segment_cam(sd, seg, t), segment_cam(sd, seg, t - 1)) - mv,
+                                           axis=0)) if t else float("nan")
+            print(f"    seg{seg} t{t}: reprojection error with per-frame pose {e_f:.3f} px, segment pose {e_s:.3f} px")
+
+
 def check_stops(root):
-    scenes = sorted(p.relative_to(root).as_posix() for p in list(root.glob("*/540p")) + list(root.glob("TestSet/*/540p")))
-    for scene in (s.rsplit("/540p", 1)[0] for s in scenes):
-        sd = root / scene
+    for sd in all_scenes(root):
+        scene = sd.relative_to(root).as_posix()
         segs = list_segments(sd)
         stops = []
         for seg, n in segs:
-            poses = [pose(read_json(frame_path(sd, "540p", "CameraData", seg, t, "json"))) for t in range(n)]
+            poses = [pose(segment_cam(sd, seg, t)) for t in range(n)]
             t = 0
             while t < n:
                 e = t + 1
@@ -243,7 +279,7 @@ def check_stops(root):
 
 
 CHECKS = {"files": check_files, "color": check_color, "jitter": check_jitter, "mv": check_mv,
-          "mv_jitter": check_mv_jitter, "depth": check_depth, "stops": check_stops}
+          "mv_jitter": check_mv_jitter, "depth": check_depth, "camera": check_camera, "stops": check_stops}
 
 
 def main():
