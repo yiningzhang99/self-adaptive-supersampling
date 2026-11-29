@@ -13,7 +13,8 @@ coordinates, shapes). Run `python scripts/make_mock_data.py` and `pytest -q` onc
 1. **Work on a branch, merge through a pull request.** Branch names: `a/<task>`, `b/<task>`.
    `pytest -q` must pass before you open the PR. C reviews and merges. Do not push to `main`.
 2. **Data and checkpoints never go into git** (`data/`, `runs/`, `*.pt`, `*.npy`, `*.exr` are ignored).
-   Do not commit QRISP files or anything derived from them.
+   Do not commit QRISP files or anything derived from them. Small numeric results (JSON / CSV)
+   may go into git; images and videos go to `outputs/` (git-ignored).
 3. **Conventions only in `src/data/conventions.py`.** Never hardcode MV signs/units, depth encoding,
    jitter format or color range anywhere else. If you need a new convention, add a field there.
 4. **Never use test-scene HR references** for anything except final scoring (no tuning, no
@@ -184,7 +185,7 @@ python scripts/evaluate.py --method bicubic --split test --frames full     # san
 
 **B3 进度（11/28）：mock 上已完成，QRISP 待 A4 合并**
 - mock 测试集（mock_scene_3）bicubic：后半段 25.36 dB / SSIM 0.872 / LPIPS 0.028，全部帧 25.37 dB。
-- mock 上的 NSS（3000 步，`best.pt` 是第 1000 步）：测试集后半段 28.21 dB，dev 29.09 dB；source val 是 31.98 dB，说明存在泛化差距。全部结果见 `results/mock/`（在 `b/viz` 分支）。
+- mock 上的 NSS（3000 步，`best.pt` 是第 1000 步）：测试集后半段 28.21 dB，dev 29.09 dB；source val 是 31.98 dB，说明存在泛化差距。全部结果见 `results/mock/`（在 `b/part-b` 分支）。
 
 ### B4. Choose the dev scene — `configs/default.yaml`
 - Among the 10 training scenes, pick the one most visually distinct from the other 9 (look at
@@ -251,7 +252,7 @@ gate before Stage 2. C wrote the code and tests; **B owns it from now on** (runs
 - `src/viz/`：`crops.py`（放大对比图，可加 LR 输入）、`video.py`（多个方法并排的 mp4 或 GIF，逐帧写入，宽度超过 3840 时自动缩小）、`masks.py`（输出、误差图、alpha、valid、placed samples）、`plots.py`（从 runner JSON 画逐帧 PSNR）。
 - 命令行：`scripts/visualize.py crops|video|masks|psnr-plot`；method 写成 `-m bicubic` 或 `-m 名字=路径.pt`，路径可以带 `{scene}`。图按 sRGB 显示，和打分用的色彩空间一致。
 - `scripts/compare_frames.py` 已删除（功能已被覆盖）；`requirements.txt` 新增 `imageio-ffmpeg`。
-- mock 的图、视频、评估 JSON 和检查 CSV 都提交在 `results/mock/`，说明见那里的 README。测试：`tests/test_viz.py`。
+- mock 的评估 JSON 和检查 CSV 提交在 `results/mock/`。图和视频不进 git，用 README 里的 `scripts/visualize.py` 命令重新生成到 `outputs/viz/`。测试：`tests/test_viz.py`。
 
 **B dates:** B1, B2, B5 on mock by **Nov 30** · B3 (QRISP) and B4 within one day of A4 ·
 B7 on QRISP within one day of A5 · B6 by **Dec 4**.

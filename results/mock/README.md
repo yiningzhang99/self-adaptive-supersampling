@@ -1,7 +1,8 @@
 # Mock-data results (B, Nov 28)
 
 Small result files from runs on the synthetic mock data (`python scripts/make_mock_data.py`), committed
-so the team can see them without rerunning. No data and no checkpoints are here.
+so the team can see them without rerunning. Only numbers (JSON / CSV) and logs: no data, no
+checkpoints, no images or videos.
 
 Model: `scripts/train.py --max-steps 3000 --val-every 1000 --run-name mock_3k` (default config,
 CPU, ~0.5 s/step). `best.pt` = step 1000 (source val PSNR 31.98 dB, sRGB); `last.pt` = step 3000
@@ -20,8 +21,8 @@ CPU, ~0.5 s/step). `best.pt` = step 1000 (source val PSNR 31.98 dB, sRGB); `last
 | NSS last (step 3000) | test, second half | 28.79 | 0.938 | 0.046 |
 
 Generalization gap: source val 31.98 dB vs dev 29.09 / test 28.21 dB. NSS beats bicubic in PSNR /
-SSIM, but has worse LPIPS on the test scene (output smoother than the reference, see
-`figures/crops_*.png`). The last checkpoint is better on test than best-by-source-val; it is reported
+SSIM, but has worse LPIPS on the test scene (output smoother than the reference, see the crops
+figure below). The last checkpoint is better on test than best-by-source-val; it is reported
 only for information (test HR must not choose checkpoints).
 
 ## Model-free checks (`checks/`)
@@ -30,9 +31,22 @@ only for information (test HR must not choose checkpoints).
 - `dynamic_source_train_N16*.csv` (B7, N = 16): correct 30.9–32.7 dB (31.2–33.4 with
   `--reject-edges`); wrong MVs 13.3–16.9 dB; flipped jitter 23.3–27.6 dB.
 
-## Figures (`figures/`, `scripts/visualize.py`)
+## Figures and videos (not in git)
 
-- `crops_mock_scene_3_t40_bicubic_nss.png`: LR | bicubic | NSS | reference with zoomed crops.
-- `masks_nss_mock_scene_3_t{8,40}.png`: output, error map, alpha, history valid, placed samples.
-- `psnr_test_full.png`: per-frame PSNR, bicubic vs NSS (bicubic oscillates with the 16-frame Halton cycle).
-- `video_mock_scene_3_0-64_bicubic_nss.mp4`: bicubic | NSS | reference.
+Rule: numbers (JSON / CSV) may go into git; images and videos go to `outputs/` (git-ignored).
+Regenerate them into `outputs/viz/` with `scripts/visualize.py` (needs `data/mock/` and
+`runs/mock_3k/best.pt` from the training command above, and `runs/eval/` from `scripts/evaluate.py`):
+
+```bash
+CK=runs/mock_3k/best.pt
+python scripts/visualize.py crops --scene mock_scene_3 --frame 40 --box 60 90 64 -m bicubic -m nss=$CK --lr
+python scripts/visualize.py masks --scene mock_scene_3 --frames 8 40 -m nss=$CK
+python scripts/visualize.py video --scene mock_scene_3 -m bicubic -m nss=$CK
+python scripts/visualize.py psnr-plot runs/eval/bicubic_test_full.json runs/eval/nss_mock_3k_best_test_full.json \
+    --labels bicubic nss --name test_full
+```
+
+- crops: LR | bicubic | NSS | reference with zoomed crops (NSS is smoother than the reference).
+- masks: output, error map, alpha, history valid, placed samples.
+- psnr-plot: per-frame PSNR, bicubic vs NSS (bicubic oscillates with the 16-frame Halton cycle).
+- video: bicubic | NSS | reference, side by side.
