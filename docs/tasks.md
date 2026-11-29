@@ -171,10 +171,20 @@ python scripts/evaluate.py --method bicubic --split test --frames full     # san
 - Design for reuse: a method is anything that maps a segment's frames to HR outputs; bicubic,
   pretrained, adapted and oracle models must all go through the same scoring code.
 
+**B2 进度（11/28，分支 `b/runner`）：已完成**
+- `src/eval/runner.py` 加 `scripts/evaluate.py`。一个 method 只需实现 `reset(scene)` 和 `step(frame)`，已有 `BicubicMethod` 和 `NSSMethod`；checkpoint 路径可以带 `{scene}`，用于每个场景单独的 adapted / oracle 模型。
+- 逐帧流式处理，内存不随段长增加。循环模型从段首开始跑，**只有要打分的帧才读取 HR**，前半段读不到 HR（有测试验证）。
+- 输出每个场景的结果、按场景平均、按帧平均，以及逐帧 PSNR/SSIM/LPIPS，存到 `runs/eval/<name>.json`。
+- 测试：`tests/test_eval_runner.py`。设备默认 cuda，没有就用 cpu（MPS 不支持 warp 用的 border padding）。
+
 ### B3. Bicubic baseline
 - Mock now; QRISP when A4 is ready: full test set (target ≈ **29.51 dB**, the paper's number —
   if far off, the loader or evaluation is wrong; tell A and C), then second halves.
 - Done when: both numbers are in the PR description and saved JSONs.
+
+**B3 进度（11/28）：mock 上已完成，QRISP 待 A4 合并**
+- mock 测试集（mock_scene_3）bicubic：后半段 25.36 dB / SSIM 0.872 / LPIPS 0.028，全部帧 25.37 dB。
+- mock 上的 NSS（3000 步，`best.pt` 是第 1000 步）：测试集后半段 28.21 dB，dev 29.09 dB；source val 是 31.98 dB，说明存在泛化差距。全部结果见 `results/mock/`（在 `b/viz` 分支）。
 
 ### B4. Choose the dev scene — `configs/default.yaml`
 - Among the 10 training scenes, pick the one most visually distinct from the other 9 (look at
