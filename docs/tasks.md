@@ -236,6 +236,12 @@ gate before Stage 2. C wrote the code and tests; **B owns it from now on** (runs
 - `video.py`: side-by-side mp4 of two or more methods over a segment (`imageio`).
 - Mask view: show `alpha` and `valid` from `model(clip, return_aux=True)` as images.
 
+**B6 进度（11/28，分支 `b/viz`）：已完成**
+- `src/viz/`：`crops.py`（放大对比图，可加 LR 输入）、`video.py`（多个方法并排的 mp4 或 GIF，逐帧写入，宽度超过 3840 时自动缩小）、`masks.py`（输出、误差图、alpha、valid、placed samples）、`plots.py`（从 runner JSON 画逐帧 PSNR）。
+- 命令行：`scripts/visualize.py crops|video|masks|psnr-plot`；method 写成 `-m bicubic` 或 `-m 名字=路径.pt`，路径可以带 `{scene}`。图按 sRGB 显示，和打分用的色彩空间一致。
+- `scripts/compare_frames.py` 已删除（功能已被覆盖）；`requirements.txt` 新增 `imageio-ffmpeg`。
+- mock 的图、视频、评估 JSON 和检查 CSV 都提交在 `results/mock/`，说明见那里的 README。测试：`tests/test_viz.py`。
+
 **B dates:** B1, B2, B5 on mock by **Nov 30** · B3 (QRISP) and B4 within one day of A4 ·
 B7 on QRISP within one day of A5 · B6 by **Dec 4**.
 

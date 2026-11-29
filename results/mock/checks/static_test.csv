@@ -1,0 +1,2 @@
+scene,start,end,n_frames,psnr_correct,psnr_flip_jitter_x,psnr_flip_jitter_y,psnr_zero_jitter,coverage,spp,coverage_flip_jitter_x,coverage_flip_jitter_y,coverage_zero_jitter
+mock_scene_3,0,16,16,37.14509582519531,21.459501266479492,22.703609466552734,21.92385482788086,1.0,4.0,1.0,1.0,0.25

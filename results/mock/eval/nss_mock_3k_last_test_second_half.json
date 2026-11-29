@@ -1,0 +1,321 @@
+{
+ "method": "nss",
+ "frames": "second_half",
+ "metric_space": "srgb",
+ "metrics": [
+  "psnr",
+  "ssim",
+  "lpips"
+ ],
+ "scenes": {
+  "mock_scene_3": {
+   "n_frames": 32,
+   "psnr": 28.794658422470093,
+   "ssim": 0.9376623183488846,
+   "lpips": 0.04545514180790633
+  }
+ },
+ "mean": {
+  "psnr": 28.794658422470093,
+  "ssim": 0.9376623183488846,
+  "lpips": 0.04545514180790633
+ },
+ "mean_frames": {
+  "psnr": 28.794658422470093,
+  "ssim": 0.9376623183488846,
+  "lpips": 0.04545514180790633
+ },
+ "per_frame": [
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 32,
+   "local": 32,
+   "psnr": 28.993595123291016,
+   "ssim": 0.9393194913864136,
+   "lpips": 0.04530342295765877
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 33,
+   "local": 33,
+   "psnr": 29.0638370513916,
+   "ssim": 0.9407544732093811,
+   "lpips": 0.04814252257347107
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 34,
+   "local": 34,
+   "psnr": 29.208332061767578,
+   "ssim": 0.9426862597465515,
+   "lpips": 0.04756307601928711
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 35,
+   "local": 35,
+   "psnr": 28.62747573852539,
+   "ssim": 0.9354144334793091,
+   "lpips": 0.04295748099684715
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 36,
+   "local": 36,
+   "psnr": 28.9671688079834,
+   "ssim": 0.9388461709022522,
+   "lpips": 0.04344244673848152
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 37,
+   "local": 37,
+   "psnr": 29.049762725830078,
+   "ssim": 0.9401142001152039,
+   "lpips": 0.03752771019935608
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 38,
+   "local": 38,
+   "psnr": 28.80306053161621,
+   "ssim": 0.9382233619689941,
+   "lpips": 0.0495636910200119
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 39,
+   "local": 39,
+   "psnr": 28.906845092773438,
+   "ssim": 0.9394751787185669,
+   "lpips": 0.04304702207446098
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 40,
+   "local": 40,
+   "psnr": 28.83327293395996,
+   "ssim": 0.9380918741226196,
+   "lpips": 0.04172223061323166
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 41,
+   "local": 41,
+   "psnr": 28.95775032043457,
+   "ssim": 0.939945638179779,
+   "lpips": 0.03437187150120735
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 42,
+   "local": 42,
+   "psnr": 28.865917205810547,
+   "ssim": 0.9379034042358398,
+   "lpips": 0.04622621834278107
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 43,
+   "local": 43,
+   "psnr": 27.86271095275879,
+   "ssim": 0.9253189563751221,
+   "lpips": 0.044381700456142426
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 44,
+   "local": 44,
+   "psnr": 28.711528778076172,
+   "ssim": 0.9347058534622192,
+   "lpips": 0.04269126057624817
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 45,
+   "local": 45,
+   "psnr": 28.877952575683594,
+   "ssim": 0.9379828572273254,
+   "lpips": 0.04729119688272476
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 46,
+   "local": 46,
+   "psnr": 28.465229034423828,
+   "ssim": 0.9348774552345276,
+   "lpips": 0.048866745084524155
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 47,
+   "local": 47,
+   "psnr": 28.63416862487793,
+   "ssim": 0.9349685311317444,
+   "lpips": 0.057477157562971115
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 48,
+   "local": 48,
+   "psnr": 29.081375122070312,
+   "ssim": 0.94038325548172,
+   "lpips": 0.046185996383428574
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 49,
+   "local": 49,
+   "psnr": 29.11343002319336,
+   "ssim": 0.9414699077606201,
+   "lpips": 0.04852154478430748
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 50,
+   "local": 50,
+   "psnr": 29.192087173461914,
+   "ssim": 0.9433382153511047,
+   "lpips": 0.04583074152469635
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 51,
+   "local": 51,
+   "psnr": 28.600666046142578,
+   "ssim": 0.9355469942092896,
+   "lpips": 0.04246332123875618
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 52,
+   "local": 52,
+   "psnr": 28.9449462890625,
+   "ssim": 0.9387772083282471,
+   "lpips": 0.045423105359077454
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 53,
+   "local": 53,
+   "psnr": 29.035961151123047,
+   "ssim": 0.9399328231811523,
+   "lpips": 0.04101397842168808
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 54,
+   "local": 54,
+   "psnr": 28.784944534301758,
+   "ssim": 0.9377251863479614,
+   "lpips": 0.04699571430683136
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 55,
+   "local": 55,
+   "psnr": 28.831989288330078,
+   "ssim": 0.938930332660675,
+   "lpips": 0.04630032181739807
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 56,
+   "local": 56,
+   "psnr": 28.7619571685791,
+   "ssim": 0.9377962946891785,
+   "lpips": 0.04322421923279762
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 57,
+   "local": 57,
+   "psnr": 28.88821029663086,
+   "ssim": 0.9400179386138916,
+   "lpips": 0.03571595624089241
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 58,
+   "local": 58,
+   "psnr": 28.80017852783203,
+   "ssim": 0.938409149646759,
+   "lpips": 0.04801097512245178
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 59,
+   "local": 59,
+   "psnr": 27.838821411132812,
+   "ssim": 0.9260888695716858,
+   "lpips": 0.042456746101379395
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 60,
+   "local": 60,
+   "psnr": 28.712175369262695,
+   "ssim": 0.9359719157218933,
+   "lpips": 0.04447764903306961
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 61,
+   "local": 61,
+   "psnr": 28.875633239746094,
+   "ssim": 0.9393055438995361,
+   "lpips": 0.04643615335226059
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 62,
+   "local": 62,
+   "psnr": 28.510835647583008,
+   "ssim": 0.9367001056671143,
+   "lpips": 0.056988928467035294
+  },
+  {
+   "scene": "mock_scene_3",
+   "segment": 0,
+   "frame": 63,
+   "local": 63,
+   "psnr": 28.62725067138672,
+   "ssim": 0.9361723065376282,
+   "lpips": 0.05394343286752701
+  }
+ ],
+ "split": "test",
+ "checkpoint": "runs/mock_3k/last.pt",
+ "dataset": "mock"
+}
