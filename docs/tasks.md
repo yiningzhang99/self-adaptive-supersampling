@@ -216,6 +216,11 @@ gate before Stage 2. C wrote the code and tests; **B owns it from now on** (runs
   the source scenes; put the table in the PR and tell C the numbers (they decide whether Stage 2
   goes ahead).
 
+**B7 进度（11/28）：mock 上已跑，代码未改**
+- `--num-future 16`（mock_scene_0/1，每个 scene 4 个目标帧）：正确 30.9–32.7 dB，negated / zero / flip MV 13.3–16.9 dB，flip jitter 23.3–27.6 dB，coverage 0.72–0.97，kept 0.91–0.93。与参考值吻合。
+- `--reject-edges`：正确 31.2–33.4 dB（+0–0.7 dB），kept 0.89–0.91。
+- ⚠️ **QRISP 问题（需 C 决定）**：`target_frames` 要求 t..t+N 中没有静止帧。QRISP 训练段只有 30 帧，并且有静止段，所以 N=16 时 SunTempleBush、ScifiBaseNightStartStop（静止 9–19）和 ScifiBaseStartStop 一个目标帧都没有，只有 ScifiFacility 能跑。用 QRISP 段结构模拟：静止 9–19 时，N≤10 才有目标帧；ScifiBaseStartStop 需要 N≤8。可选方案：在 QRISP 上用 N=8，或者允许窗口里包含静止帧。
+
 ### B6. Visualization — `src/viz/`
 - Starting point: `scripts/compare_frames.py` (temporary, written by C) already draws LR input |
   bicubic | NSS | HR with zoomed crops, error maps, alpha / valid masks, per-frame PSNR and a GIF
