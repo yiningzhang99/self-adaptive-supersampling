@@ -8,8 +8,11 @@ import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.data.conventions import (MOCK, QRISP, UnverifiedConventionError, halton,  # noqa: E402
-                                  halton_jitter, to_canonical_mv)
+from src.data.conventions import (MOCK, QRISP, Conventions, UnverifiedConventionError,  # noqa: E402
+                                  decode_packed_rgba, halton, halton_jitter, to_canonical_color,
+                                  to_canonical_depth, to_canonical_jitter, to_canonical_mv)
+from src.data.qrisp_io import (frame_path, list_segments, read_exr_rgba, read_json,  # noqa: E402
+                               read_png_rgba)
 from src.data.dataset import ClipDataset, make_windows  # noqa: E402
 from src.data.mock import MockScene  # noqa: E402
 from conftest import TINY_PARAMS  # noqa: E402
@@ -24,9 +27,123 @@ def test_halton():
     assert np.allclose(halton_jitter(3, MOCK), halton_jitter(19, MOCK))   # cycle 16
 
 
-def test_unverified_qrisp_conventions_raise():
+def test_unverified_conventions_raise():
     with pytest.raises(UnverifiedConventionError):
-        to_canonical_mv(np.zeros((2, 4, 4)), QRISP)
+        to_canonical_mv(np.zeros((2, 4, 4)), Conventions(name="unverified"))
+
+
+# --------------------------------------------------------------------------- QRISP conventions
+def test_qrisp_conventions_complete():
+    """A3 exit condition: no QRISP field is left unverified (None)."""
+    missing = [k for k, v in vars(QRISP).items() if v is None]
+    assert not missing, missing
+
+
+def test_qrisp_color_srgb_rgba():
+    raw = np.zeros((4, 2, 3), np.uint8)
+    raw[:3, 0, 0], raw[:3, 0, 1], raw[:3, 0, 2] = 255, 128, 10
+    raw[3] = 77                                                    # alpha is ignored
+    c = to_canonical_color(raw, QRISP)
+    assert c.shape == (3, 2, 3) and c.dtype == np.float32
+    assert np.allclose(c[:, 0, 0], 1.0) and np.allclose(c[:, 1], 0.0)
+    assert np.allclose(c[:, 0, 1], ((128 / 255 + 0.055) / 1.055) ** 2.4, atol=1e-6)
+    assert np.allclose(c[:, 0, 2], 10 / 255 / 12.92, atol=1e-7)   # linear toe of the sRGB curve
+    with pytest.raises(ValueError):
+        to_canonical_color(raw[:3], QRISP)
+
+
+def _pack_rgba(d: np.ndarray) -> np.ndarray:
+    """Inverse of decode_packed_rgba for d in [0, 1): (h, w) -> uint8 (4, h, w)."""
+    out, rest = [], d.astype(np.float64)
+    for _ in range(4):
+        rest = rest * 255
+        byte = np.floor(rest)
+        out.append(byte)
+        rest = rest - byte
+    return np.stack(out).astype(np.uint8)
+
+
+def test_packed_depth_decode_and_linearize():
+    d = np.array([[0.0, 0.001], [0.0053, 0.7298]])
+    packed = _pack_rgba(d)
+    assert np.abs(decode_packed_rgba(packed)[0] - d).max() < 255.0 ** -4
+    near, far = 0.3, 1000.0
+    z = to_canonical_depth(packed, QRISP, near, far)
+    assert z.shape == (1, 2, 2) and z.dtype == np.float32
+    assert np.allclose(z[0], near + d * (far - near), rtol=1e-6)
+    assert z[0, 0, 0] == pytest.approx(near) and (np.diff(z.ravel()) > 0).all()   # larger = farther
+    with pytest.raises(ValueError):
+        to_canonical_depth(packed, QRISP)                          # near / far required
+
+
+def test_qrisp_mv_units_signs_and_order():
+    h, w = 4, 8
+    raw = np.zeros((2, h, w), np.float32)
+    raw[0], raw[1] = 0.01, 0.02                                    # EXR R (x), G (y): UV, y up, cur - prev
+    conv = replace(QRISP, mv_includes_jitter=False)
+    mv = to_canonical_mv(raw, conv)
+    assert np.allclose(mv[0], -0.01 * w) and np.allclose(mv[1], 0.02 * h)
+    swapped = to_canonical_mv(raw[::-1].copy(), replace(conv, mv_channel_order="yx"))
+    assert np.allclose(swapped, mv)
+    with pytest.raises(ValueError):
+        to_canonical_mv(raw, replace(conv, mv_channel_order="zz"))
+
+
+def test_qrisp_mv_jitter_removed():
+    raw = np.zeros((2, 3, 5), np.float32)
+    raw[0], raw[1] = 0.1, -0.2
+    plain = to_canonical_mv(raw, replace(QRISP, mv_includes_jitter=False))
+    jc, jp = np.array([0.25, -0.1], np.float32), np.array([-0.125, 0.3], np.float32)
+    mv = to_canonical_mv(raw, QRISP, jc, jp)
+    assert np.allclose(mv, plain - (jc - jp)[:, None, None])
+    with pytest.raises(ValueError):
+        to_canonical_mv(raw, QRISP)                                # jitter of both frames required
+
+
+def test_qrisp_jitter_y_up():
+    j = to_canonical_jitter(np.array([0.4375, -0.2407]), QRISP)
+    assert j.dtype == np.float32 and np.allclose(j, [0.4375, 0.2407])
+
+
+def test_qrisp_io_channel_order(tmp_path):
+    """Readers return R, G, B, A order (cv2 stores BGRA)."""
+    import cv2
+    rgba = np.zeros((2, 3, 4), np.uint8)
+    rgba[..., 0], rgba[..., 1], rgba[..., 2], rgba[..., 3] = 10, 20, 30, 40
+    cv2.imwrite(str(tmp_path / "x.png"), rgba[..., [2, 1, 0, 3]])
+    got = read_png_rgba(tmp_path / "x.png")
+    assert got.shape == (4, 2, 3) and list(got[:, 0, 0]) == [10, 20, 30, 40]
+    f = rgba.astype(np.float32) / 100
+    cv2.imwrite(str(tmp_path / "x.exr"), f[..., [2, 1, 0, 3]])
+    assert np.allclose(read_exr_rgba(tmp_path / "x.exr")[:, 0, 0], [0.1, 0.2, 0.3, 0.4], atol=1e-3)
+
+
+QRISP_SCENE = Path(__file__).resolve().parents[1] / "data" / "qrisp" / "ScifiFacility"
+
+
+@pytest.mark.skipif(not QRISP_SCENE.exists(), reason="QRISP data not downloaded")
+def test_qrisp_real_frame_converts():
+    """One real frame through the QRISP conventions: shapes, ranges, signs."""
+    assert list_segments(QRISP_SCENE)[0] == (0, 30)
+    seg, t = 0, 15
+    cam = read_json(frame_path(QRISP_SCENE, "540p", "CameraData", seg, t, "json"))
+    cam0 = read_json(frame_path(QRISP_SCENE, "540p", "CameraData", seg, t - 1, "json"))
+    raw_j = lambda c: np.array([c["jitter_offset"]["x"], c["jitter_offset"]["y"]])  # noqa: E731
+    jc, jp = to_canonical_jitter(raw_j(cam), QRISP), to_canonical_jitter(raw_j(cam0), QRISP)
+    color = to_canonical_color(read_png_rgba(frame_path(QRISP_SCENE, "540p", "MipBiasMinus1Jittered", seg, t, "png")), QRISP)
+    depth = to_canonical_depth(read_png_rgba(frame_path(QRISP_SCENE, "540p", "DepthMipBiasMinus1Jittered", seg, t, "png")),
+                               QRISP, cam["near"], cam["far"])
+    mv = to_canonical_mv(read_exr_rgba(frame_path(QRISP_SCENE, "540p", "MotionVectorsMipBiasMinus1Jittered", seg, t, "exr"))[:2],
+                         QRISP, jc, jp)
+    hr = to_canonical_color(read_png_rgba(frame_path(QRISP_SCENE, "1080p", "Enhanced", seg, t, "png")), QRISP)
+    assert color.shape == (3, 540, 960) and hr.shape == (3, 1080, 1920)
+    assert depth.shape == (1, 540, 960) and mv.shape == (2, 540, 960)
+    assert 0 <= color.min() and color.max() <= 1 and 0 <= hr.min() and hr.max() <= 1
+    assert (depth >= cam["near"]).all() and (depth <= cam["far"]).all()
+    assert (np.abs(jc) <= 0.5).all()
+    plain = to_canonical_mv(read_exr_rgba(frame_path(QRISP_SCENE, "540p", "MotionVectorsMipBiasMinus1", seg, t, "exr"))[:2],
+                            replace(QRISP, mv_includes_jitter=False))
+    assert np.median(np.abs(mv - plain)) < 0.05                    # jitter removed -> plain MVs
 
 
 def test_mv_conversion_units_and_signs():
