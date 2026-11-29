@@ -150,6 +150,12 @@ to QRISP when A4 lands.
   is decided once A2 knows QRISP's color space — leave a TODO until then.
 - Tests: identical images → PSNR = inf/large, SSIM = 1, LPIPS ≈ 0; noise lowers all.
 
+**B1 进度（11/28，分支 `b/metrics`）：已完成**
+- `src/eval/metrics.py`：新增 `ssim`、`lpips`（AlexNet，每个设备只加载一次）和 `to_metric_space`，`psnr` 保留。
+- 指标统一在 **sRGB** 下计算（QRISP 原图是 sRGB），每个指标在函数内部自己做转换。要改只需改 `METRIC_SPACE`。B3 用论文的 29.51 dB 验证。
+- 注意：Stage 1 的 `val_psnr` 现在也是 sRGB，在 mock 上比 linear 高 1–2 dB。
+- 测试：`tests/test_metrics.py`，SSIM 和 skimage 的误差 < 1e-4。
+
 ### B2. Evaluation runner — `src/eval/runner.py` + `scripts/evaluate.py`
 ```
 python scripts/evaluate.py --method bicubic                       --split test --frames second_half
