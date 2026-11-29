@@ -60,7 +60,9 @@ Extract under `data/qrisp/` (layout: TBD, see `docs/data_conventions.md`).
 | Stage 1 training | `python scripts/train.py [--max-steps N] [--run-name NAME]` | runs on mock |
 | Memory/speed benchmark | `python scripts/benchmark.py [--crop 128]` | done |
 | Dynamic signal check (model-free) | `python scripts/run_dynamic_check.py [--split source_train]` | runs on mock |
-| Evaluation | TBD | TBD |
+| Static signal check (model-free) | `python scripts/run_static_check.py [--split source_train]` | runs on mock |
+| Evaluation (PSNR / SSIM / LPIPS, sRGB) | `python scripts/evaluate.py --method bicubic\|nss [--checkpoint runs/X/best.pt] --split test --frames second_half` | runs on mock |
+| Figures / videos | `python scripts/visualize.py crops\|video\|masks\|psnr-plot ...` (see the script docstring) | runs on mock |
 | Stage 2 adaptation | TBD | TBD |
 
 ## 4. Repository layout
