@@ -105,5 +105,22 @@ See `src/data/conventions.py`. Summary:
 
 ## Checks
 - A2 inspection: `python scripts/inspect_qrisp.py` → every value in the table above (output quoted in the Evidence column).
-- Warp check: `python scripts/run_warp_check.py ...` → result:
+- Warp check (A5): `python scripts/run_warp_check.py --dataset qrisp` (8 moving + 8 static frames per
+  scene; PSNR of the warped HR frame t−1 vs HR frame t on valid pixels, linear RGB) → **all scenes pass**:
+
+  | Scene | moving: correct / negated / zero (dB) | static: correct (dB), unchanged pixels |
+  |---|---|---|
+  | AbandonedSchool | 34.9 / 23.0 / 23.7 | 57.6, 97.2 % |
+  | ScifiBaseNightStartStop | 38.6 / 23.4 / 24.4 | 53.6, 99.0 % |
+  | ScifiBaseStartStop | 32.7 / 17.8 / 19.5 | 52.7, 99.6 % |
+  | ScifiFacility | 29.3 / 15.0 / 16.5 | 91.9, 100 % |
+  | SeaPort | 27.5 / 17.7 / 18.2 | 37.7, 95.5 % |
+  | SpaceShipDemo | 36.8 / 24.4 / 25.9 | 54.7, 94.0 % |
+  | SunTempleBush | 30.4 / 20.5 / 21.8 | 42.2, 97.5 % |
+
+  Moving frames: correct MVs beat negated / zero MVs by 10–15 dB. Static frames: near-lossless
+  except where the scene animates without MVs (SeaPort: swinging lamps, flickering lights and
+  specular glints; the median per-pixel difference is 0, but those ~1–2 % of pixels pull the mean
+  PSNR to 37.7 dB). Criterion for static frames: ≥ 40 dB or ≥ 95 % of valid pixels within 1/255.
+  Mock data gives correct 34–39 dB, negated 14–19 dB, zero 17–22 dB (the reference numbers).
 - Static signal check: → result:

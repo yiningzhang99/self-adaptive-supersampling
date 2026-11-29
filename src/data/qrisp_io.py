@@ -36,7 +36,15 @@ def read_exr_rgba(path: str | Path) -> np.ndarray:
     Input: path of the EXR file (channels A, B, G, R).
     Output: float32 array (4, h, w) in R, G, B, A order.
     """
-    img = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+    try:
+        img = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+    except cv2.error as e:
+        if "OpenEXR codec is disabled" in str(e):
+            raise RuntimeError(
+                "OpenCV's EXR reader is off: cv2 was imported before OPENCV_IO_ENABLE_OPENEXR was set. "
+                "Import src (any src.* module) before cv2, or set OPENCV_IO_ENABLE_OPENEXR=1 in the "
+                "environment.") from e
+        raise
     if img is None:
         raise FileNotFoundError(path)
     if img.ndim != 3 or img.shape[2] != 4:
