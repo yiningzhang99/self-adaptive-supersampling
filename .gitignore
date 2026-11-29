@@ -12,6 +12,11 @@
 *.exr
 *.zip
 
+# Figures and videos: regenerate with scripts/visualize.py into outputs/ (numbers as JSON/CSV may be committed)
+*.mp4
+*.gif
+results/**/figures/
+
 # Local config overrides
 configs/local.yaml
 

@@ -1,0 +1,16 @@
+# QRISP settings, merged over default.yaml:
+#     python scripts/<script>.py --config configs/qrisp.yaml ...
+# Only keys that differ from default.yaml go here.
+
+dataset:
+  name: qrisp                # qrisp_cache after `python scripts/build_cache.py` (much faster to train)
+  window_len: 30             # training segments are already 30-frame clips
+
+# PROVISIONAL split (Nov 29): only 4 of the 10 training scenes are downloaded, so the checks can
+# run now. Dev = SunTempleBush, the only non-sci-fi scene of the four (ScifiBaseNightStartStop is
+# a night variant of ScifiBaseStartStop, too similar to measure a generalization gap).
+# B4 replaces this with the final split (9 source + 1 dev) once all 10 scenes are on disk.
+splits:
+  source_train: [ScifiFacility, ScifiBaseStartStop, ScifiBaseNightStartStop]
+  adapt_dev: [SunTempleBush]
+  test: [AbandonedSchool, SeaPort, SpaceShipDemo]

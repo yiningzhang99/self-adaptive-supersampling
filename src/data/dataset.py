@@ -6,6 +6,8 @@ DataLoader adds the batch axis: (B,T,...).
 
 Crops: the HR crop origin is a multiple of `scale`, so LR and HR crops cover exactly the
 same area and jitter / motion vectors (both relative quantities) stay valid unchanged.
+If the source has `load_crop` (CachedSource), only the crop window is read from disk;
+otherwise full frames are loaded and cropped. Both paths give identical clips.
 No flips/rotations: they would require flipping MV and jitter signs (add later if needed).
 """
 from __future__ import annotations
@@ -64,6 +66,7 @@ class ClipDataset(Dataset):
             raise ValueError("no clip fits in the given windows; reduce clip_len")
         self.samples_per_epoch = samples_per_epoch
         self.rng = random.Random(seed)
+        self._sizes: dict[str, tuple[int, int]] = {}     # scene -> LR (h, w)
 
     def __len__(self):
         return self.samples_per_epoch or len(self.starts)
@@ -73,23 +76,43 @@ class ClipDataset(Dataset):
             scene, s = self.starts[self.rng.randrange(len(self.starts))]
         else:
             scene, s = self.starts[i]
-        frames = [self.source.load_frame(scene, s + k, with_hr=self.with_hr) for k in range(self.clip_len)]
-        clip = {k: torch.stack([f[k] for f in frames]) for k in frames[0]}
-
-        if self.crop_hr is not None:
-            h, w = clip["color"].shape[-2:]
-            ch = self.crop_hr // self.scale
-            if ch > min(h, w):
-                raise ValueError(f"crop {self.crop_hr} larger than frame")
-            if self.random_crop:
-                y0, x0 = self.rng.randint(0, h - ch), self.rng.randint(0, w - ch)
+        idxs = range(s, s + self.clip_len)
+        if self.crop_hr is None:
+            frames = [self.source.load_frame(scene, i, with_hr=self.with_hr) for i in idxs]
+        else:
+            y0, x0, ch = self._crop_window(scene)
+            if hasattr(self.source, "load_crop"):          # read only the window (frame cache)
+                frames = [self.source.load_crop(scene, i, y0, x0, ch, with_hr=self.with_hr) for i in idxs]
             else:
-                y0, x0 = (h - ch) // 2, (w - ch) // 2
-            for k in ("color", "depth", "mv"):
-                clip[k] = clip[k][..., y0:y0 + ch, x0:x0 + ch]
-            if "hr" in clip:
-                s_ = self.scale
-                clip["hr"] = clip["hr"][..., y0 * s_:(y0 + ch) * s_, x0 * s_:(x0 + ch) * s_]
+                frames = [self._crop(self.source.load_frame(scene, i, with_hr=self.with_hr), y0, x0, ch)
+                          for i in idxs]
+        clip = {k: torch.stack([f[k] for f in frames]) for k in frames[0]}
         clip["scene"] = scene
         clip["start"] = s
         return clip
+
+    def _lr_size(self, scene: str) -> tuple[int, int]:
+        """LR frame size of a scene (cached; FrameSource.lr_size may load a frame)."""
+        if scene not in self._sizes:
+            self._sizes[scene] = tuple(self.source.lr_size(scene))
+        return self._sizes[scene]
+
+    def _crop_window(self, scene: str) -> tuple[int, int, int]:
+        """LR crop window (y0, x0, size): random or centered."""
+        h, w = self._lr_size(scene)
+        ch = self.crop_hr // self.scale
+        if ch > min(h, w):
+            raise ValueError(f"crop {self.crop_hr} larger than frame")
+        if self.random_crop:
+            return self.rng.randint(0, h - ch), self.rng.randint(0, w - ch), ch
+        return (h - ch) // 2, (w - ch) // 2, ch
+
+    def _crop(self, frame: dict, y0: int, x0: int, ch: int) -> dict:
+        """Crop one full frame to the LR window (and the matching HR window)."""
+        out = dict(frame)
+        for k in ("color", "depth", "mv"):
+            out[k] = frame[k][..., y0:y0 + ch, x0:x0 + ch]
+        if "hr" in frame:
+            s_ = self.scale
+            out["hr"] = frame["hr"][..., y0 * s_:(y0 + ch) * s_, x0 * s_:(x0 + ch) * s_]
+        return out

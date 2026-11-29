@@ -126,3 +126,14 @@ def test_dynamic_signal_reduces_to_static(tiny_root):
     """In the static segment (zero MVs) the check is the static accumulation (B5)."""
     res = dynamic_signal(MockSource(tiny_root), "tiny", 0, 15)
     assert res["psnr"] > 30 and res["coverage"] > 0.95 and res["valid_frac"] > 0.95, res
+
+
+def test_dynamic_check_target_frames(tiny_root):
+    """Tiny scene: frames 0-15 static, 16-23 moving. N=4: moving-only windows start at 16..19;
+    --allow-static admits every window that fits in the segment."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from run_dynamic_check import static_fraction, target_frames
+    src = MockSource(tiny_root)
+    assert target_frames(src, "tiny", 4, 1) == [16, 17, 18, 19]
+    assert target_frames(src, "tiny", 4, 1, allow_static=True) == list(range(20))
+    assert static_fraction(src, "tiny", 14, 4) == 0.4 and static_fraction(src, "tiny", 16, 4) == 0.0

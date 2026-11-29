@@ -206,3 +206,13 @@ def test_clip_dataset_shapes_and_alignment(tiny_root):
     # LR crop and HR crop cover the same area: box-downsampled HR ~ LR (loosely)
     hr_down = torch.nn.functional.avg_pool2d(c["hr"], 2)
     assert (hr_down - c["color"]).abs().mean() < 0.1
+
+
+def test_config_override_merges_over_default():
+    """--config configs/qrisp.yaml only changes the keys it lists."""
+    from src.config import load_config
+    base, q = load_config(), load_config("configs/qrisp.yaml")
+    assert q["dataset"]["name"] == "qrisp" and q["dataset"]["scale"] == base["dataset"]["scale"]
+    assert q["splits"]["test"] == ["AbandonedSchool", "SeaPort", "SpaceShipDemo"]
+    assert q["splits"]["test_adapt_fraction"] == base["splits"]["test_adapt_fraction"]
+    assert q["train"] == base["train"] and q["model"] == base["model"]

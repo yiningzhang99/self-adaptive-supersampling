@@ -72,3 +72,19 @@ def test_make_source_qrisp_cache(cached):
     _, _, root = cached
     cfg = {"dataset": {"name": "qrisp_cache"}, "paths": {"cache_root": str(root), "data_root": "unused"}}
     assert isinstance(make_source(cfg), CachedSource)
+
+
+def test_random_crop_clips_identical_with_and_without_load_crop(cached):
+    """ClipDataset reads only the crop window from the cache (load_crop); clips must equal the
+    crop-after-load path of MockSource with the same seed (same starts and windows)."""
+    src, cache, _ = cached
+    kw = dict(clip_len=3, crop_hr=16, random_crop=True, samples_per_epoch=5, seed=7)
+    ds = ClipDataset(cache, make_windows(cache, ["tiny"], 8), **kw)
+    ref = ClipDataset(src, make_windows(src, ["tiny"], 8), **kw)
+    for i in range(5):
+        a, b = ds[i], ref[i]
+        assert a["start"] == b["start"]
+        for k in ("depth", "mv", "jitter"):
+            assert torch.equal(a[k], b[k]), k
+        for k in ("color", "hr"):
+            assert torch.allclose(a[k], b[k], atol=1e-3), k
