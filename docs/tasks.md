@@ -192,6 +192,12 @@ The method's premise: averaging jittered LR samples per HR pixel reproduces the 
   check either on top of `accumulate_future` / `apply_variant`, or directly with
   `accumulate_to_hr` as above, but add the flipped-x control there too.
 
+**B5 进度（11/28，分支 `b/static-check`）：mock 上已完成**
+- `src/checks/static_signal.py` 加 `scripts/run_static_check.py --split <split>`：对每个静止段累加 jitter 采样，与 HR 比较（linear RGB，只算有采样的像素），并报告 coverage 和 spp。对照组为 x 翻转、y 翻转和零 jitter。结果写入 `runs/checks/static_<split>.csv`。
+- mock 结果（16 帧）：正确 jitter 为 37.8 / 36.1 / 37.2 dB（scene 0 / 1 / 3），对照组 18.7–25.1 dB，coverage 1.0，spp 4.0。
+- 测试：`tests/test_static_signal.py`，与 `test_data.py` 的 numpy 实现误差 < 1e-3。
+- 待做：A4 合并后在 QRISP 上跑。
+
 ### B7. Dynamic signal check (code exists) — `src/checks/dynamic_signal.py` + `scripts/run_dynamic_check.py`
 The premise for moving frames: LR samples of frames t+1 .. t+N, traced back to frame t through
 MVs (`trace_to_past`) and filtered by the depth test, average to `hr_t`. This is the model-free
