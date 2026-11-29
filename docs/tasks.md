@@ -208,6 +208,12 @@ The method's premise: averaging jittered LR samples per HR pixel reproduces the 
   check either on top of `accumulate_future` / `apply_variant`, or directly with
   `accumulate_to_hr` as above, but add the flipped-x control there too.
 
+**B5 进度（11/28，分支 `b/static-check`）：mock 上已完成**
+- `src/checks/static_signal.py` 加 `scripts/run_static_check.py --split <split>`：对每个静止段累加 jitter 采样，与 HR 比较（linear RGB，只算有采样的像素），并报告 coverage 和 spp。对照组为 x 翻转、y 翻转和零 jitter。结果写入 `runs/checks/static_<split>.csv`。
+- mock 结果（16 帧）：正确 jitter 为 37.8 / 36.1 / 37.2 dB（scene 0 / 1 / 3），对照组 18.7–25.1 dB，coverage 1.0，spp 4.0。
+- 测试：`tests/test_static_signal.py`，与 `test_data.py` 的 numpy 实现误差 < 1e-3。
+- 待做：A4 合并后在 QRISP 上跑。
+
 ### B7. Dynamic signal check (code exists) — `src/checks/dynamic_signal.py` + `scripts/run_dynamic_check.py`
 The premise for moving frames: LR samples of frames t+1 .. t+N, traced back to frame t through
 MVs (`trace_to_past`) and filtered by the depth test, average to `hr_t`. This is the model-free
@@ -225,6 +231,11 @@ gate before Stage 2. C wrote the code and tests; **B owns it from now on** (runs
 - On QRISP: run once A4 + A5 pass. Done when correct ≫ all wrong variants on moving segments of
   the source scenes; put the table in the PR and tell C the numbers (they decide whether Stage 2
   goes ahead).
+
+**B7 进度（11/28）：mock 上已跑，代码未改**
+- `--num-future 16`（mock_scene_0/1，每个 scene 4 个目标帧）：正确 30.9–32.7 dB，negated / zero / flip MV 13.3–16.9 dB，flip jitter 23.3–27.6 dB，coverage 0.72–0.97，kept 0.91–0.93。与参考值吻合。
+- `--reject-edges`：正确 31.2–33.4 dB（+0–0.7 dB），kept 0.89–0.91。
+- ⚠️ **QRISP 问题（需 C 决定）**：`target_frames` 要求 t..t+N 中没有静止帧。QRISP 训练段只有 30 帧，并且有静止段，所以 N=16 时 SunTempleBush、ScifiBaseNightStartStop（静止 9–19）和 ScifiBaseStartStop 一个目标帧都没有，只有 ScifiFacility 能跑。用 QRISP 段结构模拟：静止 9–19 时，N≤10 才有目标帧；ScifiBaseStartStop 需要 N≤8。可选方案：在 QRISP 上用 N=8，或者允许窗口里包含静止帧。
 
 ### B6. Visualization — `src/viz/`
 - Starting point: `scripts/compare_frames.py` (temporary, written by C) already draws LR input |
