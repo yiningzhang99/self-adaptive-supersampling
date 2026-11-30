@@ -153,7 +153,7 @@ to QRISP when A4 lands.
 
 **B1 进度（11/28，分支 `b/metrics`）：已完成**
 - `src/eval/metrics.py`：新增 `ssim`、`lpips`（AlexNet，每个设备只加载一次）和 `to_metric_space`，`psnr` 保留。
-- 指标统一在 **sRGB** 下计算（QRISP 原图是 sRGB），每个指标在函数内部自己做转换。要改只需改 `METRIC_SPACE`。B3 在 QRISP 上用论文的 29.51 dB 验证：sRGB 下低 3 dB，linear 下高 1 dB，由 C 决定用哪个（见 B3）。
+- 指标统一在 **sRGB** 下计算（QRISP 原图是 sRGB），每个指标在函数内部自己做转换。要改只需改 `METRIC_SPACE`。B3 在 QRISP 上用论文的 29.51 dB 验证：sRGB 下低 3 dB，linear 且按场景平均时吻合（29.2–30.0），由 C 决定用哪个（见 B3）。新增 `srgb_to_linear`。
 - 注意：Stage 1 的 `val_psnr` 现在也是 sRGB，在 mock 上比 linear 高 1–2 dB。
 - 测试：`tests/test_metrics.py`，SSIM 和 skimage 的误差 < 1e-4。
 
@@ -189,7 +189,7 @@ python scripts/evaluate.py --method bicubic --split test --frames full     # san
 
 **B3 进度（11/29）：QRISP 已完成，结果见 `results/qrisp/README.md`**
 - 测试集 bicubic（sRGB）：全部帧 **26.46 dB** / SSIM 0.807 / LPIPS 0.207，后半段 25.88 dB。分场景：AbandonedSchool 25.23、SeaPort 23.44、SpaceShipDemo 29.19 dB。
-- ⚠️ 比论文的 29.51 低约 3 dB，但不是读取代码的问题：直接读 PNG 重算，结果同样是 26.46。用 sRGB 打分时，无论哪种输入或插值方式都到不了 29.51；改用 linear 打分是 30.3–31.0。论文的数字可能不是在 sRGB 空间算的。**需 C 决定**：保持 sRGB，还是改用 linear（`METRIC_SPACE`）。
+- ⚠️ 比论文的 29.51 低约 3 dB，但不是读取代码的问题：`scripts/run_bicubic_sweep.py` 直接读 PNG，对全部 1500 帧算遍各种输入、插值和打分空间的组合，我们这一组得到的数完全一样（26.46 / 25.88）。用 sRGB 打分时没有任何组合能到 29.51；**改用 linear 打分并按场景平均，得到 29.2–30.0 dB，正好包住 29.51**，说明论文很可能是 linear 打分、按场景平均。**需 C 决定**：保持 sRGB，还是改用 linear（`METRIC_SPACE`）。
 
 ### B4. Choose the dev scene — `configs/default.yaml`
 - Among the 10 training scenes, pick the one most visually distinct from the other 9 (look at
@@ -269,6 +269,7 @@ gate before Stage 2. C wrote the code and tests; **B owns it from now on** (runs
 - QRISP 已下载到 B 的 Mac：3 个测试场景和 A 已有的 4 个训练场景，只解压了 540p 和 1080p，`data/qrisp/` 共 52 GB，帧数与 A 一致。
 - 等 C：① 打分空间用 sRGB 还是 linear（B3）；② B7 在 QRISP 上的 N（16 只有 ScifiFacility 能用，8 四个场景都有）；③ 合并 PR #10；④ QRISP 的 NSS checkpoint（用来评估 NSS 和画图）。
 - 等数据：B4 需要剩下的 6 个训练场景。
+- 给组员用的：`scripts/extract_qrisp.sh <下载目录>`（合并分卷，跳过 270p 和 360p，解压到 `data/qrisp/`），`configs/local.example.yaml`（复制成 `configs/local.yaml` 即可用 QRISP）。
 
 **B dates:** B1, B2, B5 on mock by **Nov 30** · B3 (QRISP) and B4 within one day of A4 ·
 B7 on QRISP within one day of A5 · B6 by **Dec 4**.

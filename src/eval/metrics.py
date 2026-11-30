@@ -31,6 +31,17 @@ def linear_to_srgb(x: torch.Tensor) -> torch.Tensor:
     return torch.where(x <= 0.0031308, 12.92 * x, 1.055 * x.clamp(min=0.0031308) ** (1 / 2.4) - 0.055)
 
 
+def srgb_to_linear(x: torch.Tensor) -> torch.Tensor:
+    """IEC 61966-2-1 sRGB decoding (torch version of the one in conventions.to_canonical_color).
+
+    Args:
+        x (...): sRGB-encoded values in [0, 1].
+    Returns:
+        (...) linear values in [0, 1].
+    """
+    return torch.where(x <= 0.04045, x / 12.92, ((x.clamp(min=0.04045) + 0.055) / 1.055) ** 2.4)
+
+
 def to_metric_space(img: torch.Tensor) -> torch.Tensor:
     """Map a canonical image to the space all metrics are computed in.
 

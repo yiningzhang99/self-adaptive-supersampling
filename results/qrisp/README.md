@@ -17,22 +17,25 @@ input), bicubic in linear RGB, reference = `1080p/Enhanced`.
 
 Per scene (full): AbandonedSchool 25.23, SeaPort 23.44, SpaceShipDemo 29.19 dB.
 
-**Paper: 29.51 dB, we get 26.46 dB (−3 dB).** Not a loader bug: `checks/qrisp_bicubic_sweep.csv`
-recomputes PSNR straight from the PNGs (no project loader) for every test frame, and reproduces
-26.46 dB for our setting. No sRGB-space setting reaches 29.51 dB (mean over frames, full set):
+**Paper: 29.51 dB, we get 26.46 dB (−3 dB).** Not a loader bug. `python scripts/run_bicubic_sweep.py
+--split test` (src/checks/bicubic_sweep.py, per-frame CSV in `checks/qrisp_bicubic_sweep.csv`)
+recomputes PSNR straight from the PNGs for all 1500 test frames under every combination of input
+folder × upsampler × interpolation space × metric space, and reproduces our 26.46 / 25.88 dB
+exactly. Full set, bicubic:
 
-| Input (540p) | bicubic, sRGB interp. | bicubic, linear interp. | bilinear, sRGB |
-|---|---|---|---|
-| Native | 27.66 | 27.16 | 27.87 |
-| MipBiasMinus1 | 28.20 | 27.54 | 28.66 |
-| MipBiasMinus1Jittered (ours) | 26.96 | **26.46** | 27.58 |
-| 1080p Native (not an upsampler) | 32.00 | | |
+| Input (540p) | interp. | metric sRGB, mean over frames | metric linear, mean over frames | metric linear, **mean over scenes** |
+|---|---|---|---|---|
+| MipBiasMinus1Jittered (ours) | linear | **26.46** (ours) | 30.22 | **29.22** |
+| Native | sRGB | 27.66 | 31.08 | 29.97 |
+| MipBiasMinus1 | sRGB | 28.20 | 31.49 | 30.43 |
+| 1080p Native (not an upsampler) | – | 32.00 | 35.47 | |
 
-With PSNR computed in **linear** RGB (every 10th frame, n = 150): jittered input 30.3 dB,
-Native input 31.0 dB. So the paper's number sits between our sRGB (26.5–27.2) and linear
-(30.3–31.0) values; it was most likely not computed in sRGB. Decision for C: keep sRGB
-(standard for 8-bit images, LPIPS needs it), or switch `METRIC_SPACE` to linear to be comparable
-with the paper's table. Either way, all methods are scored the same way.
+No sRGB-space setting reaches 29.51 dB (best: 28.66, MipBiasMinus1 + bilinear). **Linear-space
+PSNR averaged over the 3 scenes gives 29.2–30.0 dB, which brackets the paper's 29.51**, so the
+paper most likely scored in linear RGB, mean over scenes. Decision for C: keep sRGB (standard for
+8-bit images; LPIPS needs sRGB anyway), or switch `METRIC_SPACE` to linear for PSNR / SSIM to
+be comparable with the paper's table. Either way all methods are scored the same way. Per scene,
+ours in linear: AbandonedSchool 30.14, SeaPort 24.23, SpaceShipDemo 33.30 dB.
 
 ## B5. Static signal check (`checks/qrisp_static_source_train.csv`)
 

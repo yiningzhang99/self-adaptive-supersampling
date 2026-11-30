@@ -49,7 +49,15 @@ component can be tested against ground truth.
 
 **QRISP (real data):** register with your own Qualcomm OneID and download from
 <https://www.qualcomm.com/developer/software/qualcomm-rasterized-images-dataset>.
-Extract under `data/qrisp/` (layout: TBD, see `docs/data_conventions.md`).
+Put all parts of a scene (`<name>.z01`, `<name>.zip`, ...) in one folder, then
+
+```bash
+bash scripts/extract_qrisp.sh ~/Downloads        # merges split archives, skips 270p/360p -> data/qrisp/
+cp configs/local.example.yaml configs/local.yaml # dataset: qrisp + the scenes you have (edit)
+```
+
+Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 4 training scenes, 540p +
+1080p only: 52 GB.
 
 ## 3. Running
 
@@ -59,9 +67,10 @@ Extract under `data/qrisp/` (layout: TBD, see `docs/data_conventions.md`).
 | Unit tests | `pytest -q` | done |
 | Stage 1 training | `python scripts/train.py [--max-steps N] [--run-name NAME]` | runs on mock |
 | Memory/speed benchmark | `python scripts/benchmark.py [--crop 128]` | done |
-| Dynamic signal check (model-free) | `python scripts/run_dynamic_check.py [--split source_train]` | runs on mock |
-| Static signal check (model-free) | `python scripts/run_static_check.py [--split source_train]` | runs on mock |
-| Evaluation (PSNR / SSIM / LPIPS, sRGB) | `python scripts/evaluate.py --method bicubic\|nss [--checkpoint runs/X/best.pt] --split test --frames second_half` | runs on mock |
+| Dynamic signal check (model-free) | `python scripts/run_dynamic_check.py [--split source_train] [--num-future 8]` | runs on mock + QRISP |
+| Static signal check (model-free) | `python scripts/run_static_check.py [--split source_train]` | runs on mock + QRISP |
+| Evaluation (PSNR / SSIM / LPIPS, sRGB) | `python scripts/evaluate.py --method bicubic\|nss [--checkpoint runs/X/best.pt] --split test --frames second_half [--device mps]` | runs on mock + QRISP (bicubic) |
+| Bicubic setting sweep (B3 diagnostic) | `python scripts/run_bicubic_sweep.py --split test [--device mps]` | runs on QRISP |
 | Figures / videos | `python scripts/visualize.py crops\|video\|masks\|psnr-plot ...` (see the script docstring) | runs on mock |
 | Stage 2 adaptation | TBD | TBD |
 
