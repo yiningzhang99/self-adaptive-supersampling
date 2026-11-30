@@ -241,7 +241,7 @@ gate before Stage 2. C wrote the code and tests; **B owns it from now on** (runs
 - `--num-future 16`（mock_scene_0/1，每个 scene 4 个目标帧）：正确 30.9–32.7 dB，negated / zero / flip MV 13.3–16.9 dB，flip jitter 23.3–27.6 dB，coverage 0.72–0.97，kept 0.91–0.93。与参考值吻合。
 - `--reject-edges`：正确 31.2–33.4 dB（+0–0.7 dB），kept 0.89–0.91。
 - ⚠️ **QRISP 问题（需 C 决定）**：`target_frames` 要求 t..t+N 中没有静止帧。QRISP 训练段只有 30 帧，并且有静止段，所以 N=16 时 SunTempleBush、ScifiBaseNightStartStop（静止 9–19）和 ScifiBaseStartStop 一个目标帧都没有，只有 ScifiFacility 能跑。用 QRISP 段结构模拟：静止 9–19 时，N≤10 才有目标帧；ScifiBaseStartStop 需要 N≤8。可选方案：在 QRISP 上用 N=8，或者允许窗口里包含静止帧。
-- **QRISP 实跑（11/29）**：N=16 只有 ScifiFacility 有 40 个目标帧，正确 24.5 dB，错误 MV 13.6–14.8，翻转 jitter 22.6；N=8 时 4 个场景共 98 个目标帧，正确 24.7–29.5 dB，在 97/98 帧里赢过所有错误变体（错误 MV 低 8–11 dB，翻转 jitter 低 1.2–2.2 dB）。约定得到确认。
+- **QRISP 实跑（11/29）**：N=16 只有 ScifiFacility 有 40 个目标帧，正确 24.5 dB，错误 MV 13.6–14.8，翻转 jitter 22.6；N=8 时 4 个场景共 98 个目标帧，正确 24.7–29.5 dB，在 97/98 帧里赢过所有错误变体（错误 MV 低 8–11 dB，翻转 jitter 低 1.2–2.2 dB）。约定得到确认。加 `--reject-edges` 后正确 +0.3–4.6 dB，coverage 下降。
 - ⚠️ coverage 0.4–0.6、kept 0.4–0.7，比 mock 低很多（0.72–0.97 / 0.91–0.93），即不到一半的 HR 像素有目标。详见 `results/qrisp/README.md`。
 
 ### B6. Visualization — `src/viz/`

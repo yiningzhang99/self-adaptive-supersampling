@@ -63,10 +63,16 @@ Mean over target frames (PSNR, linear RGB); `kept` = fraction of samples passing
 | 8 | ScifiBaseStartStop | 6 | 29.47 | 19.1 / 20.7 / 21.0 | 27.44 | 0.64 | 2.1 | 0.69 |
 | 8 | ScifiBaseNightStartStop | 20 | 28.65 | 20.3 / 20.4 / 21.0 | 27.17 | 0.63 | 2.2 | 0.68 |
 | 8 | SunTempleBush | 11 | 29.08 | 18.8 / 20.2 / 20.8 | 27.91 | 0.54 | 1.9 | 0.53 |
+| 8 + reject edges | ScifiFacility | 61 | 25.15 | 13.7 / 14.9 / 15.0 | 22.85 | 0.39 | 2.2 | 0.45 |
+| 8 + reject edges | ScifiBaseStartStop | 6 | 30.70 | 19.4 / 21.1 / 21.3 | 28.51 | 0.59 | 2.1 | 0.63 |
+| 8 + reject edges | ScifiBaseNightStartStop | 20 | 28.97 | 20.3 / 20.4 / 20.9 | 27.46 | 0.57 | 2.2 | 0.62 |
+| 8 + reject edges | SunTempleBush | 11 | 33.70 | 18.9 / 20.5 / 21.1 | 31.04 | 0.36 | 2.0 | 0.37 |
 
 - MV / jitter conventions confirmed on moving frames: correct beats every wrong variant in
   39 / 40 (N = 16) and 97 / 98 (N = 8) target frames; wrong MVs are 8–11 dB lower, flipped jitter
   1.2–2.2 dB lower.
+- `--reject-edges` raises correct by +0.3–4.6 dB (SunTempleBush 29.1 → 33.7) at the cost of
+  coverage (SunTempleBush 0.54 → 0.36); still 97 / 98 wins.
 - N = 16 gives targets only in ScifiFacility (the other scenes stop every ~30 frames, see the B7
   note in docs/tasks.md); N = 8 gives targets in all 4 scenes.
 - Compared with mock (coverage 0.72–0.97, kept 0.91–0.93), coverage (0.4–0.6) and kept
