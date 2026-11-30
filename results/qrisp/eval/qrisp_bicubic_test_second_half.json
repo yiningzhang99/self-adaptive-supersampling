@@ -1,0 +1,6795 @@
+{
+ "method": "bicubic",
+ "frames": "second_half",
+ "metric_space": "srgb",
+ "metrics": [
+  "psnr",
+  "ssim",
+  "lpips"
+ ],
+ "scenes": {
+  "AbandonedSchool": {
+   "n_frames": 300,
+   "psnr": 25.11709421157837,
+   "ssim": 0.7420640071233113,
+   "lpips": 0.2445039949566126
+  },
+  "SeaPort": {
+   "n_frames": 150,
+   "psnr": 22.790768152872722,
+   "ssim": 0.7808423674106598,
+   "lpips": 0.24671631962060928
+  },
+  "SpaceShipDemo": {
+   "n_frames": 300,
+   "psnr": 28.1988534673055,
+   "ssim": 0.8623785978555679,
+   "lpips": 0.16079946274558704
+  }
+ },
+ "mean": {
+  "psnr": 25.368905277252196,
+  "ssim": 0.795094990796513,
+  "lpips": 0.21733992577426964
+ },
+ "mean_frames": {
+  "psnr": 25.88453270212809,
+  "ssim": 0.7979455154736836,
+  "lpips": 0.2114646470050017
+ },
+ "per_frame": [
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 150,
+   "local": 150,
+   "psnr": 19.980499267578125,
+   "ssim": 0.6199470162391663,
+   "lpips": 0.30905580520629883
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 151,
+   "local": 151,
+   "psnr": 19.957576751708984,
+   "ssim": 0.6210952997207642,
+   "lpips": 0.31245726346969604
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 152,
+   "local": 152,
+   "psnr": 21.17789077758789,
+   "ssim": 0.70220947265625,
+   "lpips": 0.30561506748199463
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 153,
+   "local": 153,
+   "psnr": 20.82134246826172,
+   "ssim": 0.6785163283348083,
+   "lpips": 0.30733051896095276
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 154,
+   "local": 154,
+   "psnr": 20.258943557739258,
+   "ssim": 0.6368325352668762,
+   "lpips": 0.30685940384864807
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 155,
+   "local": 155,
+   "psnr": 20.497304916381836,
+   "ssim": 0.6551814079284668,
+   "lpips": 0.30684611201286316
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 156,
+   "local": 156,
+   "psnr": 20.921791076660156,
+   "ssim": 0.6799548864364624,
+   "lpips": 0.30462831258773804
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 157,
+   "local": 157,
+   "psnr": 20.974855422973633,
+   "ssim": 0.6830494403839111,
+   "lpips": 0.3030775487422943
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 158,
+   "local": 158,
+   "psnr": 20.64724349975586,
+   "ssim": 0.6619423627853394,
+   "lpips": 0.3040982186794281
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 159,
+   "local": 159,
+   "psnr": 19.910799026489258,
+   "ssim": 0.6036779880523682,
+   "lpips": 0.30585527420043945
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 160,
+   "local": 160,
+   "psnr": 20.49224090576172,
+   "ssim": 0.6439822316169739,
+   "lpips": 0.3037651479244232
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 161,
+   "local": 161,
+   "psnr": 21.3756103515625,
+   "ssim": 0.7086901068687439,
+   "lpips": 0.29498305916786194
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 162,
+   "local": 162,
+   "psnr": 20.875490188598633,
+   "ssim": 0.6736494302749634,
+   "lpips": 0.2972956895828247
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 163,
+   "local": 163,
+   "psnr": 20.54582405090332,
+   "ssim": 0.6449458003044128,
+   "lpips": 0.2959684431552887
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 164,
+   "local": 164,
+   "psnr": 21.723922729492188,
+   "ssim": 0.7260408401489258,
+   "lpips": 0.2878600060939789
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 165,
+   "local": 165,
+   "psnr": 21.45569610595703,
+   "ssim": 0.7037058472633362,
+   "lpips": 0.2811463177204132
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 166,
+   "local": 166,
+   "psnr": 20.64713478088379,
+   "ssim": 0.6525257229804993,
+   "lpips": 0.2864300608634949
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 167,
+   "local": 167,
+   "psnr": 20.6473388671875,
+   "ssim": 0.658453643321991,
+   "lpips": 0.2893392741680145
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 168,
+   "local": 168,
+   "psnr": 21.865367889404297,
+   "ssim": 0.734361469745636,
+   "lpips": 0.2808288335800171
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 169,
+   "local": 169,
+   "psnr": 21.383543014526367,
+   "ssim": 0.708832323551178,
+   "lpips": 0.28711646795272827
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 170,
+   "local": 170,
+   "psnr": 20.7614803314209,
+   "ssim": 0.663398802280426,
+   "lpips": 0.2878586947917938
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 171,
+   "local": 171,
+   "psnr": 20.87873649597168,
+   "ssim": 0.680600106716156,
+   "lpips": 0.29213380813598633
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 172,
+   "local": 172,
+   "psnr": 21.12826919555664,
+   "ssim": 0.6941301822662354,
+   "lpips": 0.293757826089859
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 173,
+   "local": 173,
+   "psnr": 21.034008026123047,
+   "ssim": 0.6907165050506592,
+   "lpips": 0.2977525293827057
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 174,
+   "local": 174,
+   "psnr": 20.602806091308594,
+   "ssim": 0.6679658889770508,
+   "lpips": 0.2990756034851074
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 175,
+   "local": 175,
+   "psnr": 19.8444881439209,
+   "ssim": 0.6076034307479858,
+   "lpips": 0.301413893699646
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 176,
+   "local": 176,
+   "psnr": 20.427133560180664,
+   "ssim": 0.6423714756965637,
+   "lpips": 0.3045915365219116
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 177,
+   "local": 177,
+   "psnr": 21.22386932373047,
+   "ssim": 0.704505443572998,
+   "lpips": 0.29986757040023804
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 178,
+   "local": 178,
+   "psnr": 20.708515167236328,
+   "ssim": 0.6685487031936646,
+   "lpips": 0.2960990369319916
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 179,
+   "local": 179,
+   "psnr": 20.345251083374023,
+   "ssim": 0.6379138827323914,
+   "lpips": 0.3007979691028595
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 180,
+   "local": 180,
+   "psnr": 21.417308807373047,
+   "ssim": 0.709979772567749,
+   "lpips": 0.2996674180030823
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 181,
+   "local": 181,
+   "psnr": 21.04632568359375,
+   "ssim": 0.6811367273330688,
+   "lpips": 0.30226805806159973
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 182,
+   "local": 182,
+   "psnr": 20.202030181884766,
+   "ssim": 0.6252279877662659,
+   "lpips": 0.3089792728424072
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 183,
+   "local": 183,
+   "psnr": 20.251081466674805,
+   "ssim": 0.6278508901596069,
+   "lpips": 0.31056249141693115
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 184,
+   "local": 184,
+   "psnr": 21.476871490478516,
+   "ssim": 0.706296443939209,
+   "lpips": 0.3042466640472412
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 185,
+   "local": 185,
+   "psnr": 21.001670837402344,
+   "ssim": 0.6769314408302307,
+   "lpips": 0.3091837465763092
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 186,
+   "local": 186,
+   "psnr": 20.368091583251953,
+   "ssim": 0.6299242973327637,
+   "lpips": 0.31528329849243164
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 187,
+   "local": 187,
+   "psnr": 20.517366409301758,
+   "ssim": 0.6466086506843567,
+   "lpips": 0.3163098394870758
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 188,
+   "local": 188,
+   "psnr": 20.88576889038086,
+   "ssim": 0.6699570417404175,
+   "lpips": 0.31346896290779114
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 189,
+   "local": 189,
+   "psnr": 20.83090591430664,
+   "ssim": 0.6677703857421875,
+   "lpips": 0.3188939690589905
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 190,
+   "local": 190,
+   "psnr": 20.340904235839844,
+   "ssim": 0.6368040442466736,
+   "lpips": 0.3274773359298706
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 191,
+   "local": 191,
+   "psnr": 19.539466857910156,
+   "ssim": 0.5732493996620178,
+   "lpips": 0.328997939825058
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 192,
+   "local": 192,
+   "psnr": 20.103445053100586,
+   "ssim": 0.6127994656562805,
+   "lpips": 0.3315317928791046
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 193,
+   "local": 193,
+   "psnr": 20.781957626342773,
+   "ssim": 0.665386438369751,
+   "lpips": 0.32921063899993896
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 194,
+   "local": 194,
+   "psnr": 20.195768356323242,
+   "ssim": 0.6224551200866699,
+   "lpips": 0.335479199886322
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 195,
+   "local": 195,
+   "psnr": 19.83209800720215,
+   "ssim": 0.5949132442474365,
+   "lpips": 0.3372855484485626
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 196,
+   "local": 196,
+   "psnr": 20.797550201416016,
+   "ssim": 0.6637890338897705,
+   "lpips": 0.3372829556465149
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 197,
+   "local": 197,
+   "psnr": 20.529037475585938,
+   "ssim": 0.6440230011940002,
+   "lpips": 0.3330633342266083
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 198,
+   "local": 198,
+   "psnr": 19.608640670776367,
+   "ssim": 0.5775758624076843,
+   "lpips": 0.34083443880081177
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 199,
+   "local": 199,
+   "psnr": 19.680953979492188,
+   "ssim": 0.5817939043045044,
+   "lpips": 0.3393843173980713
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 200,
+   "local": 200,
+   "psnr": 20.890352249145508,
+   "ssim": 0.6649835109710693,
+   "lpips": 0.33920004963874817
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 201,
+   "local": 201,
+   "psnr": 20.40152359008789,
+   "ssim": 0.6319496631622314,
+   "lpips": 0.34603625535964966
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 202,
+   "local": 202,
+   "psnr": 19.82957649230957,
+   "ssim": 0.5850552916526794,
+   "lpips": 0.3508850038051605
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 203,
+   "local": 203,
+   "psnr": 20.005107879638672,
+   "ssim": 0.6007503867149353,
+   "lpips": 0.3540383279323578
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 204,
+   "local": 204,
+   "psnr": 20.470603942871094,
+   "ssim": 0.6291158199310303,
+   "lpips": 0.35240933299064636
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 205,
+   "local": 205,
+   "psnr": 20.436105728149414,
+   "ssim": 0.6291559338569641,
+   "lpips": 0.35429829359054565
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 206,
+   "local": 206,
+   "psnr": 20.02817153930664,
+   "ssim": 0.5991429090499878,
+   "lpips": 0.35624635219573975
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 207,
+   "local": 207,
+   "psnr": 19.228418350219727,
+   "ssim": 0.5294143557548523,
+   "lpips": 0.362064927816391
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 208,
+   "local": 208,
+   "psnr": 19.87518882751465,
+   "ssim": 0.5797470211982727,
+   "lpips": 0.3597193658351898
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 209,
+   "local": 209,
+   "psnr": 20.66961097717285,
+   "ssim": 0.6434106230735779,
+   "lpips": 0.3565058410167694
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 210,
+   "local": 210,
+   "psnr": 20.110881805419922,
+   "ssim": 0.6052370071411133,
+   "lpips": 0.35748767852783203
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 211,
+   "local": 211,
+   "psnr": 19.73895263671875,
+   "ssim": 0.5778215527534485,
+   "lpips": 0.3573003113269806
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 212,
+   "local": 212,
+   "psnr": 20.720918655395508,
+   "ssim": 0.6508991718292236,
+   "lpips": 0.34835290908813477
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 213,
+   "local": 213,
+   "psnr": 20.399110794067383,
+   "ssim": 0.6274455785751343,
+   "lpips": 0.3532271981239319
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 214,
+   "local": 214,
+   "psnr": 19.461660385131836,
+   "ssim": 0.5581926703453064,
+   "lpips": 0.3577859699726105
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 215,
+   "local": 215,
+   "psnr": 19.480321884155273,
+   "ssim": 0.5616005063056946,
+   "lpips": 0.3566729426383972
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 216,
+   "local": 216,
+   "psnr": 20.752742767333984,
+   "ssim": 0.6558914184570312,
+   "lpips": 0.3491523563861847
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 217,
+   "local": 217,
+   "psnr": 20.310962677001953,
+   "ssim": 0.6280049085617065,
+   "lpips": 0.35119491815567017
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 218,
+   "local": 218,
+   "psnr": 19.73323631286621,
+   "ssim": 0.5850881338119507,
+   "lpips": 0.35284745693206787
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 219,
+   "local": 219,
+   "psnr": 19.89812469482422,
+   "ssim": 0.6016263961791992,
+   "lpips": 0.3499143421649933
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 220,
+   "local": 220,
+   "psnr": 20.381847381591797,
+   "ssim": 0.6336249113082886,
+   "lpips": 0.35069039463996887
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 221,
+   "local": 221,
+   "psnr": 20.37574005126953,
+   "ssim": 0.6340935826301575,
+   "lpips": 0.346652090549469
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 222,
+   "local": 222,
+   "psnr": 19.91046905517578,
+   "ssim": 0.6010485887527466,
+   "lpips": 0.351942241191864
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 223,
+   "local": 223,
+   "psnr": 19.107440948486328,
+   "ssim": 0.5359445810317993,
+   "lpips": 0.3578711450099945
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 224,
+   "local": 224,
+   "psnr": 19.783090591430664,
+   "ssim": 0.5885915756225586,
+   "lpips": 0.356792688369751
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 225,
+   "local": 225,
+   "psnr": 20.521337509155273,
+   "ssim": 0.6444715261459351,
+   "lpips": 0.35588181018829346
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 226,
+   "local": 226,
+   "psnr": 19.972366333007812,
+   "ssim": 0.6051332354545593,
+   "lpips": 0.3533167839050293
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 227,
+   "local": 227,
+   "psnr": 19.63885498046875,
+   "ssim": 0.5792185664176941,
+   "lpips": 0.35194388031959534
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 228,
+   "local": 228,
+   "psnr": 20.602380752563477,
+   "ssim": 0.649864673614502,
+   "lpips": 0.35246214270591736
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 229,
+   "local": 229,
+   "psnr": 20.322389602661133,
+   "ssim": 0.6291524171829224,
+   "lpips": 0.35468798875808716
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 230,
+   "local": 230,
+   "psnr": 19.388391494750977,
+   "ssim": 0.5609580874443054,
+   "lpips": 0.35588428378105164
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 231,
+   "local": 231,
+   "psnr": 19.397275924682617,
+   "ssim": 0.563128650188446,
+   "lpips": 0.3591434955596924
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 232,
+   "local": 232,
+   "psnr": 20.66360092163086,
+   "ssim": 0.6539234519004822,
+   "lpips": 0.34939098358154297
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 233,
+   "local": 233,
+   "psnr": 20.244590759277344,
+   "ssim": 0.6267298460006714,
+   "lpips": 0.3530513346195221
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 234,
+   "local": 234,
+   "psnr": 19.710580825805664,
+   "ssim": 0.584478497505188,
+   "lpips": 0.3594047427177429
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 235,
+   "local": 235,
+   "psnr": 19.88564109802246,
+   "ssim": 0.5999864339828491,
+   "lpips": 0.35695117712020874
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 236,
+   "local": 236,
+   "psnr": 20.320205688476562,
+   "ssim": 0.6282515525817871,
+   "lpips": 0.3538833558559418
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 237,
+   "local": 237,
+   "psnr": 20.32737922668457,
+   "ssim": 0.6287248134613037,
+   "lpips": 0.3558662533760071
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 238,
+   "local": 238,
+   "psnr": 19.921497344970703,
+   "ssim": 0.6001918911933899,
+   "lpips": 0.35801267623901367
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 239,
+   "local": 239,
+   "psnr": 19.217201232910156,
+   "ssim": 0.538542628288269,
+   "lpips": 0.36046886444091797
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 240,
+   "local": 240,
+   "psnr": 19.806034088134766,
+   "ssim": 0.5837296843528748,
+   "lpips": 0.35623255372047424
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 241,
+   "local": 241,
+   "psnr": 20.608890533447266,
+   "ssim": 0.6450562477111816,
+   "lpips": 0.3498843312263489
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 242,
+   "local": 242,
+   "psnr": 20.088871002197266,
+   "ssim": 0.6066280007362366,
+   "lpips": 0.3536612391471863
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 243,
+   "local": 243,
+   "psnr": 19.709285736083984,
+   "ssim": 0.5768212676048279,
+   "lpips": 0.3573731780052185
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 244,
+   "local": 244,
+   "psnr": 20.78310775756836,
+   "ssim": 0.6528324484825134,
+   "lpips": 0.35047394037246704
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 245,
+   "local": 245,
+   "psnr": 20.439353942871094,
+   "ssim": 0.6269335150718689,
+   "lpips": 0.35006046295166016
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 246,
+   "local": 246,
+   "psnr": 19.646371841430664,
+   "ssim": 0.5674377083778381,
+   "lpips": 0.3563922047615051
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 247,
+   "local": 247,
+   "psnr": 19.691356658935547,
+   "ssim": 0.5719756484031677,
+   "lpips": 0.35637956857681274
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 248,
+   "local": 248,
+   "psnr": 20.871675491333008,
+   "ssim": 0.6573144793510437,
+   "lpips": 0.3473201394081116
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 249,
+   "local": 249,
+   "psnr": 20.45236587524414,
+   "ssim": 0.6303209066390991,
+   "lpips": 0.3503844439983368
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 250,
+   "local": 250,
+   "psnr": 19.820844650268555,
+   "ssim": 0.5799622535705566,
+   "lpips": 0.3538331687450409
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 251,
+   "local": 251,
+   "psnr": 20.10237693786621,
+   "ssim": 0.6057701706886292,
+   "lpips": 0.3530454933643341
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 252,
+   "local": 252,
+   "psnr": 20.41651153564453,
+   "ssim": 0.6273927092552185,
+   "lpips": 0.34978851675987244
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 253,
+   "local": 253,
+   "psnr": 20.385150909423828,
+   "ssim": 0.6274845004081726,
+   "lpips": 0.3508366644382477
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 254,
+   "local": 254,
+   "psnr": 20.06952667236328,
+   "ssim": 0.6041795611381531,
+   "lpips": 0.3503437936306
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 255,
+   "local": 255,
+   "psnr": 19.266511917114258,
+   "ssim": 0.5404401421546936,
+   "lpips": 0.35048624873161316
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 256,
+   "local": 256,
+   "psnr": 19.745819091796875,
+   "ssim": 0.5800610184669495,
+   "lpips": 0.35127824544906616
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 257,
+   "local": 257,
+   "psnr": 20.603744506835938,
+   "ssim": 0.6461665630340576,
+   "lpips": 0.3478563129901886
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 258,
+   "local": 258,
+   "psnr": 20.087783813476562,
+   "ssim": 0.6078437566757202,
+   "lpips": 0.35440829396247864
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 259,
+   "local": 259,
+   "psnr": 19.65218734741211,
+   "ssim": 0.5726581811904907,
+   "lpips": 0.3546448051929474
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 260,
+   "local": 260,
+   "psnr": 20.70238494873047,
+   "ssim": 0.6526234149932861,
+   "lpips": 0.3485035002231598
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 261,
+   "local": 261,
+   "psnr": 20.386093139648438,
+   "ssim": 0.6288467049598694,
+   "lpips": 0.34777477383613586
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 262,
+   "local": 262,
+   "psnr": 19.58835220336914,
+   "ssim": 0.5708458423614502,
+   "lpips": 0.3471550941467285
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 263,
+   "local": 263,
+   "psnr": 19.635940551757812,
+   "ssim": 0.5759819746017456,
+   "lpips": 0.3527824282646179
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 264,
+   "local": 264,
+   "psnr": 20.78207778930664,
+   "ssim": 0.6611002087593079,
+   "lpips": 0.3421997129917145
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 265,
+   "local": 265,
+   "psnr": 20.406219482421875,
+   "ssim": 0.6355162262916565,
+   "lpips": 0.34642526507377625
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 266,
+   "local": 266,
+   "psnr": 19.805118560791016,
+   "ssim": 0.5896508693695068,
+   "lpips": 0.3460575044155121
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 267,
+   "local": 267,
+   "psnr": 20.052988052368164,
+   "ssim": 0.610999345779419,
+   "lpips": 0.34462451934814453
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 268,
+   "local": 268,
+   "psnr": 20.395732879638672,
+   "ssim": 0.6343947052955627,
+   "lpips": 0.3430815637111664
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 269,
+   "local": 269,
+   "psnr": 20.386844635009766,
+   "ssim": 0.6343679428100586,
+   "lpips": 0.3398143947124481
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 270,
+   "local": 270,
+   "psnr": 20.074886322021484,
+   "ssim": 0.6107318997383118,
+   "lpips": 0.34340938925743103
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 271,
+   "local": 271,
+   "psnr": 19.26362419128418,
+   "ssim": 0.5451744198799133,
+   "lpips": 0.3493185043334961
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 272,
+   "local": 272,
+   "psnr": 19.771930694580078,
+   "ssim": 0.5847293138504028,
+   "lpips": 0.34439459443092346
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 273,
+   "local": 273,
+   "psnr": 20.641374588012695,
+   "ssim": 0.6510785222053528,
+   "lpips": 0.3390533924102783
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 274,
+   "local": 274,
+   "psnr": 20.13869285583496,
+   "ssim": 0.6151981949806213,
+   "lpips": 0.3423888683319092
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 275,
+   "local": 275,
+   "psnr": 19.71982765197754,
+   "ssim": 0.5835973024368286,
+   "lpips": 0.3436594009399414
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 276,
+   "local": 276,
+   "psnr": 20.75714874267578,
+   "ssim": 0.6590526103973389,
+   "lpips": 0.33892369270324707
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 277,
+   "local": 277,
+   "psnr": 20.412105560302734,
+   "ssim": 0.6330109238624573,
+   "lpips": 0.3353971838951111
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 278,
+   "local": 278,
+   "psnr": 19.648910522460938,
+   "ssim": 0.5772785544395447,
+   "lpips": 0.34201017022132874
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 279,
+   "local": 279,
+   "psnr": 19.737712860107422,
+   "ssim": 0.5840526223182678,
+   "lpips": 0.3429441750049591
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 280,
+   "local": 280,
+   "psnr": 20.923044204711914,
+   "ssim": 0.6658133268356323,
+   "lpips": 0.32998818159103394
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 281,
+   "local": 281,
+   "psnr": 20.553897857666016,
+   "ssim": 0.6427679061889648,
+   "lpips": 0.3324045240879059
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 282,
+   "local": 282,
+   "psnr": 19.92559242248535,
+   "ssim": 0.5938966274261475,
+   "lpips": 0.33405202627182007
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 283,
+   "local": 283,
+   "psnr": 20.25031280517578,
+   "ssim": 0.621182382106781,
+   "lpips": 0.33232200145721436
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 284,
+   "local": 284,
+   "psnr": 20.583274841308594,
+   "ssim": 0.641696572303772,
+   "lpips": 0.3301119804382324
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 285,
+   "local": 285,
+   "psnr": 20.58892250061035,
+   "ssim": 0.6437722444534302,
+   "lpips": 0.32983487844467163
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 286,
+   "local": 286,
+   "psnr": 20.268842697143555,
+   "ssim": 0.623059868812561,
+   "lpips": 0.3265129625797272
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 287,
+   "local": 287,
+   "psnr": 19.434755325317383,
+   "ssim": 0.5564317107200623,
+   "lpips": 0.32628268003463745
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 288,
+   "local": 288,
+   "psnr": 19.915664672851562,
+   "ssim": 0.5937824845314026,
+   "lpips": 0.3252885341644287
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 289,
+   "local": 289,
+   "psnr": 20.863046646118164,
+   "ssim": 0.6650192141532898,
+   "lpips": 0.3188862204551697
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 290,
+   "local": 290,
+   "psnr": 20.337007522583008,
+   "ssim": 0.6292163729667664,
+   "lpips": 0.3192818760871887
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 291,
+   "local": 291,
+   "psnr": 19.87518310546875,
+   "ssim": 0.5970214009284973,
+   "lpips": 0.3230990171432495
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 292,
+   "local": 292,
+   "psnr": 20.956096649169922,
+   "ssim": 0.6758363842964172,
+   "lpips": 0.31879371404647827
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 293,
+   "local": 293,
+   "psnr": 20.546388626098633,
+   "ssim": 0.647662341594696,
+   "lpips": 0.31474801898002625
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 294,
+   "local": 294,
+   "psnr": 19.710887908935547,
+   "ssim": 0.5912996530532837,
+   "lpips": 0.31819623708724976
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 295,
+   "local": 295,
+   "psnr": 19.800283432006836,
+   "ssim": 0.5977431535720825,
+   "lpips": 0.31625401973724365
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 296,
+   "local": 296,
+   "psnr": 20.989789962768555,
+   "ssim": 0.6799894571304321,
+   "lpips": 0.31262630224227905
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 297,
+   "local": 297,
+   "psnr": 20.584388732910156,
+   "ssim": 0.6556780338287354,
+   "lpips": 0.31241726875305176
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 298,
+   "local": 298,
+   "psnr": 19.887142181396484,
+   "ssim": 0.6062225103378296,
+   "lpips": 0.31403791904449463
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 0,
+   "frame": 299,
+   "local": 299,
+   "psnr": 20.215171813964844,
+   "ssim": 0.6328216791152954,
+   "lpips": 0.3142530918121338
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 450,
+   "local": 150,
+   "psnr": 30.59145164489746,
+   "ssim": 0.844727635383606,
+   "lpips": 0.17086589336395264
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 451,
+   "local": 151,
+   "psnr": 30.882482528686523,
+   "ssim": 0.8563369512557983,
+   "lpips": 0.16451218724250793
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 452,
+   "local": 152,
+   "psnr": 31.635791778564453,
+   "ssim": 0.8768046498298645,
+   "lpips": 0.16041186451911926
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 453,
+   "local": 153,
+   "psnr": 31.394542694091797,
+   "ssim": 0.8738553524017334,
+   "lpips": 0.160480335354805
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 454,
+   "local": 154,
+   "psnr": 30.27544403076172,
+   "ssim": 0.8415808081626892,
+   "lpips": 0.1649489551782608
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 455,
+   "local": 155,
+   "psnr": 31.36020278930664,
+   "ssim": 0.8683225512504578,
+   "lpips": 0.16005362570285797
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 456,
+   "local": 156,
+   "psnr": 30.947677612304688,
+   "ssim": 0.8675529360771179,
+   "lpips": 0.1620335876941681
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 457,
+   "local": 157,
+   "psnr": 30.997081756591797,
+   "ssim": 0.8643869757652283,
+   "lpips": 0.16217993199825287
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 458,
+   "local": 158,
+   "psnr": 31.292865753173828,
+   "ssim": 0.8718555569648743,
+   "lpips": 0.15582740306854248
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 459,
+   "local": 159,
+   "psnr": 29.663223266601562,
+   "ssim": 0.8347412347793579,
+   "lpips": 0.1581786870956421
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 460,
+   "local": 160,
+   "psnr": 29.48741912841797,
+   "ssim": 0.8323449492454529,
+   "lpips": 0.15713456273078918
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 461,
+   "local": 161,
+   "psnr": 31.299156188964844,
+   "ssim": 0.8775479197502136,
+   "lpips": 0.1477346420288086
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 462,
+   "local": 162,
+   "psnr": 30.401756286621094,
+   "ssim": 0.8658948540687561,
+   "lpips": 0.14471225440502167
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 463,
+   "local": 163,
+   "psnr": 29.496963500976562,
+   "ssim": 0.8425212502479553,
+   "lpips": 0.1516067087650299
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 464,
+   "local": 164,
+   "psnr": 30.769025802612305,
+   "ssim": 0.8773223161697388,
+   "lpips": 0.14136315882205963
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 465,
+   "local": 165,
+   "psnr": 29.572616577148438,
+   "ssim": 0.8569008708000183,
+   "lpips": 0.14861589670181274
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 466,
+   "local": 166,
+   "psnr": 28.99280548095703,
+   "ssim": 0.8303387761116028,
+   "lpips": 0.1553470641374588
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 467,
+   "local": 167,
+   "psnr": 29.2100887298584,
+   "ssim": 0.8422067165374756,
+   "lpips": 0.15250542759895325
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 468,
+   "local": 168,
+   "psnr": 30.332372665405273,
+   "ssim": 0.8691534996032715,
+   "lpips": 0.14881807565689087
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 469,
+   "local": 169,
+   "psnr": 29.593151092529297,
+   "ssim": 0.8560705780982971,
+   "lpips": 0.1523866057395935
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 470,
+   "local": 170,
+   "psnr": 28.322717666625977,
+   "ssim": 0.8149170875549316,
+   "lpips": 0.1673370897769928
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 471,
+   "local": 171,
+   "psnr": 29.311763763427734,
+   "ssim": 0.8487863540649414,
+   "lpips": 0.16188322007656097
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 472,
+   "local": 172,
+   "psnr": 29.369890213012695,
+   "ssim": 0.8520762920379639,
+   "lpips": 0.16467347741127014
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 473,
+   "local": 173,
+   "psnr": 29.510520935058594,
+   "ssim": 0.8496723175048828,
+   "lpips": 0.16563856601715088
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 474,
+   "local": 174,
+   "psnr": 29.075000762939453,
+   "ssim": 0.8402436971664429,
+   "lpips": 0.16544103622436523
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 475,
+   "local": 175,
+   "psnr": 28.1685791015625,
+   "ssim": 0.8026070594787598,
+   "lpips": 0.170397087931633
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 476,
+   "local": 176,
+   "psnr": 28.652164459228516,
+   "ssim": 0.8156870603561401,
+   "lpips": 0.17065656185150146
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 477,
+   "local": 177,
+   "psnr": 30.089046478271484,
+   "ssim": 0.8580796122550964,
+   "lpips": 0.16639918088912964
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 478,
+   "local": 178,
+   "psnr": 29.204103469848633,
+   "ssim": 0.8378260135650635,
+   "lpips": 0.17255796492099762
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 479,
+   "local": 179,
+   "psnr": 28.767669677734375,
+   "ssim": 0.8193521499633789,
+   "lpips": 0.17877979576587677
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 480,
+   "local": 180,
+   "psnr": 30.138471603393555,
+   "ssim": 0.856281578540802,
+   "lpips": 0.17602483928203583
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 481,
+   "local": 181,
+   "psnr": 29.510120391845703,
+   "ssim": 0.8421493768692017,
+   "lpips": 0.17568254470825195
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 482,
+   "local": 182,
+   "psnr": 28.764095306396484,
+   "ssim": 0.8077216148376465,
+   "lpips": 0.1818917989730835
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 483,
+   "local": 183,
+   "psnr": 28.748233795166016,
+   "ssim": 0.811828076839447,
+   "lpips": 0.18448421359062195
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 484,
+   "local": 184,
+   "psnr": 29.982946395874023,
+   "ssim": 0.8514235615730286,
+   "lpips": 0.17362156510353088
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 485,
+   "local": 185,
+   "psnr": 29.422870635986328,
+   "ssim": 0.8382696509361267,
+   "lpips": 0.1754624992609024
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 486,
+   "local": 186,
+   "psnr": 28.5245304107666,
+   "ssim": 0.805120050907135,
+   "lpips": 0.17850476503372192
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 487,
+   "local": 187,
+   "psnr": 29.103214263916016,
+   "ssim": 0.8284280300140381,
+   "lpips": 0.17526140809059143
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 488,
+   "local": 188,
+   "psnr": 29.280424118041992,
+   "ssim": 0.8373276591300964,
+   "lpips": 0.17446213960647583
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 489,
+   "local": 189,
+   "psnr": 29.3380126953125,
+   "ssim": 0.8344560265541077,
+   "lpips": 0.17575384676456451
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 490,
+   "local": 190,
+   "psnr": 29.165956497192383,
+   "ssim": 0.8258827924728394,
+   "lpips": 0.17686258256435394
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 491,
+   "local": 191,
+   "psnr": 28.012348175048828,
+   "ssim": 0.7859914302825928,
+   "lpips": 0.18215177953243256
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 492,
+   "local": 192,
+   "psnr": 28.530271530151367,
+   "ssim": 0.8039754629135132,
+   "lpips": 0.1806580126285553
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 493,
+   "local": 193,
+   "psnr": 29.803436279296875,
+   "ssim": 0.8462212085723877,
+   "lpips": 0.17969255149364471
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 494,
+   "local": 194,
+   "psnr": 29.043556213378906,
+   "ssim": 0.8274648785591125,
+   "lpips": 0.1864279806613922
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 495,
+   "local": 195,
+   "psnr": 28.51191520690918,
+   "ssim": 0.8110913038253784,
+   "lpips": 0.18570725619792938
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 496,
+   "local": 196,
+   "psnr": 29.870437622070312,
+   "ssim": 0.8525396585464478,
+   "lpips": 0.17448300123214722
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 497,
+   "local": 197,
+   "psnr": 29.446178436279297,
+   "ssim": 0.8471784591674805,
+   "lpips": 0.16846241056919098
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 498,
+   "local": 198,
+   "psnr": 28.79299545288086,
+   "ssim": 0.8216827511787415,
+   "lpips": 0.16600370407104492
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 499,
+   "local": 199,
+   "psnr": 29.278461456298828,
+   "ssim": 0.8421409130096436,
+   "lpips": 0.15769773721694946
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 500,
+   "local": 200,
+   "psnr": 30.72892189025879,
+   "ssim": 0.8802237510681152,
+   "lpips": 0.15108439326286316
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 501,
+   "local": 201,
+   "psnr": 30.413227081298828,
+   "ssim": 0.8730427026748657,
+   "lpips": 0.15298576653003693
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 502,
+   "local": 202,
+   "psnr": 29.485225677490234,
+   "ssim": 0.8486266732215881,
+   "lpips": 0.15635548532009125
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 503,
+   "local": 203,
+   "psnr": 30.273218154907227,
+   "ssim": 0.8717218637466431,
+   "lpips": 0.1525655835866928
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 504,
+   "local": 204,
+   "psnr": 30.60906219482422,
+   "ssim": 0.8855926990509033,
+   "lpips": 0.14453697204589844
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 505,
+   "local": 205,
+   "psnr": 31.69090461730957,
+   "ssim": 0.8934792876243591,
+   "lpips": 0.1364068239927292
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 506,
+   "local": 206,
+   "psnr": 31.3807315826416,
+   "ssim": 0.8882353901863098,
+   "lpips": 0.12694774568080902
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 507,
+   "local": 207,
+   "psnr": 30.728355407714844,
+   "ssim": 0.8717659115791321,
+   "lpips": 0.12557058036327362
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 508,
+   "local": 208,
+   "psnr": 31.375818252563477,
+   "ssim": 0.8952216506004333,
+   "lpips": 0.11410519480705261
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 509,
+   "local": 209,
+   "psnr": 33.76033401489258,
+   "ssim": 0.9327151775360107,
+   "lpips": 0.0971556231379509
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 510,
+   "local": 210,
+   "psnr": 33.16536331176758,
+   "ssim": 0.9271197319030762,
+   "lpips": 0.09520187973976135
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 511,
+   "local": 211,
+   "psnr": 33.59440612792969,
+   "ssim": 0.9294954538345337,
+   "lpips": 0.08783385157585144
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 512,
+   "local": 212,
+   "psnr": 35.86128616333008,
+   "ssim": 0.9546583890914917,
+   "lpips": 0.08260287344455719
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 513,
+   "local": 213,
+   "psnr": 35.027923583984375,
+   "ssim": 0.9493663311004639,
+   "lpips": 0.0844821035861969
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 514,
+   "local": 214,
+   "psnr": 33.9674186706543,
+   "ssim": 0.9305453896522522,
+   "lpips": 0.08645392954349518
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 515,
+   "local": 215,
+   "psnr": 34.29860305786133,
+   "ssim": 0.9324396848678589,
+   "lpips": 0.0850752741098404
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 516,
+   "local": 216,
+   "psnr": 35.82658004760742,
+   "ssim": 0.9566355347633362,
+   "lpips": 0.08301845192909241
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 517,
+   "local": 217,
+   "psnr": 35.19295120239258,
+   "ssim": 0.9477348327636719,
+   "lpips": 0.08578118681907654
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 518,
+   "local": 218,
+   "psnr": 33.346771240234375,
+   "ssim": 0.9302145838737488,
+   "lpips": 0.09593433886766434
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 519,
+   "local": 219,
+   "psnr": 34.25962829589844,
+   "ssim": 0.9367724061012268,
+   "lpips": 0.09127181768417358
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 520,
+   "local": 220,
+   "psnr": 34.04254150390625,
+   "ssim": 0.9439840912818909,
+   "lpips": 0.09204767644405365
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 521,
+   "local": 221,
+   "psnr": 33.838966369628906,
+   "ssim": 0.9383906722068787,
+   "lpips": 0.0983947142958641
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 522,
+   "local": 222,
+   "psnr": 32.923004150390625,
+   "ssim": 0.9212051630020142,
+   "lpips": 0.10980333387851715
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 523,
+   "local": 223,
+   "psnr": 31.103174209594727,
+   "ssim": 0.8874386548995972,
+   "lpips": 0.12569543719291687
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 524,
+   "local": 224,
+   "psnr": 31.51824188232422,
+   "ssim": 0.8937877416610718,
+   "lpips": 0.13435907661914825
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 525,
+   "local": 225,
+   "psnr": 32.6046257019043,
+   "ssim": 0.9079079627990723,
+   "lpips": 0.13782821595668793
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 526,
+   "local": 226,
+   "psnr": 31.90435218811035,
+   "ssim": 0.8914812803268433,
+   "lpips": 0.14382939040660858
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 527,
+   "local": 227,
+   "psnr": 31.31696891784668,
+   "ssim": 0.8722059726715088,
+   "lpips": 0.15937453508377075
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 528,
+   "local": 228,
+   "psnr": 33.02915954589844,
+   "ssim": 0.9027033448219299,
+   "lpips": 0.1541941612958908
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 529,
+   "local": 229,
+   "psnr": 32.09718704223633,
+   "ssim": 0.8907155394554138,
+   "lpips": 0.15743529796600342
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 530,
+   "local": 230,
+   "psnr": 31.615278244018555,
+   "ssim": 0.8716567754745483,
+   "lpips": 0.16000467538833618
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 531,
+   "local": 231,
+   "psnr": 31.66222381591797,
+   "ssim": 0.8738702535629272,
+   "lpips": 0.15801678597927094
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 532,
+   "local": 232,
+   "psnr": 32.83168029785156,
+   "ssim": 0.9016689658164978,
+   "lpips": 0.154971182346344
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 533,
+   "local": 233,
+   "psnr": 31.498682022094727,
+   "ssim": 0.8809130191802979,
+   "lpips": 0.16868676245212555
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 534,
+   "local": 234,
+   "psnr": 29.295166015625,
+   "ssim": 0.8256426453590393,
+   "lpips": 0.17434483766555786
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 535,
+   "local": 235,
+   "psnr": 29.24251937866211,
+   "ssim": 0.8451299667358398,
+   "lpips": 0.17143645882606506
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 536,
+   "local": 236,
+   "psnr": 29.4951229095459,
+   "ssim": 0.8509414196014404,
+   "lpips": 0.16899384558200836
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 537,
+   "local": 237,
+   "psnr": 29.082338333129883,
+   "ssim": 0.8240061402320862,
+   "lpips": 0.19712750613689423
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 538,
+   "local": 238,
+   "psnr": 28.772432327270508,
+   "ssim": 0.8081793785095215,
+   "lpips": 0.20823438465595245
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 539,
+   "local": 239,
+   "psnr": 27.511646270751953,
+   "ssim": 0.7633018493652344,
+   "lpips": 0.21080201864242554
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 540,
+   "local": 240,
+   "psnr": 27.955942153930664,
+   "ssim": 0.7831389904022217,
+   "lpips": 0.20341098308563232
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 541,
+   "local": 241,
+   "psnr": 29.24117660522461,
+   "ssim": 0.8327804207801819,
+   "lpips": 0.19542300701141357
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 542,
+   "local": 242,
+   "psnr": 28.440935134887695,
+   "ssim": 0.8115023374557495,
+   "lpips": 0.19880615174770355
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 543,
+   "local": 243,
+   "psnr": 27.862558364868164,
+   "ssim": 0.7885373830795288,
+   "lpips": 0.20025736093521118
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 544,
+   "local": 244,
+   "psnr": 29.2941951751709,
+   "ssim": 0.8372840285301208,
+   "lpips": 0.1895560324192047
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 545,
+   "local": 245,
+   "psnr": 28.438369750976562,
+   "ssim": 0.8150328397750854,
+   "lpips": 0.19622498750686646
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 546,
+   "local": 246,
+   "psnr": 27.778778076171875,
+   "ssim": 0.780669629573822,
+   "lpips": 0.19859077036380768
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 547,
+   "local": 247,
+   "psnr": 27.909923553466797,
+   "ssim": 0.7895604372024536,
+   "lpips": 0.20009326934814453
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 548,
+   "local": 248,
+   "psnr": 29.27396011352539,
+   "ssim": 0.8336970210075378,
+   "lpips": 0.19339653849601746
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 549,
+   "local": 249,
+   "psnr": 28.841798782348633,
+   "ssim": 0.822157084941864,
+   "lpips": 0.19357812404632568
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 550,
+   "local": 250,
+   "psnr": 27.694425582885742,
+   "ssim": 0.7639015913009644,
+   "lpips": 0.2147396355867386
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 551,
+   "local": 251,
+   "psnr": 28.599634170532227,
+   "ssim": 0.8086875677108765,
+   "lpips": 0.20567163825035095
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 552,
+   "local": 252,
+   "psnr": 28.864398956298828,
+   "ssim": 0.8199689388275146,
+   "lpips": 0.20225223898887634
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 553,
+   "local": 253,
+   "psnr": 28.732511520385742,
+   "ssim": 0.8141775727272034,
+   "lpips": 0.20827670395374298
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 554,
+   "local": 254,
+   "psnr": 28.316152572631836,
+   "ssim": 0.806354820728302,
+   "lpips": 0.21008571982383728
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 555,
+   "local": 255,
+   "psnr": 27.302701950073242,
+   "ssim": 0.7672585844993591,
+   "lpips": 0.21517890691757202
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 556,
+   "local": 256,
+   "psnr": 27.685678482055664,
+   "ssim": 0.7811675071716309,
+   "lpips": 0.20778875052928925
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 557,
+   "local": 257,
+   "psnr": 28.654659271240234,
+   "ssim": 0.8296026587486267,
+   "lpips": 0.20201082527637482
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 558,
+   "local": 258,
+   "psnr": 28.203632354736328,
+   "ssim": 0.8217357993125916,
+   "lpips": 0.19512134790420532
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 559,
+   "local": 259,
+   "psnr": 27.76056671142578,
+   "ssim": 0.8124893307685852,
+   "lpips": 0.1777060180902481
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 560,
+   "local": 260,
+   "psnr": 28.84391975402832,
+   "ssim": 0.8555389642715454,
+   "lpips": 0.17137901484966278
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 561,
+   "local": 261,
+   "psnr": 29.518840789794922,
+   "ssim": 0.860378623008728,
+   "lpips": 0.14701546728610992
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 562,
+   "local": 262,
+   "psnr": 28.900354385375977,
+   "ssim": 0.8411226272583008,
+   "lpips": 0.14319582283496857
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 563,
+   "local": 263,
+   "psnr": 28.796358108520508,
+   "ssim": 0.8480767607688904,
+   "lpips": 0.14377716183662415
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 564,
+   "local": 264,
+   "psnr": 30.743976593017578,
+   "ssim": 0.8869851231575012,
+   "lpips": 0.13696178793907166
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 565,
+   "local": 265,
+   "psnr": 29.527381896972656,
+   "ssim": 0.8708095550537109,
+   "lpips": 0.14685587584972382
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 566,
+   "local": 266,
+   "psnr": 28.77811050415039,
+   "ssim": 0.8414140343666077,
+   "lpips": 0.15202383697032928
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 567,
+   "local": 267,
+   "psnr": 29.401121139526367,
+   "ssim": 0.8647577166557312,
+   "lpips": 0.14103426039218903
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 568,
+   "local": 268,
+   "psnr": 29.838590621948242,
+   "ssim": 0.8770841956138611,
+   "lpips": 0.13924041390419006
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 569,
+   "local": 269,
+   "psnr": 29.181198120117188,
+   "ssim": 0.8680577874183655,
+   "lpips": 0.14768284559249878
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 570,
+   "local": 270,
+   "psnr": 28.495986938476562,
+   "ssim": 0.8598101139068604,
+   "lpips": 0.14901115000247955
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 571,
+   "local": 271,
+   "psnr": 27.422691345214844,
+   "ssim": 0.8334985375404358,
+   "lpips": 0.1499643325805664
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 572,
+   "local": 272,
+   "psnr": 28.257780075073242,
+   "ssim": 0.8511020541191101,
+   "lpips": 0.14627790451049805
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 573,
+   "local": 273,
+   "psnr": 29.70864486694336,
+   "ssim": 0.8893645405769348,
+   "lpips": 0.13881972432136536
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 574,
+   "local": 274,
+   "psnr": 28.968029022216797,
+   "ssim": 0.8747936487197876,
+   "lpips": 0.13980872929096222
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 575,
+   "local": 275,
+   "psnr": 28.398174285888672,
+   "ssim": 0.854978084564209,
+   "lpips": 0.14459438621997833
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 576,
+   "local": 276,
+   "psnr": 29.837650299072266,
+   "ssim": 0.8930078744888306,
+   "lpips": 0.13733258843421936
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 577,
+   "local": 277,
+   "psnr": 29.14218521118164,
+   "ssim": 0.8807550072669983,
+   "lpips": 0.13960875570774078
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 578,
+   "local": 278,
+   "psnr": 28.189428329467773,
+   "ssim": 0.8520955443382263,
+   "lpips": 0.14369574189186096
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 579,
+   "local": 279,
+   "psnr": 28.366029739379883,
+   "ssim": 0.8607703447341919,
+   "lpips": 0.14264962077140808
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 580,
+   "local": 280,
+   "psnr": 29.863500595092773,
+   "ssim": 0.8925517201423645,
+   "lpips": 0.13825276494026184
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 581,
+   "local": 281,
+   "psnr": 29.277162551879883,
+   "ssim": 0.8844691514968872,
+   "lpips": 0.13918384909629822
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 582,
+   "local": 282,
+   "psnr": 28.387069702148438,
+   "ssim": 0.8549227118492126,
+   "lpips": 0.1444634050130844
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 583,
+   "local": 283,
+   "psnr": 28.962583541870117,
+   "ssim": 0.8740983009338379,
+   "lpips": 0.14111414551734924
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 584,
+   "local": 284,
+   "psnr": 29.281158447265625,
+   "ssim": 0.8829169273376465,
+   "lpips": 0.13885203003883362
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 585,
+   "local": 285,
+   "psnr": 29.268455505371094,
+   "ssim": 0.8785948753356934,
+   "lpips": 0.14170360565185547
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 586,
+   "local": 286,
+   "psnr": 28.99904441833496,
+   "ssim": 0.8740693926811218,
+   "lpips": 0.14041726291179657
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 587,
+   "local": 287,
+   "psnr": 27.649032592773438,
+   "ssim": 0.8405332565307617,
+   "lpips": 0.14734871685504913
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 588,
+   "local": 288,
+   "psnr": 28.278932571411133,
+   "ssim": 0.8510481715202332,
+   "lpips": 0.14449259638786316
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 589,
+   "local": 289,
+   "psnr": 29.705934524536133,
+   "ssim": 0.8893401026725769,
+   "lpips": 0.13897983729839325
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 590,
+   "local": 290,
+   "psnr": 28.965133666992188,
+   "ssim": 0.8747459650039673,
+   "lpips": 0.13998210430145264
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 591,
+   "local": 291,
+   "psnr": 28.394405364990234,
+   "ssim": 0.8549174070358276,
+   "lpips": 0.14473970234394073
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 592,
+   "local": 292,
+   "psnr": 29.837827682495117,
+   "ssim": 0.892970860004425,
+   "lpips": 0.13750797510147095
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 593,
+   "local": 293,
+   "psnr": 29.182464599609375,
+   "ssim": 0.8802599906921387,
+   "lpips": 0.1417831927537918
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 594,
+   "local": 294,
+   "psnr": 28.306373596191406,
+   "ssim": 0.8521309494972229,
+   "lpips": 0.14650970697402954
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 595,
+   "local": 295,
+   "psnr": 28.55789566040039,
+   "ssim": 0.8595706820487976,
+   "lpips": 0.14800682663917542
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 596,
+   "local": 296,
+   "psnr": 29.931114196777344,
+   "ssim": 0.8890196084976196,
+   "lpips": 0.14297112822532654
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 597,
+   "local": 297,
+   "psnr": 29.48198127746582,
+   "ssim": 0.8821598291397095,
+   "lpips": 0.14448174834251404
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 598,
+   "local": 298,
+   "psnr": 28.641746520996094,
+   "ssim": 0.8506093621253967,
+   "lpips": 0.15406034886837006
+  },
+  {
+   "scene": "AbandonedSchool",
+   "segment": 1,
+   "frame": 599,
+   "local": 299,
+   "psnr": 29.258399963378906,
+   "ssim": 0.8679726123809814,
+   "lpips": 0.1565735787153244
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 150,
+   "local": 150,
+   "psnr": 23.062477111816406,
+   "ssim": 0.7928556203842163,
+   "lpips": 0.22561104595661163
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 151,
+   "local": 151,
+   "psnr": 23.997798919677734,
+   "ssim": 0.8272654414176941,
+   "lpips": 0.22234492003917694
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 152,
+   "local": 152,
+   "psnr": 23.20707130432129,
+   "ssim": 0.7982483506202698,
+   "lpips": 0.22618994116783142
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 153,
+   "local": 153,
+   "psnr": 22.44289207458496,
+   "ssim": 0.7676981091499329,
+   "lpips": 0.22983810305595398
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 154,
+   "local": 154,
+   "psnr": 23.51772689819336,
+   "ssim": 0.818013072013855,
+   "lpips": 0.22626781463623047
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 155,
+   "local": 155,
+   "psnr": 22.859647750854492,
+   "ssim": 0.794519305229187,
+   "lpips": 0.2295590192079544
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 156,
+   "local": 156,
+   "psnr": 22.132347106933594,
+   "ssim": 0.7666188478469849,
+   "lpips": 0.2318466156721115
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 157,
+   "local": 157,
+   "psnr": 21.99710464477539,
+   "ssim": 0.7651274800300598,
+   "lpips": 0.2340812087059021
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 158,
+   "local": 158,
+   "psnr": 23.221458435058594,
+   "ssim": 0.8146000504493713,
+   "lpips": 0.23039737343788147
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 159,
+   "local": 159,
+   "psnr": 22.934803009033203,
+   "ssim": 0.8039947152137756,
+   "lpips": 0.22398783266544342
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 160,
+   "local": 160,
+   "psnr": 22.2213191986084,
+   "ssim": 0.7722097039222717,
+   "lpips": 0.2316681295633316
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 161,
+   "local": 161,
+   "psnr": 22.441715240478516,
+   "ssim": 0.7826738953590393,
+   "lpips": 0.23514440655708313
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 162,
+   "local": 162,
+   "psnr": 22.826337814331055,
+   "ssim": 0.7901925444602966,
+   "lpips": 0.23629015684127808
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 163,
+   "local": 163,
+   "psnr": 22.964908599853516,
+   "ssim": 0.7914941906929016,
+   "lpips": 0.23653002083301544
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 164,
+   "local": 164,
+   "psnr": 22.82122802734375,
+   "ssim": 0.7826364040374756,
+   "lpips": 0.23439811170101166
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 165,
+   "local": 165,
+   "psnr": 22.205114364624023,
+   "ssim": 0.7455413937568665,
+   "lpips": 0.24435772001743317
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 166,
+   "local": 166,
+   "psnr": 22.430212020874023,
+   "ssim": 0.750819742679596,
+   "lpips": 0.2486422061920166
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 167,
+   "local": 167,
+   "psnr": 23.318763732910156,
+   "ssim": 0.7924932837486267,
+   "lpips": 0.24918843805789948
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 168,
+   "local": 168,
+   "psnr": 22.90941619873047,
+   "ssim": 0.7716827392578125,
+   "lpips": 0.24734121561050415
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 169,
+   "local": 169,
+   "psnr": 22.555843353271484,
+   "ssim": 0.7550216317176819,
+   "lpips": 0.24679407477378845
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 170,
+   "local": 170,
+   "psnr": 23.654211044311523,
+   "ssim": 0.801159143447876,
+   "lpips": 0.24330440163612366
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 171,
+   "local": 171,
+   "psnr": 23.154006958007812,
+   "ssim": 0.7799800038337708,
+   "lpips": 0.24800357222557068
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 172,
+   "local": 172,
+   "psnr": 22.56256103515625,
+   "ssim": 0.7574884295463562,
+   "lpips": 0.25088417530059814
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 173,
+   "local": 173,
+   "psnr": 22.725139617919922,
+   "ssim": 0.7613226175308228,
+   "lpips": 0.25565266609191895
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 174,
+   "local": 174,
+   "psnr": 23.6460018157959,
+   "ssim": 0.7955973744392395,
+   "lpips": 0.25394338369369507
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 175,
+   "local": 175,
+   "psnr": 23.446372985839844,
+   "ssim": 0.7877806425094604,
+   "lpips": 0.25174111127853394
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 176,
+   "local": 176,
+   "psnr": 22.767810821533203,
+   "ssim": 0.7606728672981262,
+   "lpips": 0.2493741512298584
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 177,
+   "local": 177,
+   "psnr": 23.248001098632812,
+   "ssim": 0.7812391519546509,
+   "lpips": 0.24692696332931519
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 178,
+   "local": 178,
+   "psnr": 23.48577117919922,
+   "ssim": 0.787056565284729,
+   "lpips": 0.24513086676597595
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 179,
+   "local": 179,
+   "psnr": 23.426284790039062,
+   "ssim": 0.7864564061164856,
+   "lpips": 0.24739383161067963
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 180,
+   "local": 180,
+   "psnr": 23.293590545654297,
+   "ssim": 0.782669186592102,
+   "lpips": 0.2493208944797516
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 181,
+   "local": 181,
+   "psnr": 22.412994384765625,
+   "ssim": 0.7474713325500488,
+   "lpips": 0.2504880726337433
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 182,
+   "local": 182,
+   "psnr": 22.608200073242188,
+   "ssim": 0.7552989721298218,
+   "lpips": 0.24777564406394958
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 183,
+   "local": 183,
+   "psnr": 23.72591209411621,
+   "ssim": 0.8025103807449341,
+   "lpips": 0.24454420804977417
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 184,
+   "local": 184,
+   "psnr": 23.26123809814453,
+   "ssim": 0.7831864356994629,
+   "lpips": 0.24631516635417938
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 185,
+   "local": 185,
+   "psnr": 22.659948348999023,
+   "ssim": 0.7615034580230713,
+   "lpips": 0.24529427289962769
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 186,
+   "local": 186,
+   "psnr": 23.81831932067871,
+   "ssim": 0.8122620582580566,
+   "lpips": 0.2365901619195938
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 187,
+   "local": 187,
+   "psnr": 23.303186416625977,
+   "ssim": 0.794980525970459,
+   "lpips": 0.23278450965881348
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 188,
+   "local": 188,
+   "psnr": 22.724292755126953,
+   "ssim": 0.7775482535362244,
+   "lpips": 0.23518294095993042
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 189,
+   "local": 189,
+   "psnr": 22.868793487548828,
+   "ssim": 0.7869647145271301,
+   "lpips": 0.22984454035758972
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 190,
+   "local": 190,
+   "psnr": 23.745635986328125,
+   "ssim": 0.8231532573699951,
+   "lpips": 0.22249498963356018
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 191,
+   "local": 191,
+   "psnr": 23.521236419677734,
+   "ssim": 0.8165144920349121,
+   "lpips": 0.2207718789577484
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 192,
+   "local": 192,
+   "psnr": 22.790287017822266,
+   "ssim": 0.789238452911377,
+   "lpips": 0.21730296313762665
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 193,
+   "local": 193,
+   "psnr": 23.392234802246094,
+   "ssim": 0.8125844597816467,
+   "lpips": 0.21496494114398956
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 194,
+   "local": 194,
+   "psnr": 23.50985336303711,
+   "ssim": 0.8161153197288513,
+   "lpips": 0.21571439504623413
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 195,
+   "local": 195,
+   "psnr": 23.534713745117188,
+   "ssim": 0.8152046203613281,
+   "lpips": 0.22061780095100403
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 196,
+   "local": 196,
+   "psnr": 23.537195205688477,
+   "ssim": 0.8120651245117188,
+   "lpips": 0.22338555753231049
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 197,
+   "local": 197,
+   "psnr": 22.551820755004883,
+   "ssim": 0.774978518486023,
+   "lpips": 0.2277788519859314
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 198,
+   "local": 198,
+   "psnr": 22.78315544128418,
+   "ssim": 0.7815042734146118,
+   "lpips": 0.2321888506412506
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 199,
+   "local": 199,
+   "psnr": 24.003795623779297,
+   "ssim": 0.8230392336845398,
+   "lpips": 0.23125383257865906
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 200,
+   "local": 200,
+   "psnr": 23.50867462158203,
+   "ssim": 0.7997666001319885,
+   "lpips": 0.2380438894033432
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 201,
+   "local": 201,
+   "psnr": 22.96855926513672,
+   "ssim": 0.774688720703125,
+   "lpips": 0.2475813329219818
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 202,
+   "local": 202,
+   "psnr": 24.0267276763916,
+   "ssim": 0.821164608001709,
+   "lpips": 0.24405445158481598
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 203,
+   "local": 203,
+   "psnr": 23.58966636657715,
+   "ssim": 0.8041176795959473,
+   "lpips": 0.24086026847362518
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 204,
+   "local": 204,
+   "psnr": 23.026844024658203,
+   "ssim": 0.7835546731948853,
+   "lpips": 0.24862240254878998
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 205,
+   "local": 205,
+   "psnr": 23.18523597717285,
+   "ssim": 0.789115309715271,
+   "lpips": 0.24556690454483032
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 206,
+   "local": 206,
+   "psnr": 24.049591064453125,
+   "ssim": 0.8234642148017883,
+   "lpips": 0.24472661316394806
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 207,
+   "local": 207,
+   "psnr": 23.745338439941406,
+   "ssim": 0.8121498823165894,
+   "lpips": 0.24225567281246185
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 208,
+   "local": 208,
+   "psnr": 22.958629608154297,
+   "ssim": 0.7810547947883606,
+   "lpips": 0.2480793595314026
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 209,
+   "local": 209,
+   "psnr": 23.55229949951172,
+   "ssim": 0.803141176700592,
+   "lpips": 0.2436506450176239
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 210,
+   "local": 210,
+   "psnr": 23.73145294189453,
+   "ssim": 0.8040850758552551,
+   "lpips": 0.24362647533416748
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 211,
+   "local": 211,
+   "psnr": 23.732784271240234,
+   "ssim": 0.8035029768943787,
+   "lpips": 0.24537654221057892
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 212,
+   "local": 212,
+   "psnr": 23.72432518005371,
+   "ssim": 0.8020281791687012,
+   "lpips": 0.24539542198181152
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 213,
+   "local": 213,
+   "psnr": 22.732973098754883,
+   "ssim": 0.7620850801467896,
+   "lpips": 0.24861735105514526
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 214,
+   "local": 214,
+   "psnr": 22.93504524230957,
+   "ssim": 0.7701141834259033,
+   "lpips": 0.24941575527191162
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 215,
+   "local": 215,
+   "psnr": 24.086681365966797,
+   "ssim": 0.8170213103294373,
+   "lpips": 0.24458350241184235
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 216,
+   "local": 216,
+   "psnr": 23.614065170288086,
+   "ssim": 0.7986047863960266,
+   "lpips": 0.24476417899131775
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 217,
+   "local": 217,
+   "psnr": 23.118915557861328,
+   "ssim": 0.7764613032341003,
+   "lpips": 0.24624578654766083
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 218,
+   "local": 218,
+   "psnr": 24.09255027770996,
+   "ssim": 0.823836088180542,
+   "lpips": 0.24164853990077972
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 219,
+   "local": 219,
+   "psnr": 23.511390686035156,
+   "ssim": 0.8034870624542236,
+   "lpips": 0.2428034543991089
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 220,
+   "local": 220,
+   "psnr": 23.038387298583984,
+   "ssim": 0.7837215065956116,
+   "lpips": 0.24724286794662476
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 221,
+   "local": 221,
+   "psnr": 23.208999633789062,
+   "ssim": 0.7894683480262756,
+   "lpips": 0.2443810999393463
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 222,
+   "local": 222,
+   "psnr": 24.064748764038086,
+   "ssim": 0.8236311674118042,
+   "lpips": 0.24411673843860626
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 223,
+   "local": 223,
+   "psnr": 23.757347106933594,
+   "ssim": 0.8123233914375305,
+   "lpips": 0.2419506013393402
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 224,
+   "local": 224,
+   "psnr": 23.019163131713867,
+   "ssim": 0.7821070551872253,
+   "lpips": 0.24320119619369507
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 225,
+   "local": 225,
+   "psnr": 23.655405044555664,
+   "ssim": 0.8043872714042664,
+   "lpips": 0.24233709275722504
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 226,
+   "local": 226,
+   "psnr": 23.710819244384766,
+   "ssim": 0.8058385848999023,
+   "lpips": 0.2399747520685196
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 227,
+   "local": 227,
+   "psnr": 23.713510513305664,
+   "ssim": 0.8046102523803711,
+   "lpips": 0.23900988698005676
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 228,
+   "local": 228,
+   "psnr": 23.703166961669922,
+   "ssim": 0.8022728562355042,
+   "lpips": 0.23834536969661713
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 229,
+   "local": 229,
+   "psnr": 22.729406356811523,
+   "ssim": 0.7593408823013306,
+   "lpips": 0.24294231832027435
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 230,
+   "local": 230,
+   "psnr": 22.986955642700195,
+   "ssim": 0.7678542137145996,
+   "lpips": 0.24127885699272156
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 231,
+   "local": 231,
+   "psnr": 24.359725952148438,
+   "ssim": 0.8211141228675842,
+   "lpips": 0.23507513105869293
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 232,
+   "local": 232,
+   "psnr": 23.91383934020996,
+   "ssim": 0.8048071265220642,
+   "lpips": 0.23161014914512634
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 233,
+   "local": 233,
+   "psnr": 23.437910079956055,
+   "ssim": 0.7846149802207947,
+   "lpips": 0.22967460751533508
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 234,
+   "local": 234,
+   "psnr": 24.66728401184082,
+   "ssim": 0.8359771966934204,
+   "lpips": 0.22304382920265198
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 235,
+   "local": 235,
+   "psnr": 24.142654418945312,
+   "ssim": 0.8178085684776306,
+   "lpips": 0.22183191776275635
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 236,
+   "local": 236,
+   "psnr": 23.724449157714844,
+   "ssim": 0.8005540370941162,
+   "lpips": 0.22413486242294312
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 237,
+   "local": 237,
+   "psnr": 23.957744598388672,
+   "ssim": 0.8088228702545166,
+   "lpips": 0.22000300884246826
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 238,
+   "local": 238,
+   "psnr": 24.958606719970703,
+   "ssim": 0.8442176580429077,
+   "lpips": 0.21629402041435242
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 239,
+   "local": 239,
+   "psnr": 24.712350845336914,
+   "ssim": 0.8349664807319641,
+   "lpips": 0.2152673304080963
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 240,
+   "local": 240,
+   "psnr": 23.856765747070312,
+   "ssim": 0.80609530210495,
+   "lpips": 0.2142937183380127
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 241,
+   "local": 241,
+   "psnr": 24.51657485961914,
+   "ssim": 0.8304433226585388,
+   "lpips": 0.21094009280204773
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 242,
+   "local": 242,
+   "psnr": 24.55662727355957,
+   "ssim": 0.8338993191719055,
+   "lpips": 0.20587286353111267
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 243,
+   "local": 243,
+   "psnr": 24.593618392944336,
+   "ssim": 0.835416316986084,
+   "lpips": 0.20507843792438507
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 244,
+   "local": 244,
+   "psnr": 24.521038055419922,
+   "ssim": 0.8333691954612732,
+   "lpips": 0.20573198795318604
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 245,
+   "local": 245,
+   "psnr": 23.42877197265625,
+   "ssim": 0.7906195521354675,
+   "lpips": 0.21264082193374634
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 246,
+   "local": 246,
+   "psnr": 23.53277015686035,
+   "ssim": 0.7956190705299377,
+   "lpips": 0.21474461257457733
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 247,
+   "local": 247,
+   "psnr": 24.593395233154297,
+   "ssim": 0.8401374816894531,
+   "lpips": 0.21286173164844513
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 248,
+   "local": 248,
+   "psnr": 23.959495544433594,
+   "ssim": 0.8180912137031555,
+   "lpips": 0.21780870854854584
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 249,
+   "local": 249,
+   "psnr": 23.330825805664062,
+   "ssim": 0.790701687335968,
+   "lpips": 0.22284084558486938
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 250,
+   "local": 250,
+   "psnr": 24.189083099365234,
+   "ssim": 0.83270263671875,
+   "lpips": 0.22187361121177673
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 251,
+   "local": 251,
+   "psnr": 23.489971160888672,
+   "ssim": 0.8089224696159363,
+   "lpips": 0.22436636686325073
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 252,
+   "local": 252,
+   "psnr": 23.02007484436035,
+   "ssim": 0.784677267074585,
+   "lpips": 0.2315548062324524
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 253,
+   "local": 253,
+   "psnr": 22.94207763671875,
+   "ssim": 0.7845748662948608,
+   "lpips": 0.23495841026306152
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 254,
+   "local": 254,
+   "psnr": 23.347183227539062,
+   "ssim": 0.8128085732460022,
+   "lpips": 0.23641008138656616
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 255,
+   "local": 255,
+   "psnr": 22.930755615234375,
+   "ssim": 0.7949524521827698,
+   "lpips": 0.2428107112646103
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 256,
+   "local": 256,
+   "psnr": 22.149456024169922,
+   "ssim": 0.75603187084198,
+   "lpips": 0.25384432077407837
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 257,
+   "local": 257,
+   "psnr": 22.221200942993164,
+   "ssim": 0.7699308395385742,
+   "lpips": 0.25972527265548706
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 258,
+   "local": 258,
+   "psnr": 21.96495246887207,
+   "ssim": 0.7648641467094421,
+   "lpips": 0.2636060416698456
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 259,
+   "local": 259,
+   "psnr": 21.84905242919922,
+   "ssim": 0.7581000924110413,
+   "lpips": 0.27110427618026733
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 260,
+   "local": 260,
+   "psnr": 21.79340362548828,
+   "ssim": 0.7502812147140503,
+   "lpips": 0.2744012475013733
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 261,
+   "local": 261,
+   "psnr": 21.15548324584961,
+   "ssim": 0.7038756608963013,
+   "lpips": 0.2827030122280121
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 262,
+   "local": 262,
+   "psnr": 21.1204833984375,
+   "ssim": 0.7107775211334229,
+   "lpips": 0.2838604152202606
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 263,
+   "local": 263,
+   "psnr": 21.77454376220703,
+   "ssim": 0.7630698084831238,
+   "lpips": 0.27721819281578064
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 264,
+   "local": 264,
+   "psnr": 21.547515869140625,
+   "ssim": 0.7479031682014465,
+   "lpips": 0.27510684728622437
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 265,
+   "local": 265,
+   "psnr": 21.296985626220703,
+   "ssim": 0.7239840030670166,
+   "lpips": 0.27657532691955566
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 266,
+   "local": 266,
+   "psnr": 21.869447708129883,
+   "ssim": 0.7706027626991272,
+   "lpips": 0.2726184129714966
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 267,
+   "local": 267,
+   "psnr": 21.559097290039062,
+   "ssim": 0.7491032481193542,
+   "lpips": 0.27560633420944214
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 268,
+   "local": 268,
+   "psnr": 21.282827377319336,
+   "ssim": 0.7311602234840393,
+   "lpips": 0.2736515700817108
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 269,
+   "local": 269,
+   "psnr": 21.350793838500977,
+   "ssim": 0.7342117428779602,
+   "lpips": 0.27511847019195557
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 270,
+   "local": 270,
+   "psnr": 21.720094680786133,
+   "ssim": 0.7691795825958252,
+   "lpips": 0.27332550287246704
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 271,
+   "local": 271,
+   "psnr": 21.511594772338867,
+   "ssim": 0.7594107985496521,
+   "lpips": 0.271442174911499
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 272,
+   "local": 272,
+   "psnr": 21.047103881835938,
+   "ssim": 0.7264740467071533,
+   "lpips": 0.2735919952392578
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 273,
+   "local": 273,
+   "psnr": 21.509065628051758,
+   "ssim": 0.7574113607406616,
+   "lpips": 0.26598918437957764
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 274,
+   "local": 274,
+   "psnr": 21.608375549316406,
+   "ssim": 0.7632613778114319,
+   "lpips": 0.2602499723434448
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 275,
+   "local": 275,
+   "psnr": 21.58603858947754,
+   "ssim": 0.7632761597633362,
+   "lpips": 0.2632825970649719
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 276,
+   "local": 276,
+   "psnr": 21.593639373779297,
+   "ssim": 0.7622198462486267,
+   "lpips": 0.26103708148002625
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 277,
+   "local": 277,
+   "psnr": 20.825807571411133,
+   "ssim": 0.7099928259849548,
+   "lpips": 0.2722848355770111
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 278,
+   "local": 278,
+   "psnr": 20.822219848632812,
+   "ssim": 0.7126913666725159,
+   "lpips": 0.28053492307662964
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 279,
+   "local": 279,
+   "psnr": 21.333736419677734,
+   "ssim": 0.7572044134140015,
+   "lpips": 0.28414398431777954
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 280,
+   "local": 280,
+   "psnr": 20.948902130126953,
+   "ssim": 0.7311103343963623,
+   "lpips": 0.29371699690818787
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 281,
+   "local": 281,
+   "psnr": 20.69814682006836,
+   "ssim": 0.7074390649795532,
+   "lpips": 0.29518428444862366
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 282,
+   "local": 282,
+   "psnr": 21.293222427368164,
+   "ssim": 0.7536475658416748,
+   "lpips": 0.29351627826690674
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 283,
+   "local": 283,
+   "psnr": 21.021591186523438,
+   "ssim": 0.7307321429252625,
+   "lpips": 0.2923271656036377
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 284,
+   "local": 284,
+   "psnr": 20.7169132232666,
+   "ssim": 0.7081571221351624,
+   "lpips": 0.301272451877594
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 285,
+   "local": 285,
+   "psnr": 20.810487747192383,
+   "ssim": 0.7167296409606934,
+   "lpips": 0.29429057240486145
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 286,
+   "local": 286,
+   "psnr": 21.241531372070312,
+   "ssim": 0.7576152086257935,
+   "lpips": 0.28719422221183777
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 287,
+   "local": 287,
+   "psnr": 21.135272979736328,
+   "ssim": 0.7465490698814392,
+   "lpips": 0.2838272750377655
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 288,
+   "local": 288,
+   "psnr": 20.767322540283203,
+   "ssim": 0.7139813303947449,
+   "lpips": 0.2838785648345947
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 289,
+   "local": 289,
+   "psnr": 21.28436279296875,
+   "ssim": 0.7459444999694824,
+   "lpips": 0.2772657871246338
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 290,
+   "local": 290,
+   "psnr": 21.370357513427734,
+   "ssim": 0.7514777183532715,
+   "lpips": 0.2750009596347809
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 291,
+   "local": 291,
+   "psnr": 21.39198112487793,
+   "ssim": 0.7532870769500732,
+   "lpips": 0.27433013916015625
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 292,
+   "local": 292,
+   "psnr": 21.420717239379883,
+   "ssim": 0.7542828917503357,
+   "lpips": 0.27280351519584656
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 293,
+   "local": 293,
+   "psnr": 20.758543014526367,
+   "ssim": 0.7064734697341919,
+   "lpips": 0.2691870629787445
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 294,
+   "local": 294,
+   "psnr": 20.907978057861328,
+   "ssim": 0.7221496105194092,
+   "lpips": 0.267661988735199
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 295,
+   "local": 295,
+   "psnr": 21.673229217529297,
+   "ssim": 0.7733279466629028,
+   "lpips": 0.26349255442619324
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 296,
+   "local": 296,
+   "psnr": 21.516498565673828,
+   "ssim": 0.7601392865180969,
+   "lpips": 0.2649722993373871
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 297,
+   "local": 297,
+   "psnr": 21.22742462158203,
+   "ssim": 0.7422695159912109,
+   "lpips": 0.26344963908195496
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 298,
+   "local": 298,
+   "psnr": 21.896976470947266,
+   "ssim": 0.7836198806762695,
+   "lpips": 0.25902053713798523
+  },
+  {
+   "scene": "SeaPort",
+   "segment": 0,
+   "frame": 299,
+   "local": 299,
+   "psnr": 21.646839141845703,
+   "ssim": 0.7662378549575806,
+   "lpips": 0.2541637122631073
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 150,
+   "local": 150,
+   "psnr": 27.105270385742188,
+   "ssim": 0.8061003684997559,
+   "lpips": 0.18468230962753296
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 151,
+   "local": 151,
+   "psnr": 29.181236267089844,
+   "ssim": 0.8677537441253662,
+   "lpips": 0.1766214668750763
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 152,
+   "local": 152,
+   "psnr": 28.62522315979004,
+   "ssim": 0.8508607745170593,
+   "lpips": 0.17678536474704742
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 153,
+   "local": 153,
+   "psnr": 27.66905975341797,
+   "ssim": 0.8223888874053955,
+   "lpips": 0.18136776983737946
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 154,
+   "local": 154,
+   "psnr": 29.32709503173828,
+   "ssim": 0.8749712109565735,
+   "lpips": 0.17368924617767334
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 155,
+   "local": 155,
+   "psnr": 28.321880340576172,
+   "ssim": 0.8496543169021606,
+   "lpips": 0.17590060830116272
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 156,
+   "local": 156,
+   "psnr": 27.610872268676758,
+   "ssim": 0.829759418964386,
+   "lpips": 0.18115270137786865
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 157,
+   "local": 157,
+   "psnr": 28.003568649291992,
+   "ssim": 0.8389487266540527,
+   "lpips": 0.17952755093574524
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 158,
+   "local": 158,
+   "psnr": 29.203760147094727,
+   "ssim": 0.8717424273490906,
+   "lpips": 0.17412874102592468
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 159,
+   "local": 159,
+   "psnr": 28.823528289794922,
+   "ssim": 0.8632363677024841,
+   "lpips": 0.1739891916513443
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 160,
+   "local": 160,
+   "psnr": 27.353492736816406,
+   "ssim": 0.8268023729324341,
+   "lpips": 0.17809541523456573
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 161,
+   "local": 161,
+   "psnr": 28.635337829589844,
+   "ssim": 0.8571969866752625,
+   "lpips": 0.17587250471115112
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 162,
+   "local": 162,
+   "psnr": 28.678199768066406,
+   "ssim": 0.8585980534553528,
+   "lpips": 0.17412447929382324
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 163,
+   "local": 163,
+   "psnr": 28.556596755981445,
+   "ssim": 0.8570032119750977,
+   "lpips": 0.1776655614376068
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 164,
+   "local": 164,
+   "psnr": 28.361705780029297,
+   "ssim": 0.8539338707923889,
+   "lpips": 0.1789039969444275
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 165,
+   "local": 165,
+   "psnr": 26.977397918701172,
+   "ssim": 0.8097572922706604,
+   "lpips": 0.18846219778060913
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 166,
+   "local": 166,
+   "psnr": 27.468982696533203,
+   "ssim": 0.8243153691291809,
+   "lpips": 0.18327367305755615
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 167,
+   "local": 167,
+   "psnr": 29.38355255126953,
+   "ssim": 0.87386554479599,
+   "lpips": 0.17733025550842285
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 168,
+   "local": 168,
+   "psnr": 28.669252395629883,
+   "ssim": 0.8587369322776794,
+   "lpips": 0.17712146043777466
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 169,
+   "local": 169,
+   "psnr": 27.85213279724121,
+   "ssim": 0.8370043635368347,
+   "lpips": 0.17907969653606415
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 170,
+   "local": 170,
+   "psnr": 29.597213745117188,
+   "ssim": 0.8862214684486389,
+   "lpips": 0.16960151493549347
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 171,
+   "local": 171,
+   "psnr": 28.817720413208008,
+   "ssim": 0.8661374449729919,
+   "lpips": 0.1709897220134735
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 172,
+   "local": 172,
+   "psnr": 28.011991500854492,
+   "ssim": 0.8444267511367798,
+   "lpips": 0.1760864108800888
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 173,
+   "local": 173,
+   "psnr": 28.226402282714844,
+   "ssim": 0.8494569659233093,
+   "lpips": 0.1748603880405426
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 174,
+   "local": 174,
+   "psnr": 29.562952041625977,
+   "ssim": 0.885047435760498,
+   "lpips": 0.16990448534488678
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 175,
+   "local": 175,
+   "psnr": 29.143388748168945,
+   "ssim": 0.8732700347900391,
+   "lpips": 0.17214222252368927
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 176,
+   "local": 176,
+   "psnr": 27.911029815673828,
+   "ssim": 0.8417505621910095,
+   "lpips": 0.17419420182704926
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 177,
+   "local": 177,
+   "psnr": 28.732221603393555,
+   "ssim": 0.863791823387146,
+   "lpips": 0.17310366034507751
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 178,
+   "local": 178,
+   "psnr": 28.884674072265625,
+   "ssim": 0.8691084980964661,
+   "lpips": 0.17049792408943176
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 179,
+   "local": 179,
+   "psnr": 28.860700607299805,
+   "ssim": 0.8675572872161865,
+   "lpips": 0.17204515635967255
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 180,
+   "local": 180,
+   "psnr": 28.856393814086914,
+   "ssim": 0.8663287162780762,
+   "lpips": 0.1721419095993042
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 181,
+   "local": 181,
+   "psnr": 27.38778305053711,
+   "ssim": 0.8216835260391235,
+   "lpips": 0.17807498574256897
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 182,
+   "local": 182,
+   "psnr": 27.597450256347656,
+   "ssim": 0.8332513570785522,
+   "lpips": 0.1749494969844818
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 183,
+   "local": 183,
+   "psnr": 29.32684326171875,
+   "ssim": 0.8792374730110168,
+   "lpips": 0.170999675989151
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 184,
+   "local": 184,
+   "psnr": 28.693622589111328,
+   "ssim": 0.8626191020011902,
+   "lpips": 0.1712338924407959
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 185,
+   "local": 185,
+   "psnr": 27.700395584106445,
+   "ssim": 0.8378876447677612,
+   "lpips": 0.17306719720363617
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 186,
+   "local": 186,
+   "psnr": 29.441802978515625,
+   "ssim": 0.884652853012085,
+   "lpips": 0.16545811295509338
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 187,
+   "local": 187,
+   "psnr": 28.347976684570312,
+   "ssim": 0.8634629845619202,
+   "lpips": 0.16612640023231506
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 188,
+   "local": 188,
+   "psnr": 27.51717758178711,
+   "ssim": 0.8419513702392578,
+   "lpips": 0.16972088813781738
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 189,
+   "local": 189,
+   "psnr": 27.60263442993164,
+   "ssim": 0.8453221917152405,
+   "lpips": 0.17014724016189575
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 190,
+   "local": 190,
+   "psnr": 28.793516159057617,
+   "ssim": 0.8757324814796448,
+   "lpips": 0.1625804603099823
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 191,
+   "local": 191,
+   "psnr": 28.236221313476562,
+   "ssim": 0.8649358153343201,
+   "lpips": 0.1658046692609787
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 192,
+   "local": 192,
+   "psnr": 26.93406105041504,
+   "ssim": 0.8299226760864258,
+   "lpips": 0.1708550900220871
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 193,
+   "local": 193,
+   "psnr": 27.939247131347656,
+   "ssim": 0.8564562797546387,
+   "lpips": 0.16952109336853027
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 194,
+   "local": 194,
+   "psnr": 27.957324981689453,
+   "ssim": 0.8548610210418701,
+   "lpips": 0.17050349712371826
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 195,
+   "local": 195,
+   "psnr": 28.042781829833984,
+   "ssim": 0.8531761169433594,
+   "lpips": 0.17333172261714935
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 196,
+   "local": 196,
+   "psnr": 28.036617279052734,
+   "ssim": 0.851820707321167,
+   "lpips": 0.17368140816688538
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 197,
+   "local": 197,
+   "psnr": 26.45557403564453,
+   "ssim": 0.7970178127288818,
+   "lpips": 0.1836998164653778
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 198,
+   "local": 198,
+   "psnr": 27.092723846435547,
+   "ssim": 0.8096075654029846,
+   "lpips": 0.18336305022239685
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 199,
+   "local": 199,
+   "psnr": 28.920812606811523,
+   "ssim": 0.8646578192710876,
+   "lpips": 0.17681577801704407
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 200,
+   "local": 200,
+   "psnr": 28.328487396240234,
+   "ssim": 0.8426198959350586,
+   "lpips": 0.18485645949840546
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 201,
+   "local": 201,
+   "psnr": 27.808218002319336,
+   "ssim": 0.8199859857559204,
+   "lpips": 0.18822255730628967
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 202,
+   "local": 202,
+   "psnr": 29.37311553955078,
+   "ssim": 0.8640751838684082,
+   "lpips": 0.18216587603092194
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 203,
+   "local": 203,
+   "psnr": 28.56429672241211,
+   "ssim": 0.8377692103385925,
+   "lpips": 0.18341763317584991
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 204,
+   "local": 204,
+   "psnr": 27.492137908935547,
+   "ssim": 0.8020643591880798,
+   "lpips": 0.1856703907251358
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 205,
+   "local": 205,
+   "psnr": 27.735584259033203,
+   "ssim": 0.8146805763244629,
+   "lpips": 0.18607757985591888
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 206,
+   "local": 206,
+   "psnr": 29.632509231567383,
+   "ssim": 0.8610368371009827,
+   "lpips": 0.17612186074256897
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 207,
+   "local": 207,
+   "psnr": 28.971370697021484,
+   "ssim": 0.8433502316474915,
+   "lpips": 0.18075117468833923
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 208,
+   "local": 208,
+   "psnr": 28.277099609375,
+   "ssim": 0.8126117587089539,
+   "lpips": 0.17713558673858643
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 209,
+   "local": 209,
+   "psnr": 29.376962661743164,
+   "ssim": 0.8485082387924194,
+   "lpips": 0.17597009241580963
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 210,
+   "local": 210,
+   "psnr": 29.697694778442383,
+   "ssim": 0.8583865761756897,
+   "lpips": 0.17293952405452728
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 211,
+   "local": 211,
+   "psnr": 30.00349998474121,
+   "ssim": 0.8595889806747437,
+   "lpips": 0.1736917793750763
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 212,
+   "local": 212,
+   "psnr": 29.334924697875977,
+   "ssim": 0.846925675868988,
+   "lpips": 0.17557719349861145
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 213,
+   "local": 213,
+   "psnr": 27.660213470458984,
+   "ssim": 0.7880051136016846,
+   "lpips": 0.17932501435279846
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 214,
+   "local": 214,
+   "psnr": 28.752382278442383,
+   "ssim": 0.8202110528945923,
+   "lpips": 0.17564916610717773
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 215,
+   "local": 215,
+   "psnr": 30.312641143798828,
+   "ssim": 0.8683485984802246,
+   "lpips": 0.17216309905052185
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 216,
+   "local": 216,
+   "psnr": 29.602767944335938,
+   "ssim": 0.8482495546340942,
+   "lpips": 0.17498844861984253
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 217,
+   "local": 217,
+   "psnr": 28.899932861328125,
+   "ssim": 0.8224830627441406,
+   "lpips": 0.17661243677139282
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 218,
+   "local": 218,
+   "psnr": 30.546350479125977,
+   "ssim": 0.8751465678215027,
+   "lpips": 0.17284010350704193
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 219,
+   "local": 219,
+   "psnr": 29.73444175720215,
+   "ssim": 0.855040431022644,
+   "lpips": 0.17534905672073364
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 220,
+   "local": 220,
+   "psnr": 28.923131942749023,
+   "ssim": 0.8300818204879761,
+   "lpips": 0.17988979816436768
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 221,
+   "local": 221,
+   "psnr": 28.931150436401367,
+   "ssim": 0.8328715562820435,
+   "lpips": 0.18140795826911926
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 222,
+   "local": 222,
+   "psnr": 29.86433219909668,
+   "ssim": 0.873041033744812,
+   "lpips": 0.17784032225608826
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 223,
+   "local": 223,
+   "psnr": 29.310853958129883,
+   "ssim": 0.8599659204483032,
+   "lpips": 0.1792040467262268
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 224,
+   "local": 224,
+   "psnr": 28.523988723754883,
+   "ssim": 0.8259496092796326,
+   "lpips": 0.1848764419555664
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 225,
+   "local": 225,
+   "psnr": 29.131853103637695,
+   "ssim": 0.8390790224075317,
+   "lpips": 0.18579068779945374
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 226,
+   "local": 226,
+   "psnr": 29.474971771240234,
+   "ssim": 0.8507232666015625,
+   "lpips": 0.18516574800014496
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 227,
+   "local": 227,
+   "psnr": 29.607952117919922,
+   "ssim": 0.8503779172897339,
+   "lpips": 0.18523235619068146
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 228,
+   "local": 228,
+   "psnr": 29.595932006835938,
+   "ssim": 0.843580424785614,
+   "lpips": 0.1847476214170456
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 229,
+   "local": 229,
+   "psnr": 28.658313751220703,
+   "ssim": 0.8107889890670776,
+   "lpips": 0.1911063939332962
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 230,
+   "local": 230,
+   "psnr": 29.19860076904297,
+   "ssim": 0.8260462880134583,
+   "lpips": 0.18480488657951355
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 231,
+   "local": 231,
+   "psnr": 30.30221939086914,
+   "ssim": 0.8649609088897705,
+   "lpips": 0.18297667801380157
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 232,
+   "local": 232,
+   "psnr": 29.65345001220703,
+   "ssim": 0.8387411832809448,
+   "lpips": 0.18354849517345428
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 233,
+   "local": 233,
+   "psnr": 29.071651458740234,
+   "ssim": 0.8086040616035461,
+   "lpips": 0.18656209111213684
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 234,
+   "local": 234,
+   "psnr": 30.671815872192383,
+   "ssim": 0.8717445731163025,
+   "lpips": 0.18096190690994263
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 235,
+   "local": 235,
+   "psnr": 30.135717391967773,
+   "ssim": 0.850406289100647,
+   "lpips": 0.1817246526479721
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 236,
+   "local": 236,
+   "psnr": 29.901628494262695,
+   "ssim": 0.8353233337402344,
+   "lpips": 0.18154364824295044
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 237,
+   "local": 237,
+   "psnr": 29.96922492980957,
+   "ssim": 0.8364906907081604,
+   "lpips": 0.18064825236797333
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 238,
+   "local": 238,
+   "psnr": 31.110877990722656,
+   "ssim": 0.8755720853805542,
+   "lpips": 0.17148855328559875
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 239,
+   "local": 239,
+   "psnr": 31.004579544067383,
+   "ssim": 0.8670268058776855,
+   "lpips": 0.17104938626289368
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 240,
+   "local": 240,
+   "psnr": 30.264209747314453,
+   "ssim": 0.8338613510131836,
+   "lpips": 0.17302361130714417
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 241,
+   "local": 241,
+   "psnr": 30.81119155883789,
+   "ssim": 0.8528580665588379,
+   "lpips": 0.1727166473865509
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 242,
+   "local": 242,
+   "psnr": 30.94727325439453,
+   "ssim": 0.8565529584884644,
+   "lpips": 0.16922491788864136
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 243,
+   "local": 243,
+   "psnr": 30.805198669433594,
+   "ssim": 0.8561949729919434,
+   "lpips": 0.16894635558128357
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 244,
+   "local": 244,
+   "psnr": 30.787668228149414,
+   "ssim": 0.8600842952728271,
+   "lpips": 0.16512203216552734
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 245,
+   "local": 245,
+   "psnr": 29.74496841430664,
+   "ssim": 0.8179264068603516,
+   "lpips": 0.17080338299274445
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 246,
+   "local": 246,
+   "psnr": 29.88378143310547,
+   "ssim": 0.8200078010559082,
+   "lpips": 0.1664787083864212
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 247,
+   "local": 247,
+   "psnr": 31.466848373413086,
+   "ssim": 0.8793408870697021,
+   "lpips": 0.15979412198066711
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 248,
+   "local": 248,
+   "psnr": 30.73784637451172,
+   "ssim": 0.8580097556114197,
+   "lpips": 0.16092008352279663
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 249,
+   "local": 249,
+   "psnr": 30.12464141845703,
+   "ssim": 0.8300960659980774,
+   "lpips": 0.1641119420528412
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 250,
+   "local": 250,
+   "psnr": 31.71858787536621,
+   "ssim": 0.8877981305122375,
+   "lpips": 0.1605822592973709
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 251,
+   "local": 251,
+   "psnr": 30.843326568603516,
+   "ssim": 0.8632016777992249,
+   "lpips": 0.16068130731582642
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 252,
+   "local": 252,
+   "psnr": 30.455162048339844,
+   "ssim": 0.847224771976471,
+   "lpips": 0.16449539363384247
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 253,
+   "local": 253,
+   "psnr": 30.655195236206055,
+   "ssim": 0.855627715587616,
+   "lpips": 0.1678210347890854
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 254,
+   "local": 254,
+   "psnr": 31.752094268798828,
+   "ssim": 0.8880767822265625,
+   "lpips": 0.16229060292243958
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 255,
+   "local": 255,
+   "psnr": 31.528697967529297,
+   "ssim": 0.8785298466682434,
+   "lpips": 0.16426195204257965
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 256,
+   "local": 256,
+   "psnr": 30.746946334838867,
+   "ssim": 0.8441706895828247,
+   "lpips": 0.17005719244480133
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 257,
+   "local": 257,
+   "psnr": 31.440750122070312,
+   "ssim": 0.8697605729103088,
+   "lpips": 0.1674918681383133
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 258,
+   "local": 258,
+   "psnr": 31.52446937561035,
+   "ssim": 0.8717424273490906,
+   "lpips": 0.16728219389915466
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 259,
+   "local": 259,
+   "psnr": 31.57248306274414,
+   "ssim": 0.870926022529602,
+   "lpips": 0.164475679397583
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 260,
+   "local": 260,
+   "psnr": 31.428232192993164,
+   "ssim": 0.8685187101364136,
+   "lpips": 0.16639190912246704
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 261,
+   "local": 261,
+   "psnr": 30.352468490600586,
+   "ssim": 0.826837420463562,
+   "lpips": 0.16850699484348297
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 262,
+   "local": 262,
+   "psnr": 30.628570556640625,
+   "ssim": 0.8369393944740295,
+   "lpips": 0.16488800942897797
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 263,
+   "local": 263,
+   "psnr": 31.886104583740234,
+   "ssim": 0.8876684308052063,
+   "lpips": 0.16041716933250427
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 264,
+   "local": 264,
+   "psnr": 31.334083557128906,
+   "ssim": 0.868223249912262,
+   "lpips": 0.16111114621162415
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 265,
+   "local": 265,
+   "psnr": 30.59969139099121,
+   "ssim": 0.8419333100318909,
+   "lpips": 0.16089165210723877
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 266,
+   "local": 266,
+   "psnr": 32.35105895996094,
+   "ssim": 0.902107834815979,
+   "lpips": 0.15118452906608582
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 267,
+   "local": 267,
+   "psnr": 31.791072845458984,
+   "ssim": 0.8836593627929688,
+   "lpips": 0.15261803567409515
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 268,
+   "local": 268,
+   "psnr": 31.280258178710938,
+   "ssim": 0.8678295612335205,
+   "lpips": 0.15589888393878937
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 269,
+   "local": 269,
+   "psnr": 31.281890869140625,
+   "ssim": 0.8695089221000671,
+   "lpips": 0.15414008498191833
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 270,
+   "local": 270,
+   "psnr": 32.31195831298828,
+   "ssim": 0.9024665951728821,
+   "lpips": 0.15052957832813263
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 271,
+   "local": 271,
+   "psnr": 32.10810852050781,
+   "ssim": 0.894401490688324,
+   "lpips": 0.14996740221977234
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 272,
+   "local": 272,
+   "psnr": 31.418067932128906,
+   "ssim": 0.8664838075637817,
+   "lpips": 0.15690885484218597
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 273,
+   "local": 273,
+   "psnr": 31.479700088500977,
+   "ssim": 0.8773494362831116,
+   "lpips": 0.16285374760627747
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 274,
+   "local": 274,
+   "psnr": 31.59589385986328,
+   "ssim": 0.8838775157928467,
+   "lpips": 0.16632595658302307
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 275,
+   "local": 275,
+   "psnr": 31.55901336669922,
+   "ssim": 0.8816706538200378,
+   "lpips": 0.16971607506275177
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 276,
+   "local": 276,
+   "psnr": 31.340187072753906,
+   "ssim": 0.8706150650978088,
+   "lpips": 0.1748875379562378
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 277,
+   "local": 277,
+   "psnr": 30.516498565673828,
+   "ssim": 0.8373931050300598,
+   "lpips": 0.17820629477500916
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 278,
+   "local": 278,
+   "psnr": 31.0820369720459,
+   "ssim": 0.8574930429458618,
+   "lpips": 0.16954290866851807
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 279,
+   "local": 279,
+   "psnr": 32.24421310424805,
+   "ssim": 0.8997292518615723,
+   "lpips": 0.15773352980613708
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 280,
+   "local": 280,
+   "psnr": 31.84819793701172,
+   "ssim": 0.88333660364151,
+   "lpips": 0.1539202332496643
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 281,
+   "local": 281,
+   "psnr": 31.400493621826172,
+   "ssim": 0.8667100667953491,
+   "lpips": 0.1501789093017578
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 282,
+   "local": 282,
+   "psnr": 32.87604904174805,
+   "ssim": 0.9158126711845398,
+   "lpips": 0.13903123140335083
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 283,
+   "local": 283,
+   "psnr": 32.34011459350586,
+   "ssim": 0.9028419852256775,
+   "lpips": 0.13199631869792938
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 284,
+   "local": 284,
+   "psnr": 31.91677474975586,
+   "ssim": 0.8921816349029541,
+   "lpips": 0.13193516433238983
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 285,
+   "local": 285,
+   "psnr": 32.20219039916992,
+   "ssim": 0.8978586196899414,
+   "lpips": 0.1296682208776474
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 286,
+   "local": 286,
+   "psnr": 33.193119049072266,
+   "ssim": 0.9256830811500549,
+   "lpips": 0.12356741726398468
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 287,
+   "local": 287,
+   "psnr": 32.88917922973633,
+   "ssim": 0.920823335647583,
+   "lpips": 0.1234041228890419
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 288,
+   "local": 288,
+   "psnr": 31.94256591796875,
+   "ssim": 0.8968865275382996,
+   "lpips": 0.12525297701358795
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 289,
+   "local": 289,
+   "psnr": 32.681617736816406,
+   "ssim": 0.9130951166152954,
+   "lpips": 0.12350796163082123
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 290,
+   "local": 290,
+   "psnr": 32.52417755126953,
+   "ssim": 0.910240888595581,
+   "lpips": 0.12098130583763123
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 291,
+   "local": 291,
+   "psnr": 32.43015670776367,
+   "ssim": 0.9110100269317627,
+   "lpips": 0.12070804089307785
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 292,
+   "local": 292,
+   "psnr": 32.6434326171875,
+   "ssim": 0.9148774147033691,
+   "lpips": 0.11896990984678268
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 293,
+   "local": 293,
+   "psnr": 31.893287658691406,
+   "ssim": 0.8924803137779236,
+   "lpips": 0.12405677884817123
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 294,
+   "local": 294,
+   "psnr": 31.650917053222656,
+   "ssim": 0.884325385093689,
+   "lpips": 0.12243946641683578
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 295,
+   "local": 295,
+   "psnr": 32.8409423828125,
+   "ssim": 0.9246557950973511,
+   "lpips": 0.11847290396690369
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 296,
+   "local": 296,
+   "psnr": 32.32539367675781,
+   "ssim": 0.9081981778144836,
+   "lpips": 0.11896231025457382
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 297,
+   "local": 297,
+   "psnr": 31.578773498535156,
+   "ssim": 0.8842747807502747,
+   "lpips": 0.12281808257102966
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 298,
+   "local": 298,
+   "psnr": 33.0747184753418,
+   "ssim": 0.9326580762863159,
+   "lpips": 0.11601626127958298
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 0,
+   "frame": 299,
+   "local": 299,
+   "psnr": 32.31551742553711,
+   "ssim": 0.9147862195968628,
+   "lpips": 0.11438547074794769
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 450,
+   "local": 150,
+   "psnr": 32.56686782836914,
+   "ssim": 0.8568729758262634,
+   "lpips": 0.16058945655822754
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 451,
+   "local": 151,
+   "psnr": 34.624420166015625,
+   "ssim": 0.9083232879638672,
+   "lpips": 0.15525668859481812
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 452,
+   "local": 152,
+   "psnr": 33.92138671875,
+   "ssim": 0.8965744972229004,
+   "lpips": 0.15416312217712402
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 453,
+   "local": 153,
+   "psnr": 33.087890625,
+   "ssim": 0.877589762210846,
+   "lpips": 0.15432555973529816
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 454,
+   "local": 154,
+   "psnr": 34.90419006347656,
+   "ssim": 0.91563481092453,
+   "lpips": 0.1480223685503006
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 455,
+   "local": 155,
+   "psnr": 33.48004150390625,
+   "ssim": 0.8926055431365967,
+   "lpips": 0.1492883563041687
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 456,
+   "local": 156,
+   "psnr": 32.636924743652344,
+   "ssim": 0.8821413516998291,
+   "lpips": 0.15298326313495636
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 457,
+   "local": 157,
+   "psnr": 32.71234893798828,
+   "ssim": 0.8945965766906738,
+   "lpips": 0.15299339592456818
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 458,
+   "local": 158,
+   "psnr": 33.299339294433594,
+   "ssim": 0.9122082591056824,
+   "lpips": 0.15094493329524994
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 459,
+   "local": 159,
+   "psnr": 32.850738525390625,
+   "ssim": 0.9055673480033875,
+   "lpips": 0.15128085017204285
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 460,
+   "local": 160,
+   "psnr": 31.508495330810547,
+   "ssim": 0.8736504912376404,
+   "lpips": 0.15198925137519836
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 461,
+   "local": 161,
+   "psnr": 32.645484924316406,
+   "ssim": 0.9051228761672974,
+   "lpips": 0.15180936455726624
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 462,
+   "local": 162,
+   "psnr": 32.36187744140625,
+   "ssim": 0.9010399580001831,
+   "lpips": 0.15150904655456543
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 463,
+   "local": 163,
+   "psnr": 32.30744934082031,
+   "ssim": 0.9008303284645081,
+   "lpips": 0.15411798655986786
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 464,
+   "local": 164,
+   "psnr": 32.15514373779297,
+   "ssim": 0.8988428711891174,
+   "lpips": 0.15475887060165405
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 465,
+   "local": 165,
+   "psnr": 30.795608520507812,
+   "ssim": 0.8616721034049988,
+   "lpips": 0.1560463011264801
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 466,
+   "local": 166,
+   "psnr": 30.9339542388916,
+   "ssim": 0.8738162517547607,
+   "lpips": 0.15244823694229126
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 467,
+   "local": 167,
+   "psnr": 32.6590576171875,
+   "ssim": 0.9159796833992004,
+   "lpips": 0.14424645900726318
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 468,
+   "local": 168,
+   "psnr": 31.725467681884766,
+   "ssim": 0.9016978740692139,
+   "lpips": 0.14504580199718475
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 469,
+   "local": 169,
+   "psnr": 31.117136001586914,
+   "ssim": 0.8875501155853271,
+   "lpips": 0.14516815543174744
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 470,
+   "local": 170,
+   "psnr": 32.89672088623047,
+   "ssim": 0.9225407838821411,
+   "lpips": 0.13732825219631195
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 471,
+   "local": 171,
+   "psnr": 31.811614990234375,
+   "ssim": 0.9086131453514099,
+   "lpips": 0.13596796989440918
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 472,
+   "local": 172,
+   "psnr": 31.513965606689453,
+   "ssim": 0.8946624398231506,
+   "lpips": 0.13724356889724731
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 473,
+   "local": 173,
+   "psnr": 31.957578659057617,
+   "ssim": 0.9035586714744568,
+   "lpips": 0.13242141902446747
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 474,
+   "local": 174,
+   "psnr": 32.94792938232422,
+   "ssim": 0.9264575839042664,
+   "lpips": 0.12688401341438293
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 475,
+   "local": 175,
+   "psnr": 32.56019973754883,
+   "ssim": 0.9194822907447815,
+   "lpips": 0.1261354684829712
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 476,
+   "local": 176,
+   "psnr": 31.677719116210938,
+   "ssim": 0.8956599235534668,
+   "lpips": 0.12999044358730316
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 477,
+   "local": 177,
+   "psnr": 32.64554214477539,
+   "ssim": 0.9151853322982788,
+   "lpips": 0.1290624588727951
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 478,
+   "local": 178,
+   "psnr": 32.42333221435547,
+   "ssim": 0.9165856242179871,
+   "lpips": 0.12892350554466248
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 479,
+   "local": 179,
+   "psnr": 32.60717010498047,
+   "ssim": 0.9170639514923096,
+   "lpips": 0.12732554972171783
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 480,
+   "local": 180,
+   "psnr": 32.495826721191406,
+   "ssim": 0.9178173542022705,
+   "lpips": 0.12444353848695755
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 481,
+   "local": 181,
+   "psnr": 31.26526641845703,
+   "ssim": 0.8918260931968689,
+   "lpips": 0.12742967903614044
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 482,
+   "local": 182,
+   "psnr": 31.378341674804688,
+   "ssim": 0.8964451551437378,
+   "lpips": 0.12653109431266785
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 483,
+   "local": 183,
+   "psnr": 32.8751335144043,
+   "ssim": 0.925706148147583,
+   "lpips": 0.12360981851816177
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 484,
+   "local": 184,
+   "psnr": 31.907546997070312,
+   "ssim": 0.9137745499610901,
+   "lpips": 0.12308290600776672
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 485,
+   "local": 185,
+   "psnr": 31.219512939453125,
+   "ssim": 0.8972547054290771,
+   "lpips": 0.12299030274152756
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 486,
+   "local": 186,
+   "psnr": 33.01683044433594,
+   "ssim": 0.9276441335678101,
+   "lpips": 0.1162911057472229
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 487,
+   "local": 187,
+   "psnr": 31.914199829101562,
+   "ssim": 0.9135770797729492,
+   "lpips": 0.11827295273542404
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 488,
+   "local": 188,
+   "psnr": 31.36240005493164,
+   "ssim": 0.9029572010040283,
+   "lpips": 0.11706315726041794
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 489,
+   "local": 189,
+   "psnr": 31.623456954956055,
+   "ssim": 0.9064306616783142,
+   "lpips": 0.11477981507778168
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 490,
+   "local": 190,
+   "psnr": 32.76813888549805,
+   "ssim": 0.9258987903594971,
+   "lpips": 0.11299701035022736
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 491,
+   "local": 191,
+   "psnr": 32.553897857666016,
+   "ssim": 0.9211511611938477,
+   "lpips": 0.11209232360124588
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 492,
+   "local": 192,
+   "psnr": 31.074665069580078,
+   "ssim": 0.8973158001899719,
+   "lpips": 0.11652836203575134
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 493,
+   "local": 193,
+   "psnr": 31.896114349365234,
+   "ssim": 0.9124706983566284,
+   "lpips": 0.11279256641864777
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 494,
+   "local": 194,
+   "psnr": 31.608177185058594,
+   "ssim": 0.9106936454772949,
+   "lpips": 0.11039862036705017
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 495,
+   "local": 195,
+   "psnr": 31.666261672973633,
+   "ssim": 0.9089401364326477,
+   "lpips": 0.1109272837638855
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 496,
+   "local": 196,
+   "psnr": 31.793865203857422,
+   "ssim": 0.9120551943778992,
+   "lpips": 0.11221138387918472
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 497,
+   "local": 197,
+   "psnr": 30.545730590820312,
+   "ssim": 0.8874478340148926,
+   "lpips": 0.1147342175245285
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 498,
+   "local": 198,
+   "psnr": 30.53443145751953,
+   "ssim": 0.8821532726287842,
+   "lpips": 0.114926777780056
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 499,
+   "local": 199,
+   "psnr": 31.991600036621094,
+   "ssim": 0.9184818267822266,
+   "lpips": 0.10970597714185715
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 500,
+   "local": 200,
+   "psnr": 31.210372924804688,
+   "ssim": 0.9029316306114197,
+   "lpips": 0.1092798262834549
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 501,
+   "local": 201,
+   "psnr": 30.254295349121094,
+   "ssim": 0.880922257900238,
+   "lpips": 0.11538921296596527
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 502,
+   "local": 202,
+   "psnr": 32.181182861328125,
+   "ssim": 0.9238448143005371,
+   "lpips": 0.1110406368970871
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 503,
+   "local": 203,
+   "psnr": 31.19355010986328,
+   "ssim": 0.9050346612930298,
+   "lpips": 0.10967403650283813
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 504,
+   "local": 204,
+   "psnr": 30.677593231201172,
+   "ssim": 0.8977330327033997,
+   "lpips": 0.11752568185329437
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 505,
+   "local": 205,
+   "psnr": 30.972108840942383,
+   "ssim": 0.899691641330719,
+   "lpips": 0.11377252638339996
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 506,
+   "local": 206,
+   "psnr": 31.980714797973633,
+   "ssim": 0.9206212759017944,
+   "lpips": 0.11204205453395844
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 507,
+   "local": 207,
+   "psnr": 31.678144454956055,
+   "ssim": 0.9155864119529724,
+   "lpips": 0.11376011371612549
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 508,
+   "local": 208,
+   "psnr": 30.453969955444336,
+   "ssim": 0.8909614682197571,
+   "lpips": 0.11397749930620193
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 509,
+   "local": 209,
+   "psnr": 31.160524368286133,
+   "ssim": 0.9037996530532837,
+   "lpips": 0.11674098670482635
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 510,
+   "local": 210,
+   "psnr": 31.029151916503906,
+   "ssim": 0.9027094841003418,
+   "lpips": 0.11693558096885681
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 511,
+   "local": 211,
+   "psnr": 31.008546829223633,
+   "ssim": 0.9021586775779724,
+   "lpips": 0.11448108404874802
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 512,
+   "local": 212,
+   "psnr": 31.000280380249023,
+   "ssim": 0.9032471179962158,
+   "lpips": 0.11719558387994766
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 513,
+   "local": 213,
+   "psnr": 29.490554809570312,
+   "ssim": 0.8770124316215515,
+   "lpips": 0.12097868323326111
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 514,
+   "local": 214,
+   "psnr": 29.496213912963867,
+   "ssim": 0.8751574754714966,
+   "lpips": 0.1204601377248764
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 515,
+   "local": 215,
+   "psnr": 31.087364196777344,
+   "ssim": 0.9135743975639343,
+   "lpips": 0.11333276331424713
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 516,
+   "local": 216,
+   "psnr": 30.068674087524414,
+   "ssim": 0.8954931497573853,
+   "lpips": 0.11481960862874985
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 517,
+   "local": 217,
+   "psnr": 29.279420852661133,
+   "ssim": 0.8741310834884644,
+   "lpips": 0.11849154531955719
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 518,
+   "local": 218,
+   "psnr": 30.45697021484375,
+   "ssim": 0.9161956906318665,
+   "lpips": 0.11126525700092316
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 519,
+   "local": 219,
+   "psnr": 29.417804718017578,
+   "ssim": 0.8993701934814453,
+   "lpips": 0.11601707339286804
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 520,
+   "local": 220,
+   "psnr": 28.804794311523438,
+   "ssim": 0.8891392946243286,
+   "lpips": 0.1187373697757721
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 521,
+   "local": 221,
+   "psnr": 28.79157829284668,
+   "ssim": 0.8933205008506775,
+   "lpips": 0.11904404312372208
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 522,
+   "local": 222,
+   "psnr": 29.387496948242188,
+   "ssim": 0.9148247241973877,
+   "lpips": 0.1139635369181633
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 523,
+   "local": 223,
+   "psnr": 28.545047760009766,
+   "ssim": 0.9070953726768494,
+   "lpips": 0.11589912325143814
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 524,
+   "local": 224,
+   "psnr": 27.505783081054688,
+   "ssim": 0.8825663924217224,
+   "lpips": 0.11724996566772461
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 525,
+   "local": 225,
+   "psnr": 27.992664337158203,
+   "ssim": 0.8996433019638062,
+   "lpips": 0.11682359874248505
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 526,
+   "local": 226,
+   "psnr": 27.791065216064453,
+   "ssim": 0.8968778848648071,
+   "lpips": 0.11712256073951721
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 527,
+   "local": 227,
+   "psnr": 27.54769515991211,
+   "ssim": 0.8938814997673035,
+   "lpips": 0.11843930184841156
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 528,
+   "local": 228,
+   "psnr": 27.469675064086914,
+   "ssim": 0.8963797688484192,
+   "lpips": 0.11793301999568939
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 529,
+   "local": 229,
+   "psnr": 26.037925720214844,
+   "ssim": 0.8657131791114807,
+   "lpips": 0.12376613914966583
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 530,
+   "local": 230,
+   "psnr": 25.821331024169922,
+   "ssim": 0.8636904954910278,
+   "lpips": 0.12675699591636658
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 531,
+   "local": 231,
+   "psnr": 26.932010650634766,
+   "ssim": 0.9020439386367798,
+   "lpips": 0.1229594275355339
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 532,
+   "local": 232,
+   "psnr": 26.069547653198242,
+   "ssim": 0.883076548576355,
+   "lpips": 0.12730230391025543
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 533,
+   "local": 233,
+   "psnr": 25.275487899780273,
+   "ssim": 0.8618261218070984,
+   "lpips": 0.1346336454153061
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 534,
+   "local": 234,
+   "psnr": 26.344566345214844,
+   "ssim": 0.9023946523666382,
+   "lpips": 0.131425678730011
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 535,
+   "local": 235,
+   "psnr": 25.52416229248047,
+   "ssim": 0.8820739984512329,
+   "lpips": 0.13413678109645844
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 536,
+   "local": 236,
+   "psnr": 24.843944549560547,
+   "ssim": 0.8666133880615234,
+   "lpips": 0.137281134724617
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 537,
+   "local": 237,
+   "psnr": 24.831024169921875,
+   "ssim": 0.8702848553657532,
+   "lpips": 0.14062820374965668
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 538,
+   "local": 238,
+   "psnr": 25.514842987060547,
+   "ssim": 0.8971226811408997,
+   "lpips": 0.13725224137306213
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 539,
+   "local": 239,
+   "psnr": 24.897167205810547,
+   "ssim": 0.8883841633796692,
+   "lpips": 0.13798527419567108
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 540,
+   "local": 240,
+   "psnr": 23.950847625732422,
+   "ssim": 0.8607630729675293,
+   "lpips": 0.14517918229103088
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 541,
+   "local": 241,
+   "psnr": 24.383434295654297,
+   "ssim": 0.8803785443305969,
+   "lpips": 0.14616917073726654
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 542,
+   "local": 242,
+   "psnr": 24.149219512939453,
+   "ssim": 0.8769590854644775,
+   "lpips": 0.1479872167110443
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 543,
+   "local": 243,
+   "psnr": 23.988740921020508,
+   "ssim": 0.8769933581352234,
+   "lpips": 0.1494508981704712
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 544,
+   "local": 244,
+   "psnr": 23.715965270996094,
+   "ssim": 0.8775255680084229,
+   "lpips": 0.149990051984787
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 545,
+   "local": 245,
+   "psnr": 22.52737045288086,
+   "ssim": 0.847274899482727,
+   "lpips": 0.15474356710910797
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 546,
+   "local": 246,
+   "psnr": 22.465105056762695,
+   "ssim": 0.8523973822593689,
+   "lpips": 0.1489967405796051
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 547,
+   "local": 247,
+   "psnr": 23.63939094543457,
+   "ssim": 0.887081503868103,
+   "lpips": 0.15000168979167938
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 548,
+   "local": 248,
+   "psnr": 22.841548919677734,
+   "ssim": 0.872090756893158,
+   "lpips": 0.14994005858898163
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 549,
+   "local": 249,
+   "psnr": 22.015518188476562,
+   "ssim": 0.8527449369430542,
+   "lpips": 0.1545373499393463
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 550,
+   "local": 250,
+   "psnr": 23.046119689941406,
+   "ssim": 0.8878015279769897,
+   "lpips": 0.1513483077287674
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 551,
+   "local": 251,
+   "psnr": 22.253034591674805,
+   "ssim": 0.8720496296882629,
+   "lpips": 0.15360797941684723
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 552,
+   "local": 252,
+   "psnr": 21.610828399658203,
+   "ssim": 0.8546755313873291,
+   "lpips": 0.15837962925434113
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 553,
+   "local": 253,
+   "psnr": 21.552196502685547,
+   "ssim": 0.8561848402023315,
+   "lpips": 0.16107627749443054
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 554,
+   "local": 254,
+   "psnr": 22.205602645874023,
+   "ssim": 0.8791921734809875,
+   "lpips": 0.15935471653938293
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 555,
+   "local": 255,
+   "psnr": 21.519363403320312,
+   "ssim": 0.8618280291557312,
+   "lpips": 0.16549155116081238
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 556,
+   "local": 256,
+   "psnr": 20.266178131103516,
+   "ssim": 0.8263412714004517,
+   "lpips": 0.1777629405260086
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 557,
+   "local": 257,
+   "psnr": 20.845504760742188,
+   "ssim": 0.8437392711639404,
+   "lpips": 0.17866861820220947
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 558,
+   "local": 258,
+   "psnr": 20.868728637695312,
+   "ssim": 0.8420865535736084,
+   "lpips": 0.17993754148483276
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 559,
+   "local": 259,
+   "psnr": 20.730270385742188,
+   "ssim": 0.8360035419464111,
+   "lpips": 0.18621990084648132
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 560,
+   "local": 260,
+   "psnr": 20.38579750061035,
+   "ssim": 0.8261478543281555,
+   "lpips": 0.1899951547384262
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 561,
+   "local": 261,
+   "psnr": 19.00200653076172,
+   "ssim": 0.7806292176246643,
+   "lpips": 0.19507022202014923
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 562,
+   "local": 262,
+   "psnr": 19.337875366210938,
+   "ssim": 0.7904855608940125,
+   "lpips": 0.19880267977714539
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 563,
+   "local": 263,
+   "psnr": 20.615625381469727,
+   "ssim": 0.8295614123344421,
+   "lpips": 0.19711238145828247
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 564,
+   "local": 264,
+   "psnr": 19.954992294311523,
+   "ssim": 0.8098175525665283,
+   "lpips": 0.20288750529289246
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 565,
+   "local": 265,
+   "psnr": 19.545854568481445,
+   "ssim": 0.7900483012199402,
+   "lpips": 0.2054116427898407
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 566,
+   "local": 266,
+   "psnr": 20.624370574951172,
+   "ssim": 0.8288188576698303,
+   "lpips": 0.2053317129611969
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 567,
+   "local": 267,
+   "psnr": 19.932193756103516,
+   "ssim": 0.8065928816795349,
+   "lpips": 0.2078486531972885
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 568,
+   "local": 268,
+   "psnr": 19.141414642333984,
+   "ssim": 0.782085120677948,
+   "lpips": 0.2101542055606842
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 569,
+   "local": 269,
+   "psnr": 19.299619674682617,
+   "ssim": 0.7853536605834961,
+   "lpips": 0.21119463443756104
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 570,
+   "local": 270,
+   "psnr": 20.2735538482666,
+   "ssim": 0.8160598278045654,
+   "lpips": 0.20857731997966766
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 571,
+   "local": 271,
+   "psnr": 19.658464431762695,
+   "ssim": 0.8028947710990906,
+   "lpips": 0.21079011261463165
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 572,
+   "local": 272,
+   "psnr": 18.412939071655273,
+   "ssim": 0.7680507302284241,
+   "lpips": 0.21387916803359985
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 573,
+   "local": 273,
+   "psnr": 19.31216049194336,
+   "ssim": 0.7955683469772339,
+   "lpips": 0.21048781275749207
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 574,
+   "local": 274,
+   "psnr": 19.265092849731445,
+   "ssim": 0.7959743142127991,
+   "lpips": 0.2126358151435852
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 575,
+   "local": 275,
+   "psnr": 19.113862991333008,
+   "ssim": 0.7961178421974182,
+   "lpips": 0.21463927626609802
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 576,
+   "local": 276,
+   "psnr": 18.984169006347656,
+   "ssim": 0.7914100289344788,
+   "lpips": 0.2132234275341034
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 577,
+   "local": 277,
+   "psnr": 17.56785011291504,
+   "ssim": 0.744060754776001,
+   "lpips": 0.22127076983451843
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 578,
+   "local": 278,
+   "psnr": 18.14680290222168,
+   "ssim": 0.7628591060638428,
+   "lpips": 0.21759003400802612
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 579,
+   "local": 279,
+   "psnr": 19.707963943481445,
+   "ssim": 0.8105533123016357,
+   "lpips": 0.21076488494873047
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 580,
+   "local": 280,
+   "psnr": 19.231651306152344,
+   "ssim": 0.7927910089492798,
+   "lpips": 0.2091013789176941
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 581,
+   "local": 281,
+   "psnr": 18.79852294921875,
+   "ssim": 0.7749075293540955,
+   "lpips": 0.2136763334274292
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 582,
+   "local": 282,
+   "psnr": 19.89438247680664,
+   "ssim": 0.8152279257774353,
+   "lpips": 0.20676776766777039
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 583,
+   "local": 283,
+   "psnr": 19.224544525146484,
+   "ssim": 0.7963732481002808,
+   "lpips": 0.21401020884513855
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 584,
+   "local": 284,
+   "psnr": 18.569103240966797,
+   "ssim": 0.7725300192832947,
+   "lpips": 0.21370401978492737
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 585,
+   "local": 285,
+   "psnr": 18.85747528076172,
+   "ssim": 0.7811065912246704,
+   "lpips": 0.21403256058692932
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 586,
+   "local": 286,
+   "psnr": 19.92015838623047,
+   "ssim": 0.8149851560592651,
+   "lpips": 0.21171776950359344
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 587,
+   "local": 287,
+   "psnr": 19.527585983276367,
+   "ssim": 0.801753580570221,
+   "lpips": 0.21393245458602905
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 588,
+   "local": 288,
+   "psnr": 18.736103057861328,
+   "ssim": 0.7728517055511475,
+   "lpips": 0.219546839594841
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 589,
+   "local": 289,
+   "psnr": 19.263551712036133,
+   "ssim": 0.7906987071037292,
+   "lpips": 0.21913529932498932
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 590,
+   "local": 290,
+   "psnr": 19.363325119018555,
+   "ssim": 0.7947425246238708,
+   "lpips": 0.21878904104232788
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 591,
+   "local": 291,
+   "psnr": 19.31857681274414,
+   "ssim": 0.7945345640182495,
+   "lpips": 0.21779349446296692
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 592,
+   "local": 292,
+   "psnr": 19.12041664123535,
+   "ssim": 0.7876651883125305,
+   "lpips": 0.22298651933670044
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 593,
+   "local": 293,
+   "psnr": 18.027193069458008,
+   "ssim": 0.7445030808448792,
+   "lpips": 0.22893592715263367
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 594,
+   "local": 294,
+   "psnr": 18.350387573242188,
+   "ssim": 0.759634792804718,
+   "lpips": 0.225135937333107
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 595,
+   "local": 295,
+   "psnr": 19.480541229248047,
+   "ssim": 0.8027660846710205,
+   "lpips": 0.2225649356842041
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 596,
+   "local": 296,
+   "psnr": 18.91952133178711,
+   "ssim": 0.7847363352775574,
+   "lpips": 0.2271289825439453
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 597,
+   "local": 297,
+   "psnr": 18.376976013183594,
+   "ssim": 0.7638924717903137,
+   "lpips": 0.2304680049419403
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 598,
+   "local": 298,
+   "psnr": 19.498991012573242,
+   "ssim": 0.8034215569496155,
+   "lpips": 0.22800728678703308
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "segment": 1,
+   "frame": 599,
+   "local": 299,
+   "psnr": 18.91486358642578,
+   "ssim": 0.7840771079063416,
+   "lpips": 0.23234811425209045
+  }
+ ],
+ "split": "test",
+ "checkpoint": null,
+ "dataset": "qrisp"
+}

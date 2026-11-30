@@ -1,0 +1,74 @@
+# QRISP results (B, Nov 29)
+
+Numbers only (JSON / CSV); no QRISP frames, images or checkpoints. Data: the 3 test scenes and
+the 4 training scenes A has (ScifiFacility, ScifiBaseStartStop, ScifiBaseNightStartStop,
+SunTempleBush), extracted to `data/qrisp/` (540p + 1080p only). Split used here
+(`configs/local.yaml`, git-ignored): `source_train` = those 4 scenes, `test` = the 3 test scenes.
+
+## B3. Bicubic baseline (`eval/`, `scripts/evaluate.py --method bicubic --split test`)
+
+Metric space sRGB (src/eval/metrics.py). Input = `540p/MipBiasMinus1Jittered` (the method's
+input), bicubic in linear RGB, reference = `1080p/Enhanced`.
+
+| Frames | PSNR (mean over frames) | PSNR (mean over scenes) | SSIM | LPIPS |
+|---|---|---|---|---|
+| full (1500) | **26.46** | 25.96 | 0.807 | 0.207 |
+| second half (750) | **25.88** | 25.37 | 0.798 | 0.212 |
+
+Per scene (full): AbandonedSchool 25.23, SeaPort 23.44, SpaceShipDemo 29.19 dB.
+
+**Paper: 29.51 dB, we get 26.46 dB (−3 dB).** Not a loader bug: `checks/qrisp_bicubic_sweep.csv`
+recomputes PSNR straight from the PNGs (no project loader) for every test frame, and reproduces
+26.46 dB for our setting. No sRGB-space setting reaches 29.51 dB (mean over frames, full set):
+
+| Input (540p) | bicubic, sRGB interp. | bicubic, linear interp. | bilinear, sRGB |
+|---|---|---|---|
+| Native | 27.66 | 27.16 | 27.87 |
+| MipBiasMinus1 | 28.20 | 27.54 | 28.66 |
+| MipBiasMinus1Jittered (ours) | 26.96 | **26.46** | 27.58 |
+| 1080p Native (not an upsampler) | 32.00 | | |
+
+With PSNR computed in **linear** RGB (every 10th frame, n = 150): jittered input 30.3 dB,
+Native input 31.0 dB. So the paper's number sits between our sRGB (26.5–27.2) and linear
+(30.3–31.0) values; it was most likely not computed in sRGB. Decision for C: keep sRGB
+(standard for 8-bit images, LPIPS needs it), or switch `METRIC_SPACE` to linear to be comparable
+with the paper's table. Either way, all methods are scored the same way.
+
+## B5. Static signal check (`checks/qrisp_static_source_train.csv`)
+
+69 stationary-camera ranges (4–11 frames, spp 1.0–2.8, coverage 0.5–1.0). Mean per scene
+(PSNR, linear RGB, covered pixels):
+
+| Scene | ranges | correct | flip jitter x | flip jitter y | zero jitter |
+|---|---|---|---|---|---|
+| ScifiFacility | 1 | 31.57 | 26.80 | 25.27 | 29.28 |
+| ScifiBaseStartStop | 37 | 28.55 | 25.04 | 24.61 | 27.46 |
+| ScifiBaseNightStartStop | 20 | 29.72 | 27.68 | 26.62 | 29.34 |
+| SunTempleBush | 11 | 30.50 | 26.29 | 27.18 | 29.09 |
+
+- Jitter convention confirmed: correct beats both flipped axes in **69 / 69** ranges (median +3.4 dB).
+- Zero jitter is close (median −1.0 dB) and wins in 17 / 69 ranges; those are the low ranges
+  (17–23 dB), most likely objects moving while the camera is stopped. With only ~2.5 samples per
+  HR pixel (vs 4 on mock) the gain over zero jitter is small.
+
+## B7. Dynamic signal check (`checks/qrisp_dynamic_source_train_*.csv`)
+
+Mean over target frames (PSNR, linear RGB); `kept` = fraction of samples passing the depth test.
+
+| N | Scene | targets | correct | negated / zero / flip-y MV | flip jitter y | cov | spp | kept |
+|---|---|---|---|---|---|---|---|---|
+| 16 | ScifiFacility | 40 | 24.50 | 13.6 / 14.7 / 14.8 | 22.61 | 0.41 | 3.5 | 0.39 |
+| 16 + reject edges | ScifiFacility | 40 | 25.00 | 13.6 / 14.8 / 14.9 | 23.02 | 0.39 | 3.5 | 0.36 |
+| 8 | ScifiFacility | 61 | 24.68 | 13.6 / 14.8 / 14.9 | 22.48 | 0.42 | 2.2 | 0.47 |
+| 8 | ScifiBaseStartStop | 6 | 29.47 | 19.1 / 20.7 / 21.0 | 27.44 | 0.64 | 2.1 | 0.69 |
+| 8 | ScifiBaseNightStartStop | 20 | 28.65 | 20.3 / 20.4 / 21.0 | 27.17 | 0.63 | 2.2 | 0.68 |
+| 8 | SunTempleBush | 11 | 29.08 | 18.8 / 20.2 / 20.8 | 27.91 | 0.54 | 1.9 | 0.53 |
+
+- MV / jitter conventions confirmed on moving frames: correct beats every wrong variant in
+  39 / 40 (N = 16) and 97 / 98 (N = 8) target frames; wrong MVs are 8–11 dB lower, flipped jitter
+  1.2–2.2 dB lower.
+- N = 16 gives targets only in ScifiFacility (the other scenes stop every ~30 frames, see the B7
+  note in docs/tasks.md); N = 8 gives targets in all 4 scenes.
+- Compared with mock (coverage 0.72–0.97, kept 0.91–0.93), coverage (0.4–0.6) and kept
+  (0.4–0.7) are low on QRISP: fewer than half of the HR pixels get a target. Stage 2 will
+  supervise only those pixels.

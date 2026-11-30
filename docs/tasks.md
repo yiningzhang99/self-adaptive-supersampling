@@ -187,6 +187,10 @@ python scripts/evaluate.py --method bicubic --split test --frames full     # san
 - mock 测试集（mock_scene_3）bicubic：后半段 25.36 dB / SSIM 0.872 / LPIPS 0.028，全部帧 25.37 dB。
 - mock 上的 NSS（3000 步，`best.pt` 是第 1000 步）：测试集后半段 28.21 dB，dev 29.09 dB；source val 是 31.98 dB，说明存在泛化差距。全部结果见 `results/mock/`（在 `b/part-b` 分支）。
 
+**B3 进度（11/29）：QRISP 已完成，结果见 `results/qrisp/README.md`**
+- 测试集 bicubic（sRGB）：全部帧 **26.46 dB** / SSIM 0.807 / LPIPS 0.207，后半段 25.88 dB。分场景：AbandonedSchool 25.23、SeaPort 23.44、SpaceShipDemo 29.19 dB。
+- ⚠️ 比论文的 29.51 低约 3 dB，但不是读取代码的问题：直接读 PNG 重算，结果同样是 26.46。用 sRGB 打分时，无论哪种输入或插值方式都到不了 29.51；改用 linear 打分是 30.3–31.0。论文的数字可能不是在 sRGB 空间算的。**需 C 决定**：保持 sRGB，还是改用 linear（`METRIC_SPACE`）。
+
 ### B4. Choose the dev scene — `configs/default.yaml`
 - Among the 10 training scenes, pick the one most visually distinct from the other 9 (look at
   frames; optionally compare color/texture statistics). Write the reason in the PR.
@@ -213,7 +217,7 @@ The method's premise: averaging jittered LR samples per HR pixel reproduces the 
 - `src/checks/static_signal.py` 加 `scripts/run_static_check.py --split <split>`：对每个静止段累加 jitter 采样，与 HR 比较（linear RGB，只算有采样的像素），并报告 coverage 和 spp。对照组为 x 翻转、y 翻转和零 jitter。结果写入 `runs/checks/static_<split>.csv`。
 - mock 结果（16 帧）：正确 jitter 为 37.8 / 36.1 / 37.2 dB（scene 0 / 1 / 3），对照组 18.7–25.1 dB，coverage 1.0，spp 4.0。
 - 测试：`tests/test_static_signal.py`，与 `test_data.py` 的 numpy 实现误差 < 1e-3。
-- 待做：A4 合并后在 QRISP 上跑。
+- QRISP（11/29，4 个训练场景，69 个静止段，spp 约 2.5）：正确 jitter 在 69/69 个段里都比 x、y 翻转高（中位数 +3.4 dB），jitter 约定得到确认。零 jitter 只低 1.0 dB，并在 17 段里反而更高，这些段 PSNR 低（17–23 dB），可能是摄像机停住时有物体在动。
 
 ### B7. Dynamic signal check (code exists) — `src/checks/dynamic_signal.py` + `scripts/run_dynamic_check.py`
 The premise for moving frames: LR samples of frames t+1 .. t+N, traced back to frame t through
@@ -237,6 +241,8 @@ gate before Stage 2. C wrote the code and tests; **B owns it from now on** (runs
 - `--num-future 16`（mock_scene_0/1，每个 scene 4 个目标帧）：正确 30.9–32.7 dB，negated / zero / flip MV 13.3–16.9 dB，flip jitter 23.3–27.6 dB，coverage 0.72–0.97，kept 0.91–0.93。与参考值吻合。
 - `--reject-edges`：正确 31.2–33.4 dB（+0–0.7 dB），kept 0.89–0.91。
 - ⚠️ **QRISP 问题（需 C 决定）**：`target_frames` 要求 t..t+N 中没有静止帧。QRISP 训练段只有 30 帧，并且有静止段，所以 N=16 时 SunTempleBush、ScifiBaseNightStartStop（静止 9–19）和 ScifiBaseStartStop 一个目标帧都没有，只有 ScifiFacility 能跑。用 QRISP 段结构模拟：静止 9–19 时，N≤10 才有目标帧；ScifiBaseStartStop 需要 N≤8。可选方案：在 QRISP 上用 N=8，或者允许窗口里包含静止帧。
+- **QRISP 实跑（11/29）**：N=16 只有 ScifiFacility 有 40 个目标帧，正确 24.5 dB，错误 MV 13.6–14.8，翻转 jitter 22.6；N=8 时 4 个场景共 98 个目标帧，正确 24.7–29.5 dB，在 97/98 帧里赢过所有错误变体（错误 MV 低 8–11 dB，翻转 jitter 低 1.2–2.2 dB）。约定得到确认。
+- ⚠️ coverage 0.4–0.6、kept 0.4–0.7，比 mock 低很多（0.72–0.97 / 0.91–0.93），即不到一半的 HR 像素有目标。详见 `results/qrisp/README.md`。
 
 ### B6. Visualization — `src/viz/`
 - Starting point: `scripts/compare_frames.py` (temporary, written by C) already draws LR input |
