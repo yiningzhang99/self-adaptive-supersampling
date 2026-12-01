@@ -89,6 +89,27 @@ def psnr(pred: torch.Tensor, target: torch.Tensor, reduce: bool = True) -> torch
     return _reduce(10.0 * torch.log10(1.0 / mse.clamp(min=1e-10)), lead, reduce)
 
 
+def psnr_linear(pred: torch.Tensor, target: torch.Tensor, reduce: bool = True) -> torch.Tensor:
+    """PSNR in dB in **linear RGB**, independent of METRIC_SPACE (B8).
+
+    Only for comparing with the paper's table, which most likely scored linear RGB averaged
+    over scenes (results/qrisp/README.md, B3). Our main numbers use `psnr` (sRGB).
+
+    Args:
+        pred, target (..., C, H, W): canonical images (linear RGB); pred is clamped to [0, 1].
+        reduce: True -> mean of per-image PSNR (scalar); False -> per-image PSNR (...,).
+    Returns:
+        scalar, or (...,) tensor; 100 dB for identical images.
+    """
+    if pred.shape != target.shape:
+        raise ValueError(f"shape mismatch: pred {tuple(pred.shape)} vs target {tuple(target.shape)}")
+    lead = pred.shape[:-3]
+    p = pred.float().clamp(0.0, 1.0).reshape(-1, *pred.shape[-3:])
+    t = target.float().clamp(0.0, 1.0).reshape(-1, *target.shape[-3:])
+    mse = ((p - t) ** 2).mean(dim=(-3, -2, -1))
+    return _reduce(10.0 * torch.log10(1.0 / mse.clamp(min=1e-10)), lead, reduce)
+
+
 # ----------------------------------------------------------------------------- SSIM
 def _gaussian_window(size: int, sigma: float, device, dtype) -> torch.Tensor:
     g = torch.arange(size, device=device, dtype=dtype) - (size - 1) / 2

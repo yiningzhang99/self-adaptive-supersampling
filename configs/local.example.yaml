@@ -1,10 +1,7 @@
-# Example local override: copy to configs/local.yaml (git-ignored) and edit.
-# This is B's setup: QRISP with the 3 test scenes and 4 of the 10 training scenes, until all
-# 10 are downloaded and B4 fills `splits` in default.yaml.
-dataset:
-  name: qrisp            # or qrisp_cache after scripts/build_cache.py
-  window_len: 30         # QRISP training segments are 30-frame clips
-splits:
-  source_train: [ScifiFacility, ScifiBaseStartStop, ScifiBaseNightStartStop, SunTempleBush]
-  adapt_dev: []
-  test: [AbandonedSchool, SeaPort, SpaceShipDemo]
+# Example per-machine override: copy to configs/local.yaml (git-ignored). It is merged LAST,
+# over default.yaml and over a --config file such as configs/qrisp.yaml, so put only
+# machine-specific things here (paths), not dataset or splits: the shared QRISP settings and the
+# provisional split live in configs/qrisp.yaml (python scripts/<script>.py --config configs/qrisp.yaml).
+paths:
+  qrisp_root: data/qrisp            # e.g. an external drive: /Volumes/SSD/qrisp
+  # cache_root: data/cache/qrisp    # scripts/build_cache.py output (~20 MB per frame)

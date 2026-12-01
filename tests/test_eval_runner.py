@@ -10,9 +10,9 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data.sources import FrameSource, MockSource  # noqa: E402
 from src.eval.baselines import bicubic_upsample  # noqa: E402
-from src.eval.metrics import psnr  # noqa: E402
+from src.eval.metrics import psnr, psnr_linear  # noqa: E402
 from src.eval.runner import (BicubicMethod, NSSMethod, evaluate, format_table,  # noqa: E402
-                             save_result, scored_range)
+                             paper_comparison, save_result, scored_range)
 from src.models.nss import NSSModel  # noqa: E402
 
 N = 24                      # tiny scene: one segment [0, 24)
@@ -127,3 +127,21 @@ def test_result_json_and_table(tiny_root):
     assert back["metric_space"] == "srgb" and set(back["mean"]) == {"psnr", "ssim"}
     assert {"scene", "segment", "frame", "local", "psnr", "ssim"} <= set(back["per_frame"][0])
     assert "tiny" in format_table(res)
+
+
+def test_paper_comparison_is_linear_mean_over_scenes(tiny_root):
+    """B8: per-frame linear PSNR, averaged per scene, then over scenes (each scene weighs the same)."""
+    src = MockSource(tiny_root)
+    res = evaluate(BicubicMethod(), src, ["tiny"], "second_half", 0.5, metrics=("psnr",),
+                   device="cpu", verbose=False)
+    r0 = res["per_frame"][0]
+    f = src.load_frame("tiny", r0["frame"])
+    assert abs(r0["psnr_linear"] - float(psnr_linear(bicubic_upsample(f["color"][None]), f["hr"][None]))) < 1e-4
+    assert abs(r0["psnr_linear"] - r0["psnr"]) > 0.1                  # really a different space
+    rows = res["per_frame"]
+    assert abs(res["paper"]["psnr_linear"] - sum(r["psnr_linear"] for r in rows) / len(rows)) < 1e-6
+    assert "paper comparison" in format_table(res)
+    # two scenes with different frame counts: mean over scenes, not over frames
+    fake = [{"scene": "a", "psnr_linear": 10.0}, {"scene": "a", "psnr_linear": 20.0}, {"scene": "b", "psnr_linear": 40.0}]
+    out = paper_comparison(fake, ["a", "b"])
+    assert out["scenes"] == {"a": 15.0, "b": 40.0} and out["psnr_linear"] == 27.5

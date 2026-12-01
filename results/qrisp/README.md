@@ -2,20 +2,27 @@
 
 Numbers only (JSON / CSV); no QRISP frames, images or checkpoints. Data: the 3 test scenes and
 the 4 training scenes A has (ScifiFacility, ScifiBaseStartStop, ScifiBaseNightStartStop,
-SunTempleBush), extracted to `data/qrisp/` (540p + 1080p only). Split used here
-(`configs/local.yaml`, git-ignored): `source_train` = those 4 scenes, `test` = the 3 test scenes.
+SunTempleBush), extracted to `data/qrisp/` (540p + 1080p only). B5 / B7 ran on all 4 training
+scenes; the eval JSONs (Dec 1) use the provisional split of `configs/qrisp.yaml`
+(`--config configs/qrisp.yaml`; dev = SunTempleBush).
 
-## B3. Bicubic baseline (`eval/`, `scripts/evaluate.py --method bicubic --split test`)
+## B3. Bicubic baseline (`eval/`, `scripts/evaluate.py --config configs/qrisp.yaml --method bicubic`)
 
 Metric space sRGB (src/eval/metrics.py). Input = `540p/MipBiasMinus1Jittered` (the method's
-input), bicubic in linear RGB, reference = `1080p/Enhanced`.
+input), bicubic in linear RGB, reference = `1080p/Enhanced`. Last column (B8): linear-RGB PSNR,
+mean over scenes, the runner's `paper` field (paper comparison only).
 
-| Frames | PSNR (mean over frames) | PSNR (mean over scenes) | SSIM | LPIPS |
-|---|---|---|---|---|
-| full (1500) | **26.46** | 25.96 | 0.807 | 0.207 |
-| second half (750) | **25.88** | 25.37 | 0.798 | 0.212 |
+| Split / frames | PSNR (mean over frames) | PSNR (mean over scenes) | SSIM | LPIPS | linear PSNR, mean over scenes |
+|---|---|---|---|---|---|
+| test, full (1500) | **26.46** | 25.96 | 0.807 | 0.207 | **29.22** (paper: 29.51) |
+| test, second half (750) | **25.88** | 25.37 | 0.798 | 0.212 | 28.07 |
+| dev (SunTempleBush), full (330) | 23.05 | 23.05 | 0.697 | 0.284 | 27.35 |
+| dev, second half (165) | 23.05 | 23.05 | 0.697 | 0.284 | 27.33 |
 
-Per scene (full): AbandonedSchool 25.23, SeaPort 23.44, SpaceShipDemo 29.19 dB.
+Per scene (test, full): AbandonedSchool 25.23, SeaPort 23.45, SpaceShipDemo 29.19 dB.
+(The Nov 29 JSONs had one bad frame, SeaPort 120: 21.34 instead of 24.11 dB, from a run made
+while other jobs were loading the machine; recomputed on cpu and mps it is 24.11, as in the sweep.
+The Dec 1 JSONs are correct; the means change by < 0.01 dB.)
 
 **Paper: 29.51 dB, we get 26.46 dB (−3 dB).** Not a loader bug. `python scripts/run_bicubic_sweep.py
 --split test` (src/checks/bicubic_sweep.py, per-frame CSV in `checks/qrisp_bicubic_sweep.csv`)

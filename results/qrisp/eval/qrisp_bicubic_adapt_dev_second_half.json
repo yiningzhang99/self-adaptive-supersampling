@@ -1,0 +1,1690 @@
+{
+ "method": "bicubic",
+ "frames": "second_half",
+ "metric_space": "srgb",
+ "metrics": [
+  "psnr",
+  "ssim",
+  "lpips"
+ ],
+ "scenes": {
+  "SunTempleBush": {
+   "n_frames": 165,
+   "psnr": 23.048339866869377,
+   "ssim": 0.6967825864300583,
+   "lpips": 0.2840829538576531
+  }
+ },
+ "mean": {
+  "psnr": 23.048339866869377,
+  "ssim": 0.6967825864300583,
+  "lpips": 0.2840829538576531
+ },
+ "mean_frames": {
+  "psnr": 23.048339866869377,
+  "ssim": 0.6967825864300583,
+  "lpips": 0.2840829538576531
+ },
+ "paper": {
+  "psnr_linear": 27.326345281889946,
+  "scenes": {
+   "SunTempleBush": 27.326345281889946
+  },
+  "note": "linear-RGB PSNR, mean over scenes; paper comparison only (main table: sRGB)"
+ },
+ "per_frame": [
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 15,
+   "local": 15,
+   "psnr": 23.720972061157227,
+   "ssim": 0.6612728238105774,
+   "lpips": 0.2891257405281067,
+   "psnr_linear": 28.70940399169922
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 16,
+   "local": 16,
+   "psnr": 24.28429412841797,
+   "ssim": 0.6942781805992126,
+   "lpips": 0.287604957818985,
+   "psnr_linear": 29.323928833007812
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 17,
+   "local": 17,
+   "psnr": 25.05773162841797,
+   "ssim": 0.7335433959960938,
+   "lpips": 0.2832690477371216,
+   "psnr_linear": 30.306396484375
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 18,
+   "local": 18,
+   "psnr": 24.50873565673828,
+   "ssim": 0.7089126110076904,
+   "lpips": 0.28833654522895813,
+   "psnr_linear": 29.61263656616211
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 19,
+   "local": 19,
+   "psnr": 24.210721969604492,
+   "ssim": 0.689068078994751,
+   "lpips": 0.2903553247451782,
+   "psnr_linear": 29.24484634399414
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 20,
+   "local": 20,
+   "psnr": 25.09525489807129,
+   "ssim": 0.7380174994468689,
+   "lpips": 0.28327640891075134,
+   "psnr_linear": 30.40955352783203
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 21,
+   "local": 21,
+   "psnr": 24.769302368164062,
+   "ssim": 0.7188413143157959,
+   "lpips": 0.28464609384536743,
+   "psnr_linear": 29.975168228149414
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 22,
+   "local": 22,
+   "psnr": 23.95977783203125,
+   "ssim": 0.6805086135864258,
+   "lpips": 0.2882733643054962,
+   "psnr_linear": 28.973569869995117
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 23,
+   "local": 23,
+   "psnr": 24.050724029541016,
+   "ssim": 0.6830519437789917,
+   "lpips": 0.2879010736942291,
+   "psnr_linear": 29.086650848388672
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 24,
+   "local": 24,
+   "psnr": 25.183414459228516,
+   "ssim": 0.7397785186767578,
+   "lpips": 0.2819575071334839,
+   "psnr_linear": 30.483566284179688
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 25,
+   "local": 25,
+   "psnr": 24.833770751953125,
+   "ssim": 0.7234382033348083,
+   "lpips": 0.2840690016746521,
+   "psnr_linear": 30.088916778564453
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 26,
+   "local": 26,
+   "psnr": 24.338319778442383,
+   "ssim": 0.6937013864517212,
+   "lpips": 0.28534135222435,
+   "psnr_linear": 29.51020050048828
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 27,
+   "local": 27,
+   "psnr": 24.582237243652344,
+   "ssim": 0.706051766872406,
+   "lpips": 0.28244632482528687,
+   "psnr_linear": 29.946674346923828
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 28,
+   "local": 28,
+   "psnr": 24.857555389404297,
+   "ssim": 0.7196760177612305,
+   "lpips": 0.28304776549339294,
+   "psnr_linear": 30.177616119384766
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 0,
+   "frame": 29,
+   "local": 29,
+   "psnr": 24.78693389892578,
+   "ssim": 0.7201967239379883,
+   "lpips": 0.2832064926624298,
+   "psnr_linear": 30.08104705810547
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 45,
+   "local": 15,
+   "psnr": 24.278522491455078,
+   "ssim": 0.6978495121002197,
+   "lpips": 0.28577789664268494,
+   "psnr_linear": 29.483928680419922
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 46,
+   "local": 16,
+   "psnr": 24.48802947998047,
+   "ssim": 0.7121787071228027,
+   "lpips": 0.28084731101989746,
+   "psnr_linear": 29.672534942626953
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 47,
+   "local": 17,
+   "psnr": 24.545801162719727,
+   "ssim": 0.7152251601219177,
+   "lpips": 0.28759765625,
+   "psnr_linear": 29.692171096801758
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 48,
+   "local": 18,
+   "psnr": 24.24924659729004,
+   "ssim": 0.698036253452301,
+   "lpips": 0.286364883184433,
+   "psnr_linear": 29.472671508789062
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 49,
+   "local": 19,
+   "psnr": 23.479902267456055,
+   "ssim": 0.6594072580337524,
+   "lpips": 0.28345319628715515,
+   "psnr_linear": 28.351804733276367
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 50,
+   "local": 20,
+   "psnr": 23.96605682373047,
+   "ssim": 0.6919111013412476,
+   "lpips": 0.28169751167297363,
+   "psnr_linear": 28.780271530151367
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 51,
+   "local": 21,
+   "psnr": 24.765037536621094,
+   "ssim": 0.7271519899368286,
+   "lpips": 0.2774927616119385,
+   "psnr_linear": 30.047771453857422
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 52,
+   "local": 22,
+   "psnr": 24.268775939941406,
+   "ssim": 0.7015700340270996,
+   "lpips": 0.28261661529541016,
+   "psnr_linear": 29.4345645904541
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 53,
+   "local": 23,
+   "psnr": 23.932342529296875,
+   "ssim": 0.6877911686897278,
+   "lpips": 0.28182724118232727,
+   "psnr_linear": 28.806838989257812
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 54,
+   "local": 24,
+   "psnr": 24.66297149658203,
+   "ssim": 0.7298372387886047,
+   "lpips": 0.2828296422958374,
+   "psnr_linear": 29.7963809967041
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 55,
+   "local": 25,
+   "psnr": 24.20772933959961,
+   "ssim": 0.712510883808136,
+   "lpips": 0.27908650040626526,
+   "psnr_linear": 29.048927307128906
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 56,
+   "local": 26,
+   "psnr": 23.419607162475586,
+   "ssim": 0.6742159724235535,
+   "lpips": 0.2858579754829407,
+   "psnr_linear": 28.13854217529297
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 57,
+   "local": 27,
+   "psnr": 23.299823760986328,
+   "ssim": 0.6668676733970642,
+   "lpips": 0.28973260521888733,
+   "psnr_linear": 28.148696899414062
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 58,
+   "local": 28,
+   "psnr": 24.204898834228516,
+   "ssim": 0.7162546515464783,
+   "lpips": 0.29149511456489563,
+   "psnr_linear": 29.34638786315918
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 1,
+   "frame": 59,
+   "local": 29,
+   "psnr": 23.759033203125,
+   "ssim": 0.6937428116798401,
+   "lpips": 0.296842485666275,
+   "psnr_linear": 28.793289184570312
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 75,
+   "local": 15,
+   "psnr": 21.40680503845215,
+   "ssim": 0.6363220810890198,
+   "lpips": 0.3080050051212311,
+   "psnr_linear": 25.231700897216797
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 76,
+   "local": 16,
+   "psnr": 22.623008728027344,
+   "ssim": 0.7063851356506348,
+   "lpips": 0.300751268863678,
+   "psnr_linear": 26.736276626586914
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 77,
+   "local": 17,
+   "psnr": 22.220508575439453,
+   "ssim": 0.6851134300231934,
+   "lpips": 0.3018217980861664,
+   "psnr_linear": 26.187631607055664
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 78,
+   "local": 18,
+   "psnr": 21.758182525634766,
+   "ssim": 0.6588771939277649,
+   "lpips": 0.3041713535785675,
+   "psnr_linear": 25.630104064941406
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 79,
+   "local": 19,
+   "psnr": 21.864181518554688,
+   "ssim": 0.6652581095695496,
+   "lpips": 0.30591070652008057,
+   "psnr_linear": 25.785865783691406
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 80,
+   "local": 20,
+   "psnr": 22.2958984375,
+   "ssim": 0.6881727576255798,
+   "lpips": 0.30862051248550415,
+   "psnr_linear": 26.281997680664062
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 81,
+   "local": 21,
+   "psnr": 22.180747985839844,
+   "ssim": 0.6883820295333862,
+   "lpips": 0.3072090446949005,
+   "psnr_linear": 26.117870330810547
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 82,
+   "local": 22,
+   "psnr": 21.62060546875,
+   "ssim": 0.6588147282600403,
+   "lpips": 0.3111408054828644,
+   "psnr_linear": 25.520898818969727
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 83,
+   "local": 23,
+   "psnr": 20.907764434814453,
+   "ssim": 0.6110318899154663,
+   "lpips": 0.32061219215393066,
+   "psnr_linear": 24.651073455810547
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 84,
+   "local": 24,
+   "psnr": 21.523563385009766,
+   "ssim": 0.6565936207771301,
+   "lpips": 0.31882908940315247,
+   "psnr_linear": 25.30401611328125
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 85,
+   "local": 25,
+   "psnr": 21.87272071838379,
+   "ssim": 0.6898602247238159,
+   "lpips": 0.3129050135612488,
+   "psnr_linear": 25.668909072875977
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 86,
+   "local": 26,
+   "psnr": 21.2674503326416,
+   "ssim": 0.6593597531318665,
+   "lpips": 0.31251147389411926,
+   "psnr_linear": 24.98334503173828
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 87,
+   "local": 27,
+   "psnr": 21.03162956237793,
+   "ssim": 0.6463655233383179,
+   "lpips": 0.3130187690258026,
+   "psnr_linear": 24.689271926879883
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 88,
+   "local": 28,
+   "psnr": 21.908554077148438,
+   "ssim": 0.6983869075775146,
+   "lpips": 0.30483758449554443,
+   "psnr_linear": 25.759662628173828
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 2,
+   "frame": 89,
+   "local": 29,
+   "psnr": 21.723114013671875,
+   "ssim": 0.6855474710464478,
+   "lpips": 0.3017464876174927,
+   "psnr_linear": 25.506458282470703
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 105,
+   "local": 15,
+   "psnr": 21.749755859375,
+   "ssim": 0.6741941571235657,
+   "lpips": 0.2894311249256134,
+   "psnr_linear": 25.27362632751465
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 106,
+   "local": 16,
+   "psnr": 22.467792510986328,
+   "ssim": 0.7175495624542236,
+   "lpips": 0.28488001227378845,
+   "psnr_linear": 26.167625427246094
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 107,
+   "local": 17,
+   "psnr": 22.210290908813477,
+   "ssim": 0.7020821571350098,
+   "lpips": 0.2855955958366394,
+   "psnr_linear": 25.776824951171875
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 108,
+   "local": 18,
+   "psnr": 21.245405197143555,
+   "ssim": 0.6500142216682434,
+   "lpips": 0.2908553183078766,
+   "psnr_linear": 24.665935516357422
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 109,
+   "local": 19,
+   "psnr": 21.55937957763672,
+   "ssim": 0.6594217419624329,
+   "lpips": 0.2895956039428711,
+   "psnr_linear": 25.13496208190918
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 110,
+   "local": 20,
+   "psnr": 22.836727142333984,
+   "ssim": 0.7297462821006775,
+   "lpips": 0.2782895267009735,
+   "psnr_linear": 26.63212013244629
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 111,
+   "local": 21,
+   "psnr": 22.390380859375,
+   "ssim": 0.7069035172462463,
+   "lpips": 0.28567466139793396,
+   "psnr_linear": 26.037944793701172
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 112,
+   "local": 22,
+   "psnr": 21.780691146850586,
+   "ssim": 0.6743103861808777,
+   "lpips": 0.28438496589660645,
+   "psnr_linear": 25.319313049316406
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 113,
+   "local": 23,
+   "psnr": 21.960315704345703,
+   "ssim": 0.6868910789489746,
+   "lpips": 0.2881636917591095,
+   "psnr_linear": 25.543615341186523
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 114,
+   "local": 24,
+   "psnr": 22.45450782775879,
+   "ssim": 0.7130612730979919,
+   "lpips": 0.28026339411735535,
+   "psnr_linear": 26.124298095703125
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 115,
+   "local": 25,
+   "psnr": 22.440088272094727,
+   "ssim": 0.7156541347503662,
+   "lpips": 0.27581965923309326,
+   "psnr_linear": 26.16265106201172
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 116,
+   "local": 26,
+   "psnr": 21.911834716796875,
+   "ssim": 0.6884182095527649,
+   "lpips": 0.26891234517097473,
+   "psnr_linear": 25.566314697265625
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 117,
+   "local": 27,
+   "psnr": 21.251737594604492,
+   "ssim": 0.6406286358833313,
+   "lpips": 0.2710622251033783,
+   "psnr_linear": 24.823848724365234
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 118,
+   "local": 28,
+   "psnr": 22.202245712280273,
+   "ssim": 0.6988404393196106,
+   "lpips": 0.2649233341217041,
+   "psnr_linear": 25.89796257019043
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 3,
+   "frame": 119,
+   "local": 29,
+   "psnr": 22.96216583251953,
+   "ssim": 0.7432292699813843,
+   "lpips": 0.2511003017425537,
+   "psnr_linear": 26.837390899658203
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 135,
+   "local": 15,
+   "psnr": 21.699451446533203,
+   "ssim": 0.6612759828567505,
+   "lpips": 0.2623763680458069,
+   "psnr_linear": 25.15774154663086
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 136,
+   "local": 16,
+   "psnr": 22.426780700683594,
+   "ssim": 0.7016287446022034,
+   "lpips": 0.25806939601898193,
+   "psnr_linear": 25.99405288696289
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 137,
+   "local": 17,
+   "psnr": 23.345417022705078,
+   "ssim": 0.7454303503036499,
+   "lpips": 0.25313249230384827,
+   "psnr_linear": 27.257444381713867
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 138,
+   "local": 18,
+   "psnr": 22.828275680541992,
+   "ssim": 0.7192586660385132,
+   "lpips": 0.25648602843284607,
+   "psnr_linear": 26.651958465576172
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 139,
+   "local": 19,
+   "psnr": 22.613109588623047,
+   "ssim": 0.7082271575927734,
+   "lpips": 0.252662718296051,
+   "psnr_linear": 26.233301162719727
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 140,
+   "local": 20,
+   "psnr": 23.59174346923828,
+   "ssim": 0.7532992959022522,
+   "lpips": 0.24848398566246033,
+   "psnr_linear": 27.51486587524414
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 141,
+   "local": 21,
+   "psnr": 23.24852180480957,
+   "ssim": 0.7350167036056519,
+   "lpips": 0.2530173361301422,
+   "psnr_linear": 26.90042495727539
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 142,
+   "local": 22,
+   "psnr": 22.39409637451172,
+   "ssim": 0.6962025761604309,
+   "lpips": 0.2563820481300354,
+   "psnr_linear": 25.936126708984375
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 143,
+   "local": 23,
+   "psnr": 22.560317993164062,
+   "ssim": 0.701917290687561,
+   "lpips": 0.25473466515541077,
+   "psnr_linear": 26.128982543945312
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 144,
+   "local": 24,
+   "psnr": 23.72488784790039,
+   "ssim": 0.7565231323242188,
+   "lpips": 0.2506939172744751,
+   "psnr_linear": 27.514379501342773
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 145,
+   "local": 25,
+   "psnr": 23.41686248779297,
+   "ssim": 0.7404911518096924,
+   "lpips": 0.2493564486503601,
+   "psnr_linear": 27.094852447509766
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 146,
+   "local": 26,
+   "psnr": 22.88610076904297,
+   "ssim": 0.7088693380355835,
+   "lpips": 0.25199007987976074,
+   "psnr_linear": 26.484352111816406
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 147,
+   "local": 27,
+   "psnr": 23.413925170898438,
+   "ssim": 0.7290191054344177,
+   "lpips": 0.25101494789123535,
+   "psnr_linear": 27.356891632080078
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 148,
+   "local": 28,
+   "psnr": 23.756437301635742,
+   "ssim": 0.742698073387146,
+   "lpips": 0.24822744727134705,
+   "psnr_linear": 27.773174285888672
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 4,
+   "frame": 149,
+   "local": 29,
+   "psnr": 23.782974243164062,
+   "ssim": 0.7432434558868408,
+   "lpips": 0.2507430613040924,
+   "psnr_linear": 27.80552864074707
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 165,
+   "local": 15,
+   "psnr": 23.53827667236328,
+   "ssim": 0.720137357711792,
+   "lpips": 0.2694593369960785,
+   "psnr_linear": 27.98305320739746
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 166,
+   "local": 16,
+   "psnr": 23.79584503173828,
+   "ssim": 0.7328144907951355,
+   "lpips": 0.2690228223800659,
+   "psnr_linear": 28.222373962402344
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 167,
+   "local": 17,
+   "psnr": 23.83598518371582,
+   "ssim": 0.735368549823761,
+   "lpips": 0.26988324522972107,
+   "psnr_linear": 28.238292694091797
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 168,
+   "local": 18,
+   "psnr": 23.50069236755371,
+   "ssim": 0.7182688117027283,
+   "lpips": 0.2703677713871002,
+   "psnr_linear": 27.969562530517578
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 169,
+   "local": 19,
+   "psnr": 22.7437744140625,
+   "ssim": 0.6720024347305298,
+   "lpips": 0.2739366292953491,
+   "psnr_linear": 26.918155670166016
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 170,
+   "local": 20,
+   "psnr": 23.385095596313477,
+   "ssim": 0.7061055302619934,
+   "lpips": 0.2694772779941559,
+   "psnr_linear": 27.626161575317383
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 171,
+   "local": 21,
+   "psnr": 24.124887466430664,
+   "ssim": 0.747778058052063,
+   "lpips": 0.26636722683906555,
+   "psnr_linear": 28.76089859008789
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 172,
+   "local": 22,
+   "psnr": 23.698280334472656,
+   "ssim": 0.725123405456543,
+   "lpips": 0.26878756284713745,
+   "psnr_linear": 28.208236694335938
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 173,
+   "local": 23,
+   "psnr": 23.417957305908203,
+   "ssim": 0.7075222730636597,
+   "lpips": 0.2710684537887573,
+   "psnr_linear": 27.827146530151367
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 174,
+   "local": 24,
+   "psnr": 24.154239654541016,
+   "ssim": 0.7504821419715881,
+   "lpips": 0.2692863643169403,
+   "psnr_linear": 28.85385513305664
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 175,
+   "local": 25,
+   "psnr": 23.85633659362793,
+   "ssim": 0.7311407327651978,
+   "lpips": 0.2649857997894287,
+   "psnr_linear": 28.4028263092041
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 176,
+   "local": 26,
+   "psnr": 23.087356567382812,
+   "ssim": 0.6938157081604004,
+   "lpips": 0.2700077295303345,
+   "psnr_linear": 27.53655242919922
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 177,
+   "local": 27,
+   "psnr": 23.163249969482422,
+   "ssim": 0.69809889793396,
+   "lpips": 0.2705996036529541,
+   "psnr_linear": 27.695693969726562
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 178,
+   "local": 28,
+   "psnr": 24.245546340942383,
+   "ssim": 0.7520785927772522,
+   "lpips": 0.2686975300312042,
+   "psnr_linear": 28.948869705200195
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 5,
+   "frame": 179,
+   "local": 29,
+   "psnr": 23.93421173095703,
+   "ssim": 0.7351668477058411,
+   "lpips": 0.26884862780570984,
+   "psnr_linear": 28.569650650024414
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 195,
+   "local": 15,
+   "psnr": 22.98343276977539,
+   "ssim": 0.6886420249938965,
+   "lpips": 0.2811517119407654,
+   "psnr_linear": 27.63913345336914
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 196,
+   "local": 16,
+   "psnr": 24.070030212402344,
+   "ssim": 0.7452002763748169,
+   "lpips": 0.2772979736328125,
+   "psnr_linear": 28.955890655517578
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 197,
+   "local": 17,
+   "psnr": 23.730154037475586,
+   "ssim": 0.7272322773933411,
+   "lpips": 0.27728012204170227,
+   "psnr_linear": 28.478994369506836
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 198,
+   "local": 18,
+   "psnr": 23.16734504699707,
+   "ssim": 0.6962770223617554,
+   "lpips": 0.2792901396751404,
+   "psnr_linear": 27.75301170349121
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 199,
+   "local": 19,
+   "psnr": 23.39738655090332,
+   "ssim": 0.7125748991966248,
+   "lpips": 0.28016436100006104,
+   "psnr_linear": 28.108360290527344
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 200,
+   "local": 20,
+   "psnr": 23.723661422729492,
+   "ssim": 0.7260192036628723,
+   "lpips": 0.27712777256965637,
+   "psnr_linear": 28.443754196166992
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 201,
+   "local": 21,
+   "psnr": 23.642650604248047,
+   "ssim": 0.7262076139450073,
+   "lpips": 0.2825641930103302,
+   "psnr_linear": 28.365755081176758
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 202,
+   "local": 22,
+   "psnr": 23.249866485595703,
+   "ssim": 0.7077069878578186,
+   "lpips": 0.28041180968284607,
+   "psnr_linear": 27.95632553100586
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 203,
+   "local": 23,
+   "psnr": 22.383617401123047,
+   "ssim": 0.6559186577796936,
+   "lpips": 0.2844107449054718,
+   "psnr_linear": 26.829721450805664
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 204,
+   "local": 24,
+   "psnr": 22.98442840576172,
+   "ssim": 0.6915552616119385,
+   "lpips": 0.2866204082965851,
+   "psnr_linear": 27.46335220336914
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 205,
+   "local": 25,
+   "psnr": 23.663644790649414,
+   "ssim": 0.7329714298248291,
+   "lpips": 0.2833876311779022,
+   "psnr_linear": 28.512672424316406
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 206,
+   "local": 26,
+   "psnr": 23.207550048828125,
+   "ssim": 0.707332193851471,
+   "lpips": 0.28494521975517273,
+   "psnr_linear": 27.919010162353516
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 207,
+   "local": 27,
+   "psnr": 22.905452728271484,
+   "ssim": 0.6910684704780579,
+   "lpips": 0.2866925001144409,
+   "psnr_linear": 27.491025924682617
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 208,
+   "local": 28,
+   "psnr": 23.648412704467773,
+   "ssim": 0.7337679862976074,
+   "lpips": 0.2828347682952881,
+   "psnr_linear": 28.5028076171875
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 6,
+   "frame": 209,
+   "local": 29,
+   "psnr": 23.379804611206055,
+   "ssim": 0.7164326310157776,
+   "lpips": 0.2827718257904053,
+   "psnr_linear": 28.018508911132812
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 225,
+   "local": 15,
+   "psnr": 22.887685775756836,
+   "ssim": 0.6852297186851501,
+   "lpips": 0.28900766372680664,
+   "psnr_linear": 27.130516052246094
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 226,
+   "local": 16,
+   "psnr": 23.720130920410156,
+   "ssim": 0.7316359281539917,
+   "lpips": 0.2813225984573364,
+   "psnr_linear": 28.25058937072754
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 227,
+   "local": 17,
+   "psnr": 23.447420120239258,
+   "ssim": 0.714135468006134,
+   "lpips": 0.28434526920318604,
+   "psnr_linear": 27.719533920288086
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 228,
+   "local": 18,
+   "psnr": 22.551265716552734,
+   "ssim": 0.6677017211914062,
+   "lpips": 0.2882484793663025,
+   "psnr_linear": 26.826061248779297
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 229,
+   "local": 19,
+   "psnr": 22.583112716674805,
+   "ssim": 0.669301450252533,
+   "lpips": 0.28984978795051575,
+   "psnr_linear": 26.870080947875977
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 230,
+   "local": 20,
+   "psnr": 23.7987117767334,
+   "ssim": 0.7341485023498535,
+   "lpips": 0.2878625988960266,
+   "psnr_linear": 28.347496032714844
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 231,
+   "local": 21,
+   "psnr": 23.405609130859375,
+   "ssim": 0.7129930853843689,
+   "lpips": 0.2882208824157715,
+   "psnr_linear": 27.7388858795166
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 232,
+   "local": 22,
+   "psnr": 22.87795066833496,
+   "ssim": 0.6812254786491394,
+   "lpips": 0.2911238968372345,
+   "psnr_linear": 27.053220748901367
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 233,
+   "local": 23,
+   "psnr": 23.11741065979004,
+   "ssim": 0.6966655850410461,
+   "lpips": 0.29006466269493103,
+   "psnr_linear": 27.438602447509766
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 234,
+   "local": 24,
+   "psnr": 23.602846145629883,
+   "ssim": 0.7184878587722778,
+   "lpips": 0.28610530495643616,
+   "psnr_linear": 27.823999404907227
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 235,
+   "local": 25,
+   "psnr": 23.566112518310547,
+   "ssim": 0.7201748490333557,
+   "lpips": 0.28771287202835083,
+   "psnr_linear": 27.80340003967285
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 236,
+   "local": 26,
+   "psnr": 23.13510513305664,
+   "ssim": 0.6990599632263184,
+   "lpips": 0.28912216424942017,
+   "psnr_linear": 27.366302490234375
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 237,
+   "local": 27,
+   "psnr": 22.349838256835938,
+   "ssim": 0.6474517583847046,
+   "lpips": 0.2935478687286377,
+   "psnr_linear": 26.255502700805664
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 238,
+   "local": 28,
+   "psnr": 22.960460662841797,
+   "ssim": 0.685683012008667,
+   "lpips": 0.2925243079662323,
+   "psnr_linear": 26.874431610107422
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 7,
+   "frame": 239,
+   "local": 29,
+   "psnr": 23.772584915161133,
+   "ssim": 0.7304284572601318,
+   "lpips": 0.2863329350948334,
+   "psnr_linear": 28.061952590942383
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 255,
+   "local": 15,
+   "psnr": 21.781391143798828,
+   "ssim": 0.6250641942024231,
+   "lpips": 0.31075191497802734,
+   "psnr_linear": 25.645551681518555
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 256,
+   "local": 16,
+   "psnr": 22.531658172607422,
+   "ssim": 0.6690569519996643,
+   "lpips": 0.3093072175979614,
+   "psnr_linear": 26.488418579101562
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 257,
+   "local": 17,
+   "psnr": 23.191143035888672,
+   "ssim": 0.7134156227111816,
+   "lpips": 0.30437585711479187,
+   "psnr_linear": 27.384023666381836
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 258,
+   "local": 18,
+   "psnr": 22.67623519897461,
+   "ssim": 0.6837018728256226,
+   "lpips": 0.3068806231021881,
+   "psnr_linear": 26.776676177978516
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 259,
+   "local": 19,
+   "psnr": 22.361156463623047,
+   "ssim": 0.6618711352348328,
+   "lpips": 0.3073449432849884,
+   "psnr_linear": 26.417238235473633
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 260,
+   "local": 20,
+   "psnr": 23.182279586791992,
+   "ssim": 0.7163769006729126,
+   "lpips": 0.3034720718860626,
+   "psnr_linear": 27.330753326416016
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 261,
+   "local": 21,
+   "psnr": 22.95086669921875,
+   "ssim": 0.6972420811653137,
+   "lpips": 0.30715128779411316,
+   "psnr_linear": 26.972259521484375
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 262,
+   "local": 22,
+   "psnr": 21.996591567993164,
+   "ssim": 0.6450610160827637,
+   "lpips": 0.314269483089447,
+   "psnr_linear": 25.855207443237305
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 263,
+   "local": 23,
+   "psnr": 22.038877487182617,
+   "ssim": 0.6454187035560608,
+   "lpips": 0.3100801706314087,
+   "psnr_linear": 25.925065994262695
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 264,
+   "local": 24,
+   "psnr": 23.340023040771484,
+   "ssim": 0.7178921103477478,
+   "lpips": 0.30791717767715454,
+   "psnr_linear": 27.44541358947754
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 265,
+   "local": 25,
+   "psnr": 22.879348754882812,
+   "ssim": 0.6936776638031006,
+   "lpips": 0.30492541193962097,
+   "psnr_linear": 26.79916000366211
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 266,
+   "local": 26,
+   "psnr": 22.33880615234375,
+   "ssim": 0.6609142422676086,
+   "lpips": 0.305829793214798,
+   "psnr_linear": 26.099138259887695
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 267,
+   "local": 27,
+   "psnr": 22.433778762817383,
+   "ssim": 0.6708199381828308,
+   "lpips": 0.3052133321762085,
+   "psnr_linear": 26.19091796875
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 268,
+   "local": 28,
+   "psnr": 22.95838165283203,
+   "ssim": 0.6976305842399597,
+   "lpips": 0.2977946400642395,
+   "psnr_linear": 26.718013763427734
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 8,
+   "frame": 269,
+   "local": 29,
+   "psnr": 22.919614791870117,
+   "ssim": 0.6979405879974365,
+   "lpips": 0.29663321375846863,
+   "psnr_linear": 26.691913604736328
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 285,
+   "local": 15,
+   "psnr": 22.890853881835938,
+   "ssim": 0.6908161044120789,
+   "lpips": 0.26951631903648376,
+   "psnr_linear": 27.333160400390625
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 286,
+   "local": 16,
+   "psnr": 23.5787353515625,
+   "ssim": 0.7198907136917114,
+   "lpips": 0.26847636699676514,
+   "psnr_linear": 28.12460708618164
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 287,
+   "local": 17,
+   "psnr": 23.560596466064453,
+   "ssim": 0.7198922634124756,
+   "lpips": 0.26662343740463257,
+   "psnr_linear": 28.145200729370117
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 288,
+   "local": 18,
+   "psnr": 22.85204315185547,
+   "ssim": 0.6885389089584351,
+   "lpips": 0.2699298858642578,
+   "psnr_linear": 27.3502254486084
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 289,
+   "local": 19,
+   "psnr": 21.709394454956055,
+   "ssim": 0.613145649433136,
+   "lpips": 0.2861473560333252,
+   "psnr_linear": 25.969215393066406
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 290,
+   "local": 20,
+   "psnr": 22.56589126586914,
+   "ssim": 0.6740670204162598,
+   "lpips": 0.28190696239471436,
+   "psnr_linear": 27.0057373046875
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 291,
+   "local": 21,
+   "psnr": 23.515583038330078,
+   "ssim": 0.7293677926063538,
+   "lpips": 0.2751762568950653,
+   "psnr_linear": 28.029020309448242
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 292,
+   "local": 22,
+   "psnr": 22.833898544311523,
+   "ssim": 0.7005170583724976,
+   "lpips": 0.2701931893825531,
+   "psnr_linear": 27.201683044433594
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 293,
+   "local": 23,
+   "psnr": 22.416183471679688,
+   "ssim": 0.6787824034690857,
+   "lpips": 0.2773827910423279,
+   "psnr_linear": 26.677947998046875
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 294,
+   "local": 24,
+   "psnr": 23.464324951171875,
+   "ssim": 0.7403353452682495,
+   "lpips": 0.2609606385231018,
+   "psnr_linear": 27.79656982421875
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 295,
+   "local": 25,
+   "psnr": 23.063770294189453,
+   "ssim": 0.7199077010154724,
+   "lpips": 0.26450780034065247,
+   "psnr_linear": 27.19949722290039
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 296,
+   "local": 26,
+   "psnr": 21.697124481201172,
+   "ssim": 0.6446061730384827,
+   "lpips": 0.2780126929283142,
+   "psnr_linear": 25.799867630004883
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 297,
+   "local": 27,
+   "psnr": 21.73336410522461,
+   "ssim": 0.6400406956672668,
+   "lpips": 0.2817430794239044,
+   "psnr_linear": 25.91114044189453
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 298,
+   "local": 28,
+   "psnr": 23.53879737854004,
+   "ssim": 0.7371017932891846,
+   "lpips": 0.27528584003448486,
+   "psnr_linear": 27.904367446899414
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 9,
+   "frame": 299,
+   "local": 29,
+   "psnr": 22.913623809814453,
+   "ssim": 0.7087216973304749,
+   "lpips": 0.27230992913246155,
+   "psnr_linear": 27.08629608154297
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 315,
+   "local": 15,
+   "psnr": 21.381183624267578,
+   "ssim": 0.6260290741920471,
+   "lpips": 0.2953150272369385,
+   "psnr_linear": 25.346643447875977
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 316,
+   "local": 16,
+   "psnr": 22.990413665771484,
+   "ssim": 0.7137954235076904,
+   "lpips": 0.28884732723236084,
+   "psnr_linear": 27.153112411499023
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 317,
+   "local": 17,
+   "psnr": 22.38406753540039,
+   "ssim": 0.685573399066925,
+   "lpips": 0.29263779520988464,
+   "psnr_linear": 26.44870948791504
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 318,
+   "local": 18,
+   "psnr": 21.803035736083984,
+   "ssim": 0.648234486579895,
+   "lpips": 0.29207491874694824,
+   "psnr_linear": 25.827098846435547
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 319,
+   "local": 19,
+   "psnr": 21.970245361328125,
+   "ssim": 0.6609795689582825,
+   "lpips": 0.29631051421165466,
+   "psnr_linear": 25.87207794189453
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 320,
+   "local": 20,
+   "psnr": 22.654130935668945,
+   "ssim": 0.6890551447868347,
+   "lpips": 0.2896164059638977,
+   "psnr_linear": 26.47127342224121
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 321,
+   "local": 21,
+   "psnr": 22.85275650024414,
+   "ssim": 0.6941565871238708,
+   "lpips": 0.2883952558040619,
+   "psnr_linear": 26.726608276367188
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 322,
+   "local": 22,
+   "psnr": 22.19505500793457,
+   "ssim": 0.6598591804504395,
+   "lpips": 0.2903909683227539,
+   "psnr_linear": 26.095340728759766
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 323,
+   "local": 23,
+   "psnr": 21.343399047851562,
+   "ssim": 0.6014184951782227,
+   "lpips": 0.29525285959243774,
+   "psnr_linear": 24.98098373413086
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 324,
+   "local": 24,
+   "psnr": 22.119558334350586,
+   "ssim": 0.6543855667114258,
+   "lpips": 0.29655539989471436,
+   "psnr_linear": 25.912893295288086
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 325,
+   "local": 25,
+   "psnr": 22.853771209716797,
+   "ssim": 0.6952974796295166,
+   "lpips": 0.29858002066612244,
+   "psnr_linear": 26.63095474243164
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 326,
+   "local": 26,
+   "psnr": 22.45159149169922,
+   "ssim": 0.6629303693771362,
+   "lpips": 0.29326143860816956,
+   "psnr_linear": 26.23190689086914
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 327,
+   "local": 27,
+   "psnr": 22.311988830566406,
+   "ssim": 0.6421722173690796,
+   "lpips": 0.2989483177661896,
+   "psnr_linear": 26.116466522216797
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 328,
+   "local": 28,
+   "psnr": 23.23491859436035,
+   "ssim": 0.6994116902351379,
+   "lpips": 0.2981620132923126,
+   "psnr_linear": 27.207319259643555
+  },
+  {
+   "scene": "SunTempleBush",
+   "segment": 10,
+   "frame": 329,
+   "local": 29,
+   "psnr": 23.03572654724121,
+   "ssim": 0.6814751029014587,
+   "lpips": 0.3012907803058624,
+   "psnr_linear": 27.02251434326172
+  }
+ ],
+ "split": "adapt_dev",
+ "checkpoint": null,
+ "dataset": "qrisp"
+}

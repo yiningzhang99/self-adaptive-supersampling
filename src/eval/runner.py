@@ -28,9 +28,13 @@ import yaml
 from ..data.sources import FrameSource
 from ..models.nss import NSSModel, NSSState
 from .baselines import bicubic_upsample
-from .metrics import METRIC_SPACE, lpips, psnr, ssim
+from .metrics import METRIC_SPACE, lpips, psnr, psnr_linear, ssim
 
 METRICS = {"psnr": psnr, "ssim": ssim, "lpips": lpips}
+# Extra field, always computed (cheap): linear-RGB PSNR averaged over scenes, the way the paper's
+# table was most likely computed (B3 / B8). For paper comparison only; the main table and Gap
+# Closed use METRICS (sRGB).
+PAPER_METRIC = "psnr_linear"
 FRAME_SETS = ("full", "second_half")
 INPUT_KEYS = ("color", "depth", "mv", "jitter")
 
@@ -183,7 +187,9 @@ def evaluate(method: Method, source: FrameSource, scenes: list[str], frames: str
              scenes = {scene: {metric: mean over its scored frames, n_frames}},
              mean = {metric: mean over scenes},          # each scene weighs the same
              mean_frames = {metric: mean over all scored frames},
-             per_frame = [{scene, segment, frame, local, metric...}, ...])
+             paper = {psnr_linear: mean over scenes, scenes: {scene: psnr_linear}, note},
+             per_frame = [{scene, segment, frame, local, metric..., psnr_linear}, ...])
+        `paper` is linear-RGB PSNR, mean over scenes: only for comparing with the paper's table.
     """
     device = device or default_device()
     unknown = set(metrics) - set(METRICS)
@@ -199,6 +205,7 @@ def evaluate(method: Method, source: FrameSource, scenes: list[str], frames: str
                     continue
                 row = {"scene": scene, "segment": seg, "frame": idx, "local": idx - s}
                 row.update({m: float(METRICS[m](out, hr)) for m in metrics})
+                row[PAPER_METRIC] = float(psnr_linear(out, hr))
                 per_frame.append(row)
             if verbose:
                 rows = [r for r in per_frame if r["scene"] == scene and r["segment"] == seg]
@@ -217,8 +224,22 @@ def evaluate(method: Method, source: FrameSource, scenes: list[str], frames: str
         "scenes": by_scene,
         "mean": {m: _mean([v[m] for v in by_scene.values()]) for m in metrics},
         "mean_frames": {m: _mean([r[m] for r in per_frame]) for m in metrics},
+        "paper": paper_comparison(per_frame, scenes),
         "per_frame": per_frame,
     }
+
+
+def paper_comparison(per_frame: list[dict], scenes: list[str]) -> dict:
+    """Linear-RGB PSNR averaged over scenes (each scene weighs the same), for the paper only.
+
+    Args:
+        per_frame: rows from `evaluate`, each with a PAPER_METRIC value. scenes: scene names.
+    Returns:
+        dict(psnr_linear = mean over scenes, scenes = {scene: mean over its frames}, note).
+    """
+    by_scene = {s: _mean([r[PAPER_METRIC] for r in per_frame if r["scene"] == s]) for s in scenes}
+    return {PAPER_METRIC: _mean(list(by_scene.values())), "scenes": by_scene,
+            "note": "linear-RGB PSNR, mean over scenes; paper comparison only (main table: sRGB)"}
 
 
 def format_table(result: dict) -> str:
@@ -230,6 +251,9 @@ def format_table(result: dict) -> str:
     n = sum(v["n_frames"] for v in result["scenes"].values())
     lines.append(f"{'mean (over scenes)':<26}{n:>7}" + "".join(f"{result['mean'][m]:>9.4f}" for m in ms))
     lines.append(f"{'mean (over frames)':<26}{n:>7}" + "".join(f"{result['mean_frames'][m]:>9.4f}" for m in ms))
+    if "paper" in result:
+        lines.append(f"paper comparison only: linear-RGB PSNR, mean over scenes = "
+                     f"{result['paper'][PAPER_METRIC]:.4f}")
     return "\n".join(lines)
 
 
