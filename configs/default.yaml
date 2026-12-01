@@ -14,7 +14,7 @@ dataset:
   window_len: 16             # split segments into windows of this many frames for the 80/20 split
                              # (QRISP training segments are already 30-frame clips -> set 30)
 
-# Scene splits. Real names TBD after A inspects QRISP (CLAUDE.md §4.1). B chooses the dev scene.
+# Scene splits (mock). The QRISP split (B4: 9 source scenes, dev = ScifiFacility) is in configs/qrisp.yaml.
 splits:
   source_train: [mock_scene_0, mock_scene_1]   # QRISP: 9 of 10 training scenes
   source_val_fraction: 0.2                     # 80/20 clip split

@@ -53,13 +53,13 @@ Put all parts of a scene (`<name>.z01`, `<name>.zip`, ...) in one folder, then
 
 ```bash
 bash scripts/extract_qrisp.sh ~/Downloads        # merges split archives, skips 270p/360p -> data/qrisp/
-python scripts/evaluate.py --config configs/qrisp.yaml ...   # QRISP settings + provisional split
+python scripts/evaluate.py --config configs/qrisp.yaml ...   # QRISP settings + final split (B4)
 ```
 
 `configs/local.example.yaml` shows per-machine overrides (e.g. data on another drive).
 
-Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 4 training scenes, 540p +
-1080p only: 52 GB.
+Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 10 training scenes, 540p +
+1080p only: ~115 GB.
 
 ## 3. Running
 
@@ -73,6 +73,7 @@ Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 4 training s
 | Static signal check (model-free) | `python scripts/run_static_check.py [--split source_train]` | runs on mock + QRISP |
 | Evaluation (PSNR / SSIM / LPIPS, sRGB) | `python scripts/evaluate.py --method bicubic\|nss [--checkpoint runs/X/best.pt] --split test --frames second_half [--device mps]` | runs on mock + QRISP (bicubic) |
 | Bicubic setting sweep (B3 diagnostic) | `python scripts/run_bicubic_sweep.py --split test [--device mps]` | runs on QRISP |
+| Scene statistics for the dev split (B4) | `python scripts/run_scene_stats.py --config configs/qrisp.yaml [--device mps] [--grid]` | runs on QRISP |
 | Figures / videos | `python scripts/visualize.py crops\|video\|masks\|psnr-plot ...` (see the script docstring) | runs on mock |
 | Stage 2 adaptation | TBD | TBD |
 
