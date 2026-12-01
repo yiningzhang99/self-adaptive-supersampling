@@ -31,7 +31,7 @@ near duplicate in the source set. We describe each scene by AlexNet features and
 histogram of its input frames, and measure the distance to its nearest other scene.
 **ScifiFacility**, the only bright, white interior, is the most distinct by a wide margin: its
 nearest-neighbour distance is 0.18 in features and 0.47 in color, while every other scene has
-one below 0.10 and 0.34. It is of medium difficulty (bicubic 23.8 dB, range 20.8–27.3 dB over the
+one below 0.10 and 0.26. It is of medium difficulty (bicubic 23.8 dB, range 20.8–30.3 dB over the
 training scenes) and contains the longest camera motions, which give the most Stage 2 targets.
 
 **Conventions.** We convert every buffer once, in a single module, to a canonical format:

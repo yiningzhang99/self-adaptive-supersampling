@@ -355,19 +355,18 @@ with the provisional split (`configs/qrisp.yaml`) and swap in the final split la
   `splits`, so `configs/qrisp.yaml` applies); report draft for Data / Evaluation in
   `docs/report/data_evaluation.md`.
 
-**B4 status (Dec 1, branch `b/dev-split`): done (SunTemple still to download)**
-- Data: 9 of 10 training scenes extracted on B's Mac (all frames and camera files checked);
-  SunTemple is still missing, and B will download it.
+**B4 status (Dec 1, branch `b/dev-split`): done**
+- Data: all 10 training scenes extracted on B's Mac (all frames and camera files checked).
 - `src/checks/scene_stats.py` + `scripts/run_scene_stats.py`: per scene, AlexNet (LPIPS) features
   and a color histogram of the LR input, nearest-neighbour distance between scenes; training
   scenes only. Contact sheet: `--grid` → `outputs/b4/scene_grid.png`.
-- **Dev = ScifiFacility**: most distinct by far (deep 0.184 vs 0.099 next, color 0.47 vs 0.34),
+- **Dev = ScifiFacility**: most distinct by far (deep 0.184 vs 0.099 next, color 0.47 vs 0.25),
   the only bright white interior, no sibling scene (the other scenes form families: ScifiBase ×3,
   SunTemple ×3, FloodedGrounds ×2), mid-difficulty bicubic (23.8 dB), and most Stage 2 targets
   in B7. Source = the other 9. Table and reasons: `results/qrisp/README.md` (B4).
 - The split lives in **`configs/qrisp.yaml`**, not in `default.yaml`, which keeps the mock split
   so mock runs and tests still work. Test: `test_qrisp_final_split`.
-- For A: A10 (final pretraining) uses this split, which includes SunTemple, so download it first.
+- For A: A10 (final pretraining) uses this split (all 10 training scenes needed on A's machine).
   A9 (the trial) used the provisional split, where ScifiFacility was a source scene.
 
 Run any script on QRISP with `--config configs/qrisp.yaml` (merged over `default.yaml`; a

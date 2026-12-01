@@ -59,7 +59,7 @@ python scripts/evaluate.py --config configs/qrisp.yaml ...   # QRISP settings + 
 `configs/local.example.yaml` shows per-machine overrides (e.g. data on another drive).
 
 Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 10 training scenes, 540p +
-1080p only: ~115 GB.
+1080p only: ~120 GB.
 
 ## 3. Running
 

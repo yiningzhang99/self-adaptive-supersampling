@@ -1,8 +1,7 @@
 # QRISP results (B, Nov 29; split updated Dec 1)
 
 Numbers only (JSON / CSV); no QRISP frames, images or checkpoints. Data in `data/qrisp/`
-(540p + 1080p only): the 3 test scenes and, since Dec 1, 9 of the 10 training scenes (SunTemple
-still missing). B5 / B7 ran on the first 4 training scenes (ScifiFacility, ScifiBaseStartStop,
+(540p + 1080p only): the 3 test scenes and, since Dec 1, all 10 training scenes. B5 / B7 ran on the first 4 training scenes (ScifiFacility, ScifiBaseStartStop,
 ScifiBaseNightStartStop, SunTempleBush). The eval JSONs use the final split of
 `configs/qrisp.yaml` (B4, `--config configs/qrisp.yaml`; dev = ScifiFacility).
 
@@ -50,16 +49,15 @@ Training scenes only (test scenes are refused). Per scene, the middle frame of e
 (≤ 40 frames) of the LR input, in sRGB: AlexNet features of the LPIPS net (5 layers,
 unit-normalized per pixel, averaged over space) and a 4×4×4 color histogram. Distance between
 scenes: cosine distance averaged over the 5 layers (deep), Hellinger distance (color).
-Distinctness = distance to the nearest other scene. 9 of 10 scenes (SunTemple not yet
-downloaded; it belongs to the SunTemple family, so it cannot make ScifiFacility less distinct
-unless it is closer to it than 0.184).
+Distinctness = distance to the nearest other scene. All 10 training scenes.
 
 | Scene | deep: nearest | dist | color: nearest | dist | grad | bicubic (dB, sRGB) |
 |---|---|---|---|---|---|---|
 | **ScifiFacility** | ScifiBaseStartStop | **0.184** | SunTempleBush | **0.473** | 0.034 | 23.81 |
 | ScifiBaseNightStartStop | SunTempleLamps | 0.099 | CBApocalypse | 0.237 | 0.015 | 27.30 |
-| SunTempleBush | FloodedGroundsBridges | 0.089 | ScifiBaseStartStop | 0.337 | 0.051 | 22.57 |
-| SunTempleLamps | ScifiBase | 0.085 | ScifiBase | 0.207 | 0.024 | 26.86 |
+| SunTempleBush | FloodedGroundsBridges | 0.089 | SunTemple | 0.200 | 0.051 | 22.57 |
+| SunTemple | SunTempleLamps | 0.073 | SunTempleBush | 0.200 | 0.026 | 30.25 |
+| SunTempleLamps | SunTemple | 0.073 | ScifiBase | 0.207 | 0.024 | 26.86 |
 | FloodedGroundsBridges | FloodedGrounds | 0.063 | FloodedGrounds | 0.254 | 0.056 | 20.75 |
 | CBApocalypse | FloodedGrounds | 0.042 | FloodedGrounds | 0.146 | 0.031 | 26.33 |
 | FloodedGrounds | CBApocalypse | 0.042 | CBApocalypse | 0.146 | 0.041 | 23.87 |
@@ -70,12 +68,12 @@ unless it is closer to it than 0.184).
 
 **Dev = ScifiFacility** (`configs/qrisp.yaml`):
 - Most distinct on both measures, by a wide margin (deep 0.184 vs 0.099 next; color 0.47 vs
-  0.34 next). It is the only bright, white, clean interior (look at `outputs/b4/scene_grid.png`).
+  0.25 next). It is the only bright, white, clean interior (look at `outputs/b4/scene_grid.png`).
 - No sibling: the other scenes come in families sharing geometry and assets (ScifiBase,
   -StartStop, -NightStartStop; SunTemple, -Bush, -Lamps; FloodedGrounds, -Bridges). Holding out
   one family member would leave its near duplicate in the source set and hide the
   generalization gap. CBApocalypse also has no sibling, but it is close to FloodedGrounds.
-- Mid difficulty for bicubic (23.8 dB; the scenes range from 20.8 to 27.3).
+- Mid difficulty for bicubic (23.8 dB; the scenes range from 20.8 to 30.3).
 - Most Stage 2 signal (B7): the only scene with N = 16 targets, and 61 of the 98 N = 8 targets.
 - Trade-off: SpaceShipDemo (test) is also a sci-fi interior, so the source set loses its most
   similar scene. That is the point of a dev scene (an unseen scene, like the test scenes), and the

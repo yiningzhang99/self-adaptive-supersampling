@@ -35,6 +35,11 @@
    "grad": 0.033740525178256486,
    "bicubic_psnr": 23.80788012913295
   },
+  "SunTemple": {
+   "frames": 36,
+   "grad": 0.026371651898241706,
+   "bicubic_psnr": 30.25014321009318
+  },
   "SunTempleBush": {
    "frames": 11,
    "grad": 0.05138426341793754,
@@ -56,6 +61,7 @@
    "ScifiBaseNightStartStop",
    "ScifiBaseStartStop",
    "ScifiFacility",
+   "SunTemple",
    "SunTempleBush",
    "SunTempleLamps"
   ],
@@ -68,6 +74,7 @@
     0.18118,
     0.13779,
     0.23294,
+    0.14045,
     0.2013,
     0.10895
    ],
@@ -79,6 +86,7 @@
     0.25726,
     0.17215,
     0.2367,
+    0.14636,
     0.12508,
     0.16262
    ],
@@ -90,6 +98,7 @@
     0.39927,
     0.24709,
     0.25841,
+    0.21811,
     0.08937,
     0.27704
    ],
@@ -101,6 +110,7 @@
     0.14252,
     0.0228,
     0.20097,
+    0.10767,
     0.22606,
     0.08501
    ],
@@ -112,6 +122,7 @@
     0.0,
     0.18865,
     0.34601,
+    0.22415,
     0.38307,
     0.0992
    ],
@@ -123,6 +134,7 @@
     0.18865,
     0.0,
     0.18408,
+    0.09903,
     0.19458,
     0.09083
    ],
@@ -134,8 +146,21 @@
     0.34601,
     0.18408,
     0.0,
+    0.24951,
     0.29892,
     0.26973
+   ],
+   [
+    0.14045,
+    0.14636,
+    0.21811,
+    0.10767,
+    0.22415,
+    0.09903,
+    0.24951,
+    0.0,
+    0.15753,
+    0.07303
    ],
    [
     0.2013,
@@ -145,6 +170,7 @@
     0.38307,
     0.19458,
     0.29892,
+    0.15753,
     0.0,
     0.22065
    ],
@@ -156,6 +182,7 @@
     0.0992,
     0.09083,
     0.26973,
+    0.07303,
     0.22065,
     0.0
    ]
@@ -165,55 +192,61 @@
     "scene": "ScifiFacility",
     "nearest": "ScifiBaseStartStop",
     "nn_dist": 0.1840756847509039,
-    "mean_dist": 0.25346860157321344
+    "mean_dist": 0.25302915971645956
    },
    {
     "scene": "ScifiBaseNightStartStop",
     "nearest": "SunTempleLamps",
     "nn_dist": 0.09919552829251436,
-    "mean_dist": 0.24964657105320276
+    "mean_dist": 0.24681332497346847
    },
    {
     "scene": "SunTempleBush",
     "nearest": "FloodedGroundsBridges",
     "nn_dist": 0.08936773983794033,
-    "mean_dist": 0.217379645041752
+    "mean_dist": 0.21072939733764995
+   },
+   {
+    "scene": "SunTemple",
+    "nearest": "SunTempleLamps",
+    "nn_dist": 0.07302646988682682,
+    "mean_dist": 0.15731541918390352
    },
    {
     "scene": "SunTempleLamps",
-    "nearest": "ScifiBase",
-    "nn_dist": 0.08501084607822959,
-    "mean_dist": 0.16425400019100483
+    "nearest": "SunTemple",
+    "nn_dist": 0.07302646988682682,
+    "mean_dist": 0.15411760793498508
    },
    {
     "scene": "FloodedGroundsBridges",
     "nearest": "FloodedGrounds",
     "nn_dist": 0.06270519564729263,
-    "mean_dist": 0.22216113642803573
+    "mean_dist": 0.221711135954703
    },
    {
     "scene": "CBApocalypse",
     "nearest": "FloodedGrounds",
     "nn_dist": 0.04227903019382473,
-    "mean_dist": 0.15115355366156763
+    "mean_dist": 0.1499647167927326
    },
    {
     "scene": "FloodedGrounds",
     "nearest": "CBApocalypse",
     "nn_dist": 0.04227903019382473,
-    "mean_dist": 0.15420420008887037
+    "mean_dist": 0.1533323106525277
    },
    {
     "scene": "ScifiBase",
     "nearest": "ScifiBaseStartStop",
     "nn_dist": 0.022799074674930808,
-    "mean_dist": 0.1562412916694138
+    "mean_dist": 0.15084486894965685
    },
    {
     "scene": "ScifiBaseStartStop",
     "nearest": "ScifiBase",
     "nn_dist": 0.022799074674930808,
-    "mean_dist": 0.15474669094203417
+    "mean_dist": 0.14855573300424887
    }
   ]
  },
@@ -226,6 +259,7 @@
    "ScifiBaseNightStartStop",
    "ScifiBaseStartStop",
    "ScifiFacility",
+   "SunTemple",
    "SunTempleBush",
    "SunTempleLamps"
   ],
@@ -238,6 +272,7 @@
     0.2368,
     0.38826,
     0.56101,
+    0.35385,
     0.44638,
     0.33219
    ],
@@ -249,6 +284,7 @@
     0.33085,
     0.40795,
     0.5143,
+    0.35055,
     0.4069,
     0.39651
    ],
@@ -260,6 +296,7 @@
     0.50505,
     0.51377,
     0.49511,
+    0.42127,
     0.43635,
     0.53805
    ],
@@ -271,6 +308,7 @@
     0.29219,
     0.19426,
     0.59612,
+    0.2038,
     0.35539,
     0.20651
    ],
@@ -282,6 +320,7 @@
     0.0,
     0.33803,
     0.59808,
+    0.34864,
     0.49297,
     0.25495
    ],
@@ -293,6 +332,7 @@
     0.33803,
     0.0,
     0.51152,
+    0.24841,
     0.33679,
     0.32451
    ],
@@ -304,8 +344,21 @@
     0.59808,
     0.51152,
     0.0,
+    0.52806,
     0.47264,
     0.64158
+   ],
+   [
+    0.35385,
+    0.35055,
+    0.42127,
+    0.2038,
+    0.34864,
+    0.24841,
+    0.52806,
+    0.0,
+    0.19994,
+    0.31377
    ],
    [
     0.44638,
@@ -315,6 +368,7 @@
     0.49297,
     0.33679,
     0.47264,
+    0.19994,
     0.0,
     0.45168
    ],
@@ -326,6 +380,7 @@
     0.25495,
     0.32451,
     0.64158,
+    0.31377,
     0.45168,
     0.0
    ]
@@ -335,55 +390,61 @@
     "scene": "ScifiFacility",
     "nearest": "SunTempleBush",
     "nn_dist": 0.4726394932751545,
-    "mean_dist": 0.5487953724658471
-   },
-   {
-    "scene": "SunTempleBush",
-    "nearest": "ScifiBaseStartStop",
-    "nn_dist": 0.33679087318206674,
-    "mean_dist": 0.4248882973545518
+    "mean_dist": 0.546491185923913
    },
    {
     "scene": "FloodedGroundsBridges",
     "nearest": "FloodedGrounds",
     "nn_dist": 0.2541505579737189,
-    "mean_dist": 0.4527874316095061
+    "mean_dist": 0.44928508917784415
    },
    {
     "scene": "ScifiBaseNightStartStop",
     "nearest": "CBApocalypse",
     "nn_dist": 0.23679671356494686,
-    "mean_dist": 0.3811136169178376
+    "mean_dist": 0.3775051292285889
    },
    {
     "scene": "SunTempleLamps",
     "nearest": "ScifiBase",
     "nn_dist": 0.2065081828412098,
-    "mean_dist": 0.39324617755314556
+    "mean_dist": 0.38441496131368014
+   },
+   {
+    "scene": "SunTemple",
+    "nearest": "SunTempleBush",
+    "nn_dist": 0.19993581511414193,
+    "mean_dist": 0.32980877508423223
+   },
+   {
+    "scene": "SunTempleBush",
+    "nearest": "SunTemple",
+    "nn_dist": 0.19993581511414193,
+    "mean_dist": 0.39989357710561735
    },
    {
     "scene": "ScifiBase",
     "nearest": "ScifiBaseStartStop",
     "nn_dist": 0.19425509030878624,
-    "mean_dist": 0.3644969866112677
+    "mean_dist": 0.3466419064305586
    },
    {
     "scene": "ScifiBaseStartStop",
     "nearest": "ScifiBase",
     "nn_dist": 0.19425509030878624,
-    "mean_dist": 0.3768855662338748
+    "mean_dist": 0.3626107095209329
    },
    {
     "scene": "CBApocalypse",
     "nearest": "FloodedGrounds",
     "nn_dist": 0.14604009458773248,
-    "mean_dist": 0.3560612477400794
+    "mean_dist": 0.3558154055582203
    },
    {
     "scene": "FloodedGrounds",
     "nearest": "CBApocalypse",
     "nn_dist": 0.14604009458773248,
-    "mean_dist": 0.35710088367095283
+    "mean_dist": 0.3563735487422661
    }
   ]
  }

@@ -9,7 +9,7 @@ dataset:
 # FINAL split (B4, Dec 1). Dev = ScifiFacility, the training scene most distinct from the other 9
 # (python scripts/run_scene_stats.py; numbers in results/qrisp/README.md, B4): bright white
 # interior, the largest nearest-neighbour distance in both AlexNet features (0.184, next 0.099)
-# and color (0.47, next 0.34), and no sibling scene. The other scenes come in families sharing
+# and color (0.47, next 0.25), and no sibling scene. The other scenes come in families sharing
 # geometry and assets (ScifiBase x3, SunTemple x3, FloodedGrounds x2), which must stay together
 # on one side of the split, plus CBApocalypse (close to FloodedGrounds).
 splits:
