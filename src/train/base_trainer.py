@@ -87,18 +87,29 @@ class BaseTrainer(ABC):
 
     @torch.no_grad()
     def validate(self) -> dict:
-        """PSNR of the model and of bicubic vs HR, over frames >= warmup_frames."""
+        """PSNR of the model and of bicubic vs HR, over frames >= warmup_frames.
+
+        Clips are streamed frame by frame (model.step): each frame is moved to the device only
+        when used, and each output is scored and dropped. Unrolling a whole full-frame clip at
+        once (30 frames at 1080p) needs more than 8 GB of GPU memory. Same scores as unrolling.
+        """
         if self.val_loader is None:
             return {}
         self.model.eval()
         w = int(self.cfg.get("warmup_frames", 1))
         model_scores, bic_scores = [], []
         for clip in self.val_loader:
-            clip = self.to_device(clip)
-            outputs, _ = self.unroll(clip)
-            hr = clip["hr"][:, w:]
-            model_scores.append(psnr(outputs[:, w:], hr, reduce=False).flatten())
-            bic_scores.append(psnr(bicubic_upsample(clip["color"][:, w:]), hr, reduce=False).flatten())
+            state = None
+            for t in range(clip["color"].shape[1]):
+                frame = {k: clip[k][:, t].to(self.device, non_blocking=True)
+                         for k in ("color", "depth", "mv", "jitter")}
+                with torch.autocast("cuda", dtype=torch.float16, enabled=self.use_amp):
+                    out, state, _ = self.model.step(frame, state)
+                if t < w:
+                    continue
+                hr = clip["hr"][:, t].to(self.device, non_blocking=True)
+                model_scores.append(psnr(out, hr, reduce=False).flatten())
+                bic_scores.append(psnr(bicubic_upsample(frame["color"]), hr, reduce=False).flatten())
         return {"val_psnr": float(torch.cat(model_scores).mean()),
                 "val_psnr_bicubic": float(torch.cat(bic_scores).mean())}
 
