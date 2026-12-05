@@ -221,6 +221,7 @@ python scripts/evaluate.py --method bicubic --split test --frames full     # san
 - Until then use the **provisional split in `configs/qrisp.yaml`** (`--config configs/qrisp.yaml`):
   source = ScifiFacility, ScifiBaseStartStop, ScifiBaseNightStartStop; dev = SunTempleBush (the
   only non-sci-fi scene of the four); test = the 3 test scenes. B4 replaces it with the final split.
+- Dec 1: replaced, see "B4 status (Dec 1)" in section 4 (dev = ScifiFacility).
 
 ### B5. Static signal check — `src/checks/static_signal.py` + `scripts/run_static_check.py`
 The method's premise: averaging jittered LR samples per HR pixel reproduces the reference.
@@ -311,7 +312,7 @@ gate before Stage 2. C wrote the code and tests; **B owns it from now on** (runs
 270p / 360p, extracts into `data/qrisp/`); `configs/local.example.yaml` (per-machine override).
 
 **B week-1 dates (met):** B1, B2, B5 on mock by Nov 30 · B3 and B7 on QRISP on Nov 29 · B6 on Nov 28.
-B4 waits for data.
+B4 done on Dec 1 (see section 4).
 
 ---
 
@@ -332,8 +333,8 @@ with the provisional split (`configs/qrisp.yaml`) and swap in the final split la
 | | A7. Benchmark on the 5070 (tables in a PR or the chat) | Dec 2 |
 | | A9. **Stage 1 trial run** on the provisional split: `python scripts/train.py --config configs/qrisp.yaml` (dataset `qrisp_cache`). Goal: trains on real data and beats bicubic on the dev scene. Send C the `log.jsonl` | Dec 2 |
 | | A10. **Final pretraining** on the 9 source scenes of B4 (settings from C after A9) | Dec 4 |
-| **B** | B4. Final dev scene + splits in `configs/default.yaml` (as soon as the 10 scenes exist) | Dec 2 |
-| | B8. Runner: add linear-RGB PSNR, mean over scenes, as an extra field (paper comparison only; see B3 decision) | Dec 2 |
+| **B** | B4. Final dev scene + splits in `configs/default.yaml` (as soon as the 10 scenes exist) — **done Dec 1, PR #12** (split in `configs/qrisp.yaml`) | Dec 2 |
+| | B8. Runner: add linear-RGB PSNR, mean over scenes, as an extra field (paper comparison only; see B3 decision) — **done Dec 1, PR #11** | Dec 2 |
 | | B9. Generalization gap: NSS vs bicubic on the dev scene and on the source val split, with A's checkpoint. Tiny gap → propose a re-split | Dec 5 |
 | | B10. QRISP figures (crops, side-by-side video) for bicubic vs pretrained NSS | Dec 5 |
 | | Report: Data and Evaluation sections | Dec 6 |
@@ -348,14 +349,39 @@ with the provisional split (`configs/qrisp.yaml`) and swap in the final split la
   (linear PSNR per scene and mean over scenes), and the printed table adds one line marked
   "paper comparison only". Main numbers and Gap Closed are unchanged (sRGB).
 - QRISP bicubic, `--config configs/qrisp.yaml`: test full **29.22 dB** (paper 29.51), test second
-  half 28.07, dev (SunTempleBush) 27.35 / 27.33. sRGB: dev 23.05 dB. JSONs in `results/qrisp/eval/`.
+  half 28.07. Dev, after B4 (ScifiFacility): linear 24.62 / 24.40, sRGB 23.79 / 23.56 dB (full /
+  second half); the earlier SunTempleBush dev numbers (sRGB 23.05) are superseded. JSONs in
+  `results/qrisp/eval/`.
 - Tests: `test_psnr_linear_ignores_metric_space`, `test_paper_comparison_is_linear_mean_over_scenes`.
 - Also: `configs/local.example.yaml` now holds only per-machine paths (it no longer overrides
   `splits`, so `configs/qrisp.yaml` applies); report draft for Data / Evaluation in
   `docs/report/data_evaluation.md`.
 
+**B4 status (Dec 1, branch `b/dev-split`): done**
+- Data: all 10 training scenes extracted on B's Mac (all frames and camera files checked).
+- `src/checks/scene_stats.py` + `scripts/run_scene_stats.py`: per scene, AlexNet (LPIPS) features
+  and a color histogram of the LR input, nearest-neighbour distance between scenes; training
+  scenes only. Contact sheet: `--grid` → `outputs/b4/scene_grid.png`.
+- **Dev = ScifiFacility**: most distinct by far (deep 0.184 vs 0.099 next, color 0.47 vs 0.25),
+  the only bright white interior, no sibling scene (the other scenes form families: ScifiBase ×3,
+  SunTemple ×3, FloodedGrounds ×2), mid-difficulty bicubic (23.8 dB), and most Stage 2 targets
+  in B7. Source = the other 9. Table and reasons: `results/qrisp/README.md` (B4).
+- The split lives in **`configs/qrisp.yaml`**, not in `default.yaml`, which keeps the mock split
+  so mock runs and tests still work. Test: `test_qrisp_final_split`.
+- For A: A10 (final pretraining) uses this split (all 10 training scenes needed on A's machine).
+  A9 (the trial) used the provisional split, where ScifiFacility was a source scene.
+
+**B status (Dec 1): everything that can run without a checkpoint is done**
+- Done: B1–B8. Merged: B1–B3, B5–B7 (PR #10). Waiting for C's review: B8 (PR #11), then B4
+  (PR #12, built on #11).
+- Data on B's Mac: all 13 QRISP scenes (10 training + 3 test), 540p + 1080p, ~120 GB.
+- Report Data / Evaluation: draft in `docs/report/data_evaluation.md`; the NSS / adapted / oracle
+  rows are TBD.
+- Blocked on A's pretrained checkpoint (A10): B9 (generalization gap), B10 (QRISP figures), and
+  the remaining report numbers.
+
 Run any script on QRISP with `--config configs/qrisp.yaml` (merged over `default.yaml`; a
-`configs/local.yaml` is still merged last, so remove its `splits` to use the provisional split).
+`configs/local.yaml` is still merged last, so remove its `splits` to use the final split).
 
 ## 5. Who owns which files
 

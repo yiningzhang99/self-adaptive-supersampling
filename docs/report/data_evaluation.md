@@ -21,9 +21,18 @@ test frames in total. Following the paper, we never train on the test scenes wit
 From the training scenes we hold out one **dev scene**. It is used to develop and tune the
 reference-free adaptation (Stage 2), so the test scenes are used only for the final scores. The
 other 9 scenes are the **source** scenes for supervised pretraining (Stage 1), with an 80/20 clip
-split for validation. *[Final split: B4, TBD once all 10 scenes are on disk. Provisional split
-with the 4 scenes downloaded so far: source = ScifiFacility, ScifiBaseStartStop,
-ScifiBaseNightStartStop; dev = SunTempleBush, the only non-sci-fi scene of the four.]*
+split for validation.
+
+The dev scene should be as unseen as a test scene, so we hold out the training scene that is most
+distinct from the other nine. Many QRISP scenes are variants of one level that share geometry and
+assets (ScifiBase, ScifiBaseStartStop, ScifiBaseNightStartStop; SunTemple, SunTempleBush,
+SunTempleLamps; FloodedGrounds, FloodedGroundsBridges). Holding out one of them would leave a
+near duplicate in the source set. We describe each scene by AlexNet features and a color
+histogram of its input frames, and measure the distance to its nearest other scene.
+**ScifiFacility**, the only bright, white interior, is the most distinct by a wide margin: its
+nearest-neighbour distance is 0.18 in features and 0.47 in color, while every other scene has
+one below 0.10 and 0.26. It is of medium difficulty (bicubic 23.8 dB, range 20.8–30.3 dB over the
+training scenes) and contains the longest camera motions, which give the most Stage 2 targets.
 
 **Conventions.** We convert every buffer once, in a single module, to a canonical format:
 - color: linear RGB in [0, 1];
@@ -40,7 +49,7 @@ The raw QRISP encodings were verified on the data, not taken from the paper:
 
 Three model-free checks confirm these conventions:
 1. **Warp check.** Warping the previous reference with the decoded MVs reproduces the current
-   frame far better than negated or zero MVs, on all 7 scenes.
+   frame far better than negated or zero MVs, on all 7 scenes checked.
 2. **Static check.** On frames where the camera is still, averaging the jittered LR samples per
    HR pixel beats the same average with either jitter axis flipped, in 69 of 69 stationary
    ranges (median +3.4 dB).

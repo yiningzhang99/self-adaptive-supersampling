@@ -6,11 +6,14 @@ dataset:
   name: qrisp                # qrisp_cache after `python scripts/build_cache.py` (much faster to train)
   window_len: 30             # training segments are already 30-frame clips
 
-# PROVISIONAL split (Nov 29): only 4 of the 10 training scenes are downloaded, so the checks can
-# run now. Dev = SunTempleBush, the only non-sci-fi scene of the four (ScifiBaseNightStartStop is
-# a night variant of ScifiBaseStartStop, too similar to measure a generalization gap).
-# B4 replaces this with the final split (9 source + 1 dev) once all 10 scenes are on disk.
+# FINAL split (B4, Dec 1). Dev = ScifiFacility, the training scene most distinct from the other 9
+# (python scripts/run_scene_stats.py; numbers in results/qrisp/README.md, B4): bright white
+# interior, the largest nearest-neighbour distance in both AlexNet features (0.184, next 0.099)
+# and color (0.47, next 0.25), and no sibling scene. The other scenes come in families sharing
+# geometry and assets (ScifiBase x3, SunTemple x3, FloodedGrounds x2), which must stay together
+# on one side of the split, plus CBApocalypse (close to FloodedGrounds).
 splits:
-  source_train: [ScifiFacility, ScifiBaseStartStop, ScifiBaseNightStartStop]
-  adapt_dev: [SunTempleBush]
+  source_train: [CBApocalypse, FloodedGrounds, FloodedGroundsBridges, ScifiBase,
+                 ScifiBaseNightStartStop, ScifiBaseStartStop, SunTemple, SunTempleBush, SunTempleLamps]
+  adapt_dev: [ScifiFacility]
   test: [AbandonedSchool, SeaPort, SpaceShipDemo]

@@ -1,7 +1,7 @@
 # Example per-machine override: copy to configs/local.yaml (git-ignored). It is merged LAST,
 # over default.yaml and over a --config file such as configs/qrisp.yaml, so put only
 # machine-specific things here (paths), not dataset or splits: the shared QRISP settings and the
-# provisional split live in configs/qrisp.yaml (python scripts/<script>.py --config configs/qrisp.yaml).
+# final split live in configs/qrisp.yaml (python scripts/<script>.py --config configs/qrisp.yaml).
 paths:
   qrisp_root: data/qrisp            # e.g. an external drive: /Volumes/SSD/qrisp
   # cache_root: data/cache/qrisp    # scripts/build_cache.py output (~20 MB per frame)
