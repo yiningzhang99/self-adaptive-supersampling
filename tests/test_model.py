@@ -71,3 +71,24 @@ def test_overfit_one_clip(tiny_root):
     with torch.no_grad():
         after = float(psnr(trainer.model(clip)[0][:, 1:], clip["hr"][:, 1:]))
     assert after > before + 3, (before, after)
+
+
+def test_validate_streaming_matches_unrolled(tiny_root):
+    """validate() streams frames through model.step; it must equal unrolling the whole clip."""
+    from src.eval.baselines import bicubic_upsample
+    src = MockSource(tiny_root)
+    ds = ClipDataset(src, make_windows(src, ["tiny"]), clip_len=5, crop_hr=None, random_crop=False)
+    ds.starts = ds.starts[::8]
+    loader = DataLoader(ds, batch_size=2)
+    section = {"lr": 1e-4, "amp": False, "warmup_frames": 1}
+    torch.manual_seed(0)
+    trainer = SupervisedTrainer(NSSModel(), None, loader, section, run_dir=tiny_root / "run_val", device="cpu")
+    got = trainer.validate()
+    ref_m, ref_b = [], []
+    with torch.no_grad():
+        for clip in loader:
+            out, _ = trainer.model(clip)
+            ref_m.append(psnr(out[:, 1:], clip["hr"][:, 1:], reduce=False).flatten())
+            ref_b.append(psnr(bicubic_upsample(clip["color"][:, 1:]), clip["hr"][:, 1:], reduce=False).flatten())
+    assert got["val_psnr"] == pytest.approx(float(torch.cat(ref_m).mean()), abs=1e-4)
+    assert got["val_psnr_bicubic"] == pytest.approx(float(torch.cat(ref_b).mean()), abs=1e-4)
