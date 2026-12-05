@@ -10,7 +10,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data.conventions import MOCK, to_canonical_color  # noqa: E402
 from src.eval import metrics  # noqa: E402
-from src.eval.metrics import lpips, psnr, ssim, to_metric_space  # noqa: E402
+from src.eval.metrics import lpips, psnr, psnr_linear, ssim, to_metric_space  # noqa: E402
 
 
 def _smooth_image(b=2, h=48, w=64, seed=0):
@@ -107,6 +107,18 @@ def test_psnr_matches_numpy_in_metric_space():
     a, b = to_metric_space(y).numpy(), to_metric_space(x).numpy()
     ref = 10 * np.log10(1 / ((a - b) ** 2).mean())
     assert abs(float(psnr(y, x)) - ref) < 1e-3
+
+
+def test_psnr_linear_ignores_metric_space():
+    x = _smooth_image(b=2)
+    y = _noisy(x, 0.05)
+    a, b = y.clamp(0, 1).numpy(), x.numpy()
+    ref = [10 * np.log10(1 / ((a[i] - b[i]) ** 2).mean()) for i in range(2)]
+    got = psnr_linear(y, x, reduce=False)
+    assert got.shape == (2,) and np.allclose(got.numpy(), ref, atol=1e-3)
+    assert float(psnr_linear(x, x)) == pytest.approx(100.0)
+    with pytest.raises(ValueError):
+        psnr_linear(x, x[..., :-1])
 
 
 def test_lpips_net_is_cached(lpips_available):

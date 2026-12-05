@@ -53,8 +53,10 @@ Put all parts of a scene (`<name>.z01`, `<name>.zip`, ...) in one folder, then
 
 ```bash
 bash scripts/extract_qrisp.sh ~/Downloads        # merges split archives, skips 270p/360p -> data/qrisp/
-cp configs/local.example.yaml configs/local.yaml # dataset: qrisp + the scenes you have (edit)
+python scripts/evaluate.py --config configs/qrisp.yaml ...   # QRISP settings + provisional split
 ```
+
+`configs/local.example.yaml` shows per-machine overrides (e.g. data on another drive).
 
 Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 4 training scenes, 540p +
 1080p only: 52 GB.

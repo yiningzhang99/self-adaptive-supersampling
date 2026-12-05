@@ -200,7 +200,7 @@ python scripts/evaluate.py --method bicubic --split test --frames full     # san
   Mock NSS (3000 steps, `best.pt` = step 1000): test second half 28.21 dB, dev 29.09 dB, source
   val 31.98 dB, so there is a generalization gap.
 - QRISP test, bicubic (sRGB): full **26.46 dB** / SSIM 0.807 / LPIPS 0.207; second half 25.88 dB.
-  Per scene (full): AbandonedSchool 25.23, SeaPort 23.44, SpaceShipDemo 29.19 dB.
+  Per scene (full): AbandonedSchool 25.23, SeaPort 23.45, SpaceShipDemo 29.19 dB.
 - ~3 dB below the paper's 29.51, **not a loader bug**: `scripts/run_bicubic_sweep.py` recomputes
   PSNR straight from the PNGs for all 1500 test frames under every input folder × interpolation
   space × metric space and reproduces 26.46 / 25.88 exactly. No sRGB setting reaches 29.51;
@@ -341,6 +341,18 @@ with the provisional split (`configs/qrisp.yaml`) and swap in the final split la
 | | First Stage 2 runs on the dev scene with A's checkpoint | Dec 5 |
 | | Oracle setup (`SupervisedTrainer` on the test adaptation halves) | Dec 5 |
 | | Report: Method section (incl. deviations from Mercier) | Dec 6 |
+
+**B8 status (Dec 1, branch `b/linear-psnr`): done**
+- `src/eval/metrics.py`: `psnr_linear` (linear RGB, independent of `METRIC_SPACE`).
+  `src/eval/runner.py`: every scored frame also gets `psnr_linear`; the result has a `paper` field
+  (linear PSNR per scene and mean over scenes), and the printed table adds one line marked
+  "paper comparison only". Main numbers and Gap Closed are unchanged (sRGB).
+- QRISP bicubic, `--config configs/qrisp.yaml`: test full **29.22 dB** (paper 29.51), test second
+  half 28.07, dev (SunTempleBush) 27.35 / 27.33. sRGB: dev 23.05 dB. JSONs in `results/qrisp/eval/`.
+- Tests: `test_psnr_linear_ignores_metric_space`, `test_paper_comparison_is_linear_mean_over_scenes`.
+- Also: `configs/local.example.yaml` now holds only per-machine paths (it no longer overrides
+  `splits`, so `configs/qrisp.yaml` applies); report draft for Data / Evaluation in
+  `docs/report/data_evaluation.md`.
 
 Run any script on QRISP with `--config configs/qrisp.yaml` (merged over `default.yaml`; a
 `configs/local.yaml` is still merged last, so remove its `splits` to use the provisional split).
