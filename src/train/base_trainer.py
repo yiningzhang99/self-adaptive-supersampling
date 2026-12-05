@@ -7,8 +7,9 @@
 
 Subclasses:
     SupervisedTrainer (src/train/stage1.py)  [Mercier]  L1 vs HR reference
-    SelfAdaptTrainer  (src/adapt/adapt.py)   [Ours]     future-sample L2 + anchor (Week 2)
-The reference-fine-tuned oracle reuses SupervisedTrainer on the test adaptation halves.
+    SelfAdaptTrainer  (src/adapt/adapt.py)   [Ours]     future-sample L2 + anchor, no HR
+    OracleTrainer     (src/adapt/adapt.py)              Stage 1's L1 vs HR of the adaptation halves,
+                                                        otherwise identical to SelfAdaptTrainer (upper bound)
 
 HR references are only touched by compute_loss (Stage 1 / oracle) and by validate();
 for Stage 2 on test scenes, validation must not use test HR (CLAUDE.md hard rule 2).

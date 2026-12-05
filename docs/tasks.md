@@ -329,18 +329,18 @@ with the provisional split (`configs/qrisp.yaml`) and swap in the final split la
 
 | Who | Task | Due |
 |---|---|---|
-| **A** | A8. Download the 6 missing training scenes (FloodedGrounds, FloodedGroundsBridges, SciFiBase, SunTemple, SunTempleLamps, CB-Apocalypse); add them to the cache | Dec 2 |
-| | A7. Benchmark on the 5070 (tables in a PR or the chat) | Dec 2 |
-| | A9. **Stage 1 trial run** on the provisional split: `python scripts/train.py --config configs/qrisp.yaml` (dataset `qrisp_cache`). Goal: trains on real data and beats bicubic on the dev scene. Send C the `log.jsonl` | Dec 2 |
-| | A10. **Final pretraining** on the 9 source scenes of B4 (settings from C after A9) | Dec 4 |
+| **A** | A8. Download the 6 missing training scenes (FloodedGrounds, FloodedGroundsBridges, SciFiBase, SunTemple, SunTempleLamps, CB-Apocalypse); add them to the cache — **done** | Dec 2 |
+| | A7. Benchmark on the 5070 (tables in a PR or the chat) — reported in A's PR | Dec 2 |
+| | A9. **Stage 1 trial run** on the provisional split: `python scripts/train.py --config configs/qrisp.yaml` (dataset `qrisp_cache`). Goal: trains on real data and beats bicubic on the dev scene. Send C the `log.jsonl` — **done**, see A9 status below | Dec 2 |
+| | A10. **Final pretraining** on the 9 source scenes of B4 (settings from C after A9): `python scripts/train.py --config configs/qrisp.yaml --max-steps 60000 --run-name a10_final`, then share `best.pt` + `log.jsonl` with B and C | Dec 4 |
 | **B** | B4. Final dev scene + splits in `configs/default.yaml` (as soon as the 10 scenes exist) — **done Dec 1, PR #12** (split in `configs/qrisp.yaml`) | Dec 2 |
 | | B8. Runner: add linear-RGB PSNR, mean over scenes, as an extra field (paper comparison only; see B3 decision) — **done Dec 1, PR #11** | Dec 2 |
 | | B9. Generalization gap: NSS vs bicubic on the dev scene and on the source val split, with A's checkpoint. Tiny gap → propose a re-split | Dec 5 |
 | | B10. QRISP figures (crops, side-by-side video) for bicubic vs pretrained NSS | Dec 5 |
 | | Report: Data and Evaluation sections | Dec 6 |
-| **C** | `SelfAdaptTrainer` (`src/adapt/`): future-sample L2 + anchor, running on mock with Gap Closed | Dec 2 |
+| **C** | `SelfAdaptTrainer` (`src/adapt/`): future-sample L2 + anchor, running on mock with Gap Closed — **done Dec 4** (mock dev: 74% Gap Closed) | Dec 2 |
 | | First Stage 2 runs on the dev scene with A's checkpoint | Dec 5 |
-| | Oracle setup (`SupervisedTrainer` on the test adaptation halves) | Dec 5 |
+| | Oracle setup (`OracleTrainer`, `scripts/adapt.py --oracle`) — **done Dec 4** | Dec 5 |
 | | Report: Method section (incl. deviations from Mercier) | Dec 6 |
 
 **B8 status (Dec 1, branch `b/linear-psnr`): done**
@@ -379,6 +379,23 @@ with the provisional split (`configs/qrisp.yaml`) and swap in the final split la
   rows are TBD.
 - Blocked on A's pretrained checkpoint (A10): B9 (generalization gap), B10 (QRISP figures), and
   the remaining report numbers.
+
+**A status (Dec 4)**
+- A8 done: all 10 training scenes downloaded and cached.
+- A9 done (provisional split, 20k steps, dev = SunTempleBush): source val NSS 28.29 vs bicubic
+  25.48 dB (+2.8); dev second half NSS 25.15 / SSIM 0.749 / LPIPS 0.221 vs bicubic 23.05 / 0.697 /
+  0.284 (+2.1 dB). Val PSNR still rising at 20k steps. Superseded by A10 (ScifiFacility was a
+  source scene in A9).
+- Validation out-of-memory fix: `BaseTrainer.validate` streams frames (branch `a/val-memory`).
+
+**C status (Dec 4): Stage 2 code done** (`src/adapt/`, `scripts/adapt.py`, `tests/test_adapt.py`)
+- `SelfAdaptTrainer`: future-sample L2 (k = t+1, t+2, V_{k->t} with `reject_edges`) + anchor;
+  adaptation frames = first half of every segment (`scored_range`); HR is never loaded.
+  `OracleTrainer`: same data, crops, steps, lr, freezing and anchor, Stage 1's L1 vs HR.
+  One model per scene, only `last.pt`; scores come from `scripts/evaluate.py`.
+- Mock dev (mock_scene_2, second half), 500 steps, lr 1e-5: pretrained 29.09 dB, **adapted 30.82**,
+  oracle 31.43 → **Gap Closed 74%**; LPIPS 0.074 → 0.054 (oracle 0.047).
+- Next: first runs on ScifiFacility as soon as A10's checkpoint is shared.
 
 Run any script on QRISP with `--config configs/qrisp.yaml` (merged over `default.yaml`; a
 `configs/local.yaml` is still merged last, so remove its `splits` to use the final split).

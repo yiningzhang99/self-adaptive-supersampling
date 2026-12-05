@@ -43,7 +43,17 @@ adapt:                       # Stage 2 (reference-free). Tune on adapt_dev ONLY.
   lr: 1.0e-5
   steps: 500
   anchor_lambda: 1.0e-3
-  freeze_prefix: []          # module name prefixes to freeze
+  freeze_prefix: []          # parameter name prefixes to freeze, e.g. [recon.head, recon.body.0]
+  rel_threshold: 0.05        # depth test of V_{k->t} (trace_to_past)
+  reject_edges: true         # also drop samples near depth edges (B7: +0.3-4.6 dB signal on QRISP)
+  clip_len: 8                # frame 0 warm-up, last 2 frames only targets -> 5 supervised outputs
+  crop_hr: 128
+  batch_size: 4
+  warmup_frames: 1
+  amp: true
+  log_every: 50
+  num_workers: 0
+  seed: 0
 
 # NSS model (src/models/nss.py). Switches marked [Ours] are our deviations from Mercier et al.;
 # turning them off gives the closer-to-Mercier ablation. See the flowchart in src/models/nss.py.
