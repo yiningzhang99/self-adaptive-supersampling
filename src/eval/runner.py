@@ -29,8 +29,12 @@ from ..data.sources import FrameSource
 from ..models.nss import NSSModel, NSSState
 from .baselines import bicubic_upsample
 from .metrics import METRIC_SPACE, lpips, psnr, psnr_linear, ssim
+from .temporal import TEMPORAL, TEMPORAL_METRICS, TemporalTracker
 
 METRICS = {"psnr": psnr, "ssim": ssim, "lpips": lpips}
+# Optional (B13): metrics=(..., "temporal") adds the temporal stability metrics TEMPORAL_METRICS
+# (tdiff, twarp, twarp_ref; src/eval/temporal.py) on consecutive scored frames.
+METRIC_CHOICES = tuple(METRICS) + (TEMPORAL,)
 # Extra field, always computed (cheap): linear-RGB PSNR averaged over scenes, the way the paper's
 # table was most likely computed (B3 / B8). For paper comparison only; the main table and Gap
 # Closed use METRICS (sRGB).
@@ -151,12 +155,12 @@ def scored_range(start: int, end: int, frames: str, adapt_fraction: float) -> tu
 
 
 def run_segment(method: Method, source: FrameSource, scene: str, start: int, end: int,
-                score_from: int, device: str = "cpu"):
+                score_from: int, device: str = "cpu", with_frame: bool = False):
     """Stream one segment through a method.
 
     Yields (idx, out (1,3,H,W), hr (1,3,H,W) or None) for every frame the method is run on:
     all frames from `start` for recurrent methods, frames >= score_from otherwise. `hr` is
-    loaded only for idx >= score_from.
+    loaded only for idx >= score_from. with_frame: also yield the input frame dict (4-tuple).
     """
     method.reset(scene)
     for idx in range(start if method.recurrent else score_from, end):
@@ -164,7 +168,8 @@ def run_segment(method: Method, source: FrameSource, scene: str, start: int, end
         f = source.load_frame(scene, idx, with_hr=scored)
         frame = {k: f[k].unsqueeze(0).to(device) for k in INPUT_KEYS}
         out = method.step(frame)
-        yield idx, out, (f["hr"].unsqueeze(0).to(device) if scored else None)
+        hr = f["hr"].unsqueeze(0).to(device) if scored else None
+        yield (idx, out, hr, frame) if with_frame else (idx, out, hr)
 
 
 # ----------------------------------------------------------------------------- evaluation
@@ -181,7 +186,8 @@ def evaluate(method: Method, source: FrameSource, scenes: list[str], frames: str
     Args:
         method: any Method. source: FrameSource. scenes: scene names (e.g. cfg['splits']['test']).
         frames: 'second_half' | 'full'. adapt_fraction: cfg['splits']['test_adapt_fraction'].
-        metrics: subset of METRICS. device: where frames go (default cuda / cpu).
+        metrics: subset of METRIC_CHOICES; 'temporal' adds TEMPORAL_METRICS (B13).
+        device: where frames go (default cuda / cpu).
     Returns:
         dict(method, frames, metric_space, metrics,
              scenes = {scene: {metric: mean over its scored frames, n_frames}},
@@ -192,20 +198,28 @@ def evaluate(method: Method, source: FrameSource, scenes: list[str], frames: str
         `paper` is linear-RGB PSNR, mean over scenes: only for comparing with the paper's table.
     """
     device = device or default_device()
-    unknown = set(metrics) - set(METRICS)
+    unknown = set(metrics) - set(METRIC_CHOICES)
     if unknown:
         raise ValueError(f"unknown metrics {unknown}")
+    spatial = [m for m in metrics if m in METRICS]
+    tracker = TemporalTracker(scale=0) if TEMPORAL in metrics else None
+    metrics = spatial + (list(TEMPORAL_METRICS) if tracker else [])
     per_frame = []
     t0 = time.time()
     for scene in scenes:
         for seg, (s, e) in enumerate(source.segments(scene)):
             first, _ = scored_range(s, e, frames, adapt_fraction)
-            for idx, out, hr in run_segment(method, source, scene, s, e, first, device):
+            if tracker:
+                tracker.reset()
+            for idx, out, hr, frame in run_segment(method, source, scene, s, e, first, device, with_frame=True):
                 if hr is None:
                     continue
                 row = {"scene": scene, "segment": seg, "frame": idx, "local": idx - s}
-                row.update({m: float(METRICS[m](out, hr)) for m in metrics})
+                row.update({m: float(METRICS[m](out, hr)) for m in spatial})
                 row[PAPER_METRIC] = float(psnr_linear(out, hr))
+                if tracker:
+                    tracker.scale = out.shape[-1] // frame["color"].shape[-1]
+                    row.update(tracker.update(idx, out, hr, frame))
                 per_frame.append(row)
             if verbose:
                 rows = [r for r in per_frame if r["scene"] == scene and r["segment"] == seg]
@@ -245,12 +259,13 @@ def paper_comparison(per_frame: list[dict], scenes: list[str]) -> dict:
 def format_table(result: dict) -> str:
     """Per-scene + mean table of a result from `evaluate`."""
     ms = result["metrics"]
+    f = lambda x: f"{x:>9.4f}" if math.isnan(x) or abs(x) >= 0.01 else f"{x:>9.2e}"  # noqa: E731
     lines = [f"{'scene':<26}{'frames':>7}" + "".join(f"{m:>9}" for m in ms)]
     for scene, v in result["scenes"].items():
-        lines.append(f"{scene:<26}{v['n_frames']:>7}" + "".join(f"{v[m]:>9.4f}" for m in ms))
+        lines.append(f"{scene:<26}{v['n_frames']:>7}" + "".join(f(v[m]) for m in ms))
     n = sum(v["n_frames"] for v in result["scenes"].values())
-    lines.append(f"{'mean (over scenes)':<26}{n:>7}" + "".join(f"{result['mean'][m]:>9.4f}" for m in ms))
-    lines.append(f"{'mean (over frames)':<26}{n:>7}" + "".join(f"{result['mean_frames'][m]:>9.4f}" for m in ms))
+    lines.append(f"{'mean (over scenes)':<26}{n:>7}" + "".join(f(result['mean'][m]) for m in ms))
+    lines.append(f"{'mean (over frames)':<26}{n:>7}" + "".join(f(result['mean_frames'][m]) for m in ms))
     if "paper" in result:
         lines.append(f"paper comparison only: linear-RGB PSNR, mean over scenes = "
                      f"{result['paper'][PAPER_METRIC]:.4f}")

@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.config import load_config  # noqa: E402
 from src.data.sources import make_source  # noqa: E402
-from src.eval.runner import FRAME_SETS, METRICS, evaluate, format_table, make_method, save_result  # noqa: E402
+from src.eval.runner import FRAME_SETS, METRIC_CHOICES, METRICS, evaluate, format_table, make_method, save_result  # noqa: E402
 
 
 def default_name(args) -> str:
@@ -36,7 +36,8 @@ def main():
     ap.add_argument("--checkpoint", default=None)
     ap.add_argument("--split", default="test", help="key of cfg['splits']: source_train | adapt_dev | test")
     ap.add_argument("--frames", default="second_half", choices=FRAME_SETS)
-    ap.add_argument("--metrics", nargs="+", default=list(METRICS), choices=list(METRICS))
+    ap.add_argument("--metrics", nargs="+", default=list(METRICS), choices=list(METRIC_CHOICES),
+                    help="add 'temporal' for the temporal stability metrics (B13)")
     ap.add_argument("--device", default=None, help="default: cuda if available, else cpu")
     ap.add_argument("--name", default=None, help="output name (default: method_split_frames)")
     args = ap.parse_args()
