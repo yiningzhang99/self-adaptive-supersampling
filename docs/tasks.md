@@ -1,6 +1,7 @@
-# Week 1–2 tasks for A (data) and B (evaluation)
+# Team tasks (A: data / baseline, B: evaluation, C: model / Stage 2)
 
-> **Week 2 plan: §4.** Week-1 task specs (§2, §3) are kept for reference, with status notes.
+> **Current plan: §5 (Week 3 and delivery).** Week 2 (§4) and the week-1 task specs (§2, §3) are
+> kept for reference, with status notes.
 
 Owner of this plan: C (project lead). Deadline for the whole project: **Dec 16**. All
 experiments must finish by **Dec 13**, so the dates below are tight on purpose.
@@ -316,7 +317,7 @@ B4 done on Dec 1 (see section 4).
 
 ---
 
-## 4. Week 2 (Nov 30 – Dec 6)
+## 4. Week 2 (Nov 30 – Dec 6) — closed; open items carried into §5
 
 **Week 1 outcome.** A1–A6 merged (PRs #1–#5): QRISP loads in the canonical format, the warp
 check passes on all 7 scenes, the crop cache works. B1–B3, B5–B7 merged (PR #10). Static and
@@ -400,10 +401,68 @@ with the provisional split (`configs/qrisp.yaml`) and swap in the final split la
 Run any script on QRISP with `--config configs/qrisp.yaml` (merged over `default.yaml`; a
 `configs/local.yaml` is still merged last, so remove its `splits` to use the final split).
 
-## 5. Who owns which files
+## 5. Week 3 (Dec 7 – 13) and delivery (Dec 14 – 16)
+
+Planned per week, with **three fixed hand-offs**. Outside them nobody waits for anybody: every
+task below needs only your own machine, the data you already have, and the hand-offs listed
+before it. All checkpoints go to the team's shared folder (link in the group chat), never git.
+
+| Hand-off | What | From → to | Date |
+|---|---|---|---|
+| **H1** | A10 pretrained model: `best.pt` + `config.yaml` + `log.jsonl` | A → B, C | **Dec 6** |
+| **H2** | Final Stage 2 settings in the `adapt:` section of `configs/qrisp.yaml` (frozen, never edited afterwards) | C → all | **Dec 9** |
+| **H3** | Self-adapted (C) and oracle (A) checkpoints of the 3 test scenes + dev | A, C → B | **Dec 11** |
+
+Fallbacks. H1 late: C tunes on SunTempleBush with the A9 checkpoint (held out in A9) and only
+re-checks the final settings on ScifiFacility; H2 stays Dec 9. Behind schedule overall: cut in
+the order of CLAUDE.md (ablations and viewer, then t+2, then a single test scene). Nothing is
+cut yet.
+
+### A — pretrained baseline, oracle, reproducibility
+| Task | Needs | Due |
+|---|---|---|
+| A10. Final pretraining (§4) → **H1** | – | Dec 6 |
+| A11. **Clean-environment check of README** (hard rule 7: code that does not run gets zero): new conda env, follow README literally from install to `pytest`, mock training, evaluation, adaptation; fix every gap in README / `requirements.txt` (incl. the RTX 5070 CUDA 12.8 install) | – | Dec 9 |
+| A12. Packaging script for the submission zip (code, configs, docs, `results/` JSON/CSV; no data, checkpoints, `runs/`, `outputs/`, CLAUDE.md); test that the zip passes A11 | – | Dec 11 |
+| A13. (Optional ablation, Stage 1) pretrain the closer-to-Mercier variants on the 9 source scenes, same settings as A10: (a) `use_depth_mask: false`, (b) `jitter_mode: none, jitter_channels: false`. B scores them on dev (B9 commands) | – | Dec 10 |
+| A14. **Oracle runs** with the frozen settings: `python scripts/adapt.py --config configs/qrisp.yaml --checkpoint <H1 best.pt> --oracle --split adapt_dev`, then the same with `--split test` → **H3** | H1, H2 | Dec 11 |
+| A15. (Optional ablation, Stage 2) on dev with the frozen settings, one change at a time (in `configs/local.yaml`): `reject_edges: false`; `future_offsets: [1]`; another freezing choice (C names it in H2). Score with `scripts/evaluate.py`, table to C | H1, H2 | Dec 13 |
+| Report: Related Work; appendix "data processing and reproduction" (QRISP conventions, cache, how to rerun) | – | Dec 13 |
+
+### B — evaluation, results, figures
+| Task | Needs | Due |
+|---|---|---|
+| B9. Generalization gap (§4): NSS vs bicubic on dev and on the source val split | H1 | Dec 7 |
+| B11. Test baselines: bicubic and pretrained NSS on the 3 test scenes, second halves (+ full for bicubic, already done) | H1 | Dec 8 |
+| B12. **Results table script**: read the evaluation JSONs → final table per scene + mean: PSNR / SSIM / LPIPS for bicubic, pretrained, adapted, oracle; Gap Closed per scene (raw dB too when the oracle gain < 0.1 dB); the linear-PSNR paper row. Build and test it now on mock JSONs | – | Dec 9 |
+| B13. **Temporal stability metric** (success criterion: no new temporal artifacts), e.g. warping error between consecutive outputs vs the same quantity for HR, on valid pixels; add to the runner as an optional metric. Build and test on mock now | – | Dec 10 |
+| B10. Figures and videos: bicubic / pretrained now (after H1); adapted / oracle after H3. Zoomed crops, side-by-side video per test scene, per-frame PSNR plot | H1, H3 | Dec 13 |
+| B14. Failure-case figures (occlusion, lighting, alpha / valid masks) and (optional) the viewer | H3 | Dec 13 |
+| B15. Score everything after H3 (adapted, oracle, A13 / A15 ablations) and fill the results table | H3 | Dec 12 |
+| Report: Data, Evaluation, Results tables and figures | – | Dec 13 |
+
+### C — Stage 2
+| Task | Needs | Due |
+|---|---|---|
+| C1. Download ScifiFacility + the 3 test scenes (own Qualcomm account), cache ScifiFacility | – | Dec 6 |
+| C2. (Preview) A9 checkpoint on SunTempleBush: pretrained / adapted / oracle | A9 `best.pt` | Dec 6 |
+| C3. **Dev tuning** on ScifiFacility only: lr, steps, λ, freezing, `reject_edges`; table of Gap Closed per setting | H1 | Dec 9 |
+| C4. Freeze the settings in the `adapt:` section of `configs/qrisp.yaml` → **H2** | C3 | Dec 9 |
+| C5. Self-adaptation on the 3 test scenes + dev with the frozen settings → **H3** | H2 | Dec 11 |
+| C6. Analysis: loss vs PSNR over steps on dev, valid fraction per scene, where adaptation helps / hurts (with B14) | H3 | Dec 13 |
+| Report: Intro, Method (incl. deviations from Mercier), Results / Discussion text for Stage 2 | – | Dec 13 |
+
+### Delivery (Dec 14 – 16) — no new experiments
+| A | B | C |
+|---|---|---|
+| Final clean-environment run of the final code; build the zip (A12) | Check every number in the report against its JSON; final figures | Merge the report sections, proofread, PDF; submit code zip + PDF by **Dec 16** |
+
+## 6. Who owns which files
 
 | Path | Owner | Others |
 |---|---|---|
 | `src/data/conventions.py` (QRISP part), `src/data/sources.py` (QrispSource), `src/data/cache.py`, `src/checks/warp_check.py`, `docs/data_conventions.md` | A | read only |
-| `src/eval/`, `src/checks/static_signal.py`, `src/checks/dynamic_signal.py`, `scripts/run_dynamic_check.py`, `src/viz/`, `configs/default.yaml` (splits) | B | read only |
+| `src/eval/`, `src/checks/static_signal.py`, `src/checks/dynamic_signal.py`, `scripts/run_dynamic_check.py`, `src/viz/`, `configs/qrisp.yaml` (splits), results-table script | B | read only |
 | `src/geometry/`, `src/models/`, `src/train/`, `src/adapt/`, `src/data/dataset.py`, `src/data/mock.py` | C | ask C before changing |
+| `configs/qrisp.yaml` `adapt:` section (frozen at H2) | C | read only |
+| packaging script, README install section | A | tell A |
