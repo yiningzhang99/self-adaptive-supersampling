@@ -441,6 +441,25 @@ cut yet.
 | B15. Score everything after H3 (adapted, oracle, A13 / A15 ablations) and fill the results table | H3 | Dec 12 |
 | Report: Data, Evaluation, Results tables and figures | – | Dec 13 |
 
+**B12 + B13 status (Dec 5, branch `b/results-table`): done**
+- B12: `src/eval/results_table.py` + `scripts/results_table.py --bicubic A.json --pretrained B.json
+  --adapted C.json --oracle D.json --out results/qrisp/table_test`. Checks that all JSONs score the
+  same scenes / frames; writes .md / .csv / .json: per scene + mean over scenes, every metric,
+  Gap Closed on sRGB PSNR with the raw adapted / oracle gains in dB ("n/a" when the oracle gain is
+  < 0.1 dB), and the linear-PSNR paper row. Missing methods show "TBD", so the table can be built
+  as H1 / H3 results arrive.
+- B13: `src/eval/temporal.py`, optional metric: `scripts/evaluate.py --metrics psnr ssim lpips
+  temporal`. On consecutive scored frames, warp the previous output and reference with the MVs,
+  keep depth-consistent pixels; `tdiff` = mean squared difference between the output's and the
+  reference's frame-to-frame change (main number; 0 = changes exactly like the reference),
+  `twarp` / `twarp_ref` = warping error of output / reference. Uses HR of scored frames only.
+- Mock (all four methods, `results/mock/table_*.md`): dev 25.97 / 29.09 / 30.46 / 30.74 dB, Gap
+  Closed 83%; test 25.36 / 28.21 / 30.12 / 31.06 dB, 67%. tdiff: adapted < pretrained on both
+  (test 3.4e-4 vs 4.5e-4): no new temporal artifacts on mock.
+- Tests: `tests/test_results_table.py` (6), `tests/test_temporal.py` (6); pytest 127 passed.
+- For B11 / B15: score every method with `--metrics psnr ssim lpips temporal` so the table carries
+  the temporal columns.
+
 ### C — Stage 2
 | Task | Needs | Due |
 |---|---|---|

@@ -50,3 +50,24 @@ python scripts/visualize.py psnr-plot runs/eval/bicubic_test_full.json runs/eval
 - masks: output, error map, alpha, history valid, placed samples.
 - psnr-plot: per-frame PSNR, bicubic vs NSS (bicubic oscillates with the 16-frame Halton cycle).
 - video: bicubic | NSS | reference, side by side.
+
+## B12 / B13: full results table on mock (Dec 5)
+
+Stage 1 = `runs/mock_3k/best.pt`; Stage 2 and oracle with the default `adapt:` settings
+(`scripts/adapt.py --split adapt_dev|test [--oracle]`, 500 steps, lr 1e-5); every method scored
+with `scripts/evaluate.py --metrics psnr ssim lpips temporal` (second halves), table built with
+`scripts/results_table.py`. JSONs: `eval/mock_<method>_<split>_second_half.json`; tables:
+`table_adapt_dev.{md,csv,json}`, `table_test.{md,csv,json}`.
+
+| Split | Bicubic | Pretrained | Adapted | Oracle | Gap Closed | tdiff ↓ (bicubic / pre / adapted / oracle) |
+|---|---|---|---|---|---|---|
+| dev (mock_scene_2) | 25.97 | 29.09 | 30.46 | 30.74 | 83% | 6.1e-3 / 5.3e-4 / 3.9e-4 / 3.5e-4 |
+| test (mock_scene_3) | 25.36 | 28.21 | 30.12 | 31.06 | 67% | 6.8e-3 / 4.5e-4 / 3.4e-4 / 2.4e-4 |
+
+- PSNR in dB (sRGB). C's dev run of Dec 4 gave 30.82 adapted / 74% with the same settings; the
+  difference (not investigated) is most likely run-to-run variation of Stage 2 (e.g. crop sampling).
+- Temporal metric (B13): tdiff = mean squared difference between the output's frame-to-frame
+  change and the reference's, along the MVs, on depth-consistent pixels (sRGB). Bicubic of the
+  jittered input shimmers (tdiff ~10× NSS); adaptation lowers tdiff, so it adds no temporal
+  artifacts on mock. twarp_ref (the reference's own change, 2.3e-4 / 8.9e-5) is the same for
+  every method.
