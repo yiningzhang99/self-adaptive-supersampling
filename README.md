@@ -77,6 +77,7 @@ Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 10 training 
 | Figures / videos | `python scripts/visualize.py crops\|video\|masks\|psnr-plot ...` (see the script docstring) | runs on mock |
 | Stage 2 adaptation (one model per scene, no HR) | `python scripts/adapt.py --checkpoint runs/X/best.pt --split adapt_dev\|test [--run-name NAME]`, then `evaluate.py --method nss --checkpoint "runs/adapt/NAME/{scene}/last.pt"` | runs on mock |
 | Oracle (reference fine-tuning, upper bound) | same as Stage 2 plus `--oracle` | runs on mock |
+| Stage 2 sweep on the dev scene | `python scripts/tune_adapt.py --checkpoint runs/X/best.pt --set lr 1e-5 1e-4 --set steps 200 500 [--oracle]` → `runs/tune/NAME/summary.csv` | runs on mock |
 
 ## 4. Repository layout
 

@@ -446,7 +446,7 @@ cut yet.
 |---|---|---|
 | C1. Download ScifiFacility + the 3 test scenes (own Qualcomm account), cache ScifiFacility | – | Dec 6 |
 | C2. (Preview) A9 checkpoint on SunTempleBush: pretrained / adapted / oracle | A9 `best.pt` | Dec 6 |
-| C3. **Dev tuning** on ScifiFacility only: lr, steps, λ, freezing, `reject_edges`; table of Gap Closed per setting | H1 | Dec 9 |
+| C3. **Dev tuning** on ScifiFacility only: lr, steps, λ, freezing, `reject_edges` with `scripts/tune_adapt.py` (ready); choose by adapted dev PSNR / LPIPS, report Gap Closed | H1 | Dec 9 |
 | C4. Freeze the settings in the `adapt:` section of `configs/qrisp.yaml` → **H2** | C3 | Dec 9 |
 | C5. Self-adaptation on the 3 test scenes + dev with the frozen settings → **H3** | H2 | Dec 11 |
 | C6. Analysis: loss vs PSNR over steps on dev, valid fraction per scene, where adaptation helps / hurts (with B14) | H3 | Dec 13 |

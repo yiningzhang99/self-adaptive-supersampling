@@ -128,3 +128,29 @@ def test_oracle_uses_hr_with_same_settings(tiny_root, tmp_path):
     assert isinstance(oracle, OracleTrainer) and "hr" in next(iter(oracle.train_loader))
     assert oracle.frozen == selfa.frozen and oracle.cfg == selfa.cfg
     assert oracle.optimizer.param_groups[0]["lr"] == selfa.optimizer.param_groups[0]["lr"]
+
+
+# --------------------------------------------------------------------------- sweep (src/adapt/tune.py)
+def test_grid_tags_and_gap_closed():
+    from src.adapt.tune import gap_closed, grid_combinations, setting_tag
+    combos = grid_combinations({"lr": [1e-5, 3e-5], "freeze_prefix": [[], ["recon.head"]]})
+    assert len(combos) == 4 and combos[1] == {"lr": 1e-5, "freeze_prefix": ["recon.head"]}
+    assert setting_tag(combos[0]) == "lr=1e-05_freeze_prefix=none"
+    assert setting_tag(combos[1]) == "lr=1e-05_freeze_prefix=recon.head"
+    assert gap_closed(30.0, 29.0, 31.0) == pytest.approx(0.5)
+    assert gap_closed(29.5, 29.0, 29.05) is None                     # oracle gain < 0.1 dB
+
+
+def test_tune_runs_on_dev_only(tiny_root, tmp_path):
+    """Two settings with the oracle: one row each, deltas vs pretrained, files written."""
+    from src.adapt.tune import tune
+    cfg = _cfg(tiny_root, steps=2)
+    cfg["splits"]["adapt_dev"], cfg["splits"]["test"] = ["tiny"], ["must_not_be_used"]
+    rows = tune(cfg, _pretrained(tmp_path), {"lr": [1e-5, 1e-4]}, tmp_path / "sweep", oracle=True,
+                metrics=("psnr",), device="cpu")
+    assert [r["lr"] for r in rows] == ["1e-05", "0.0001"]
+    assert all(set(r) >= {"psnr", "d_psnr", "oracle_psnr", "gap_closed"} for r in rows)
+    assert (tmp_path / "sweep" / "summary.csv").exists()
+    assert (tmp_path / "sweep" / "lr=0.0001_oracle" / "tiny" / "last.pt").exists()
+    with pytest.raises(KeyError):
+        tune(cfg, _pretrained(tmp_path), {"no_such_key": [1]}, tmp_path / "x", device="cpu")
