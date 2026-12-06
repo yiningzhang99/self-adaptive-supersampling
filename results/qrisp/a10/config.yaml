@@ -1,0 +1,69 @@
+paths:
+  data_root: data
+  qrisp_root: data/qrisp
+  mock_root: data/mock
+  checkpoint_dir: checkpoints
+  run_dir: runs
+dataset:
+  name: qrisp_cache
+  scale: 2
+  window_len: 30
+splits:
+  source_train:
+  - CBApocalypse
+  - FloodedGrounds
+  - FloodedGroundsBridges
+  - ScifiBase
+  - ScifiBaseNightStartStop
+  - ScifiBaseStartStop
+  - SunTemple
+  - SunTempleBush
+  - SunTempleLamps
+  source_val_fraction: 0.2
+  adapt_dev:
+  - ScifiFacility
+  test:
+  - AbandonedSchool
+  - SeaPort
+  - SpaceShipDemo
+  test_adapt_fraction: 0.5
+train:
+  loss: l1
+  lr: 0.0001
+  batch_size: 4
+  clip_len: 6
+  crop_hr: 128
+  amp: true
+  max_steps: 200000
+  log_every: 50
+  val_every: 2500
+  warmup_frames: 1
+  num_workers: 4
+  seed: 0
+adapt:
+  loss: l2
+  future_offsets:
+  - 1
+  - 2
+  lr: 1.0e-05
+  steps: 500
+  anchor_lambda: 0.001
+  freeze_prefix: []
+  rel_threshold: 0.05
+  reject_edges: true
+  clip_len: 8
+  crop_hr: 128
+  batch_size: 4
+  warmup_frames: 1
+  amp: true
+  log_every: 50
+  num_workers: 0
+  seed: 0
+model:
+  base_channels: 32
+  num_blocks: 3
+  recurrent_channels: 1
+  jitter_mode: placement
+  jitter_channels: true
+  use_depth_mask: true
+  depth_rel_threshold: 0.05

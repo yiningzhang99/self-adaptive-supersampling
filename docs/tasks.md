@@ -16,6 +16,7 @@ coordinates, shapes). Run `python scripts/make_mock_data.py` and `pytest -q` onc
 1. **Work on a branch, merge through a pull request.** Branch names: `a/<task>`, `b/<task>`.
    `pytest -q` must pass before you open the PR. C reviews and merges. Do not push to `main`.
 2. **Data and checkpoints never go into git** (`data/`, `runs/`, `*.pt`, `*.npy`, `*.exr` are ignored).
+   One exception, agreed by the team on Dec 7: the H1 checkpoint `results/qrisp/a10/best.pt` (0.5 MB).
    Do not commit QRISP files or anything derived from them. Small numeric results (JSON / CSV)
    may go into git; images and videos go to `outputs/` (git-ignored).
 3. **Conventions only in `src/data/conventions.py`.** Never hardcode MV signs/units, depth encoding,
@@ -405,11 +406,12 @@ Run any script on QRISP with `--config configs/qrisp.yaml` (merged over `default
 
 Planned per week, with **three fixed hand-offs**. Outside them nobody waits for anybody: every
 task below needs only your own machine, the data you already have, and the hand-offs listed
-before it. All checkpoints go to the team's shared folder (link in the group chat), never git.
+before it. Checkpoints go to the team's shared folder (link in the group chat), not git; the one exception
+(agreed Dec 7) is H1, committed in `results/qrisp/a10/`.
 
 | Hand-off | What | From → to | Date |
 |---|---|---|---|
-| **H1** | A10 pretrained model: `best.pt` + `config.yaml` + `log.jsonl` | A → B, C | **Dec 6** |
+| **H1** | A10 pretrained model: `best.pt` + `config.yaml` + `log.jsonl`, in git at `results/qrisp/a10/` (done Dec 7) | A → B, C | **Dec 6** |
 | **H2** | Final Stage 2 settings in the `adapt:` section of `configs/qrisp.yaml` (frozen, never edited afterwards) | C → all | **Dec 9** |
 | **H3** | Self-adapted (C) and oracle (A) checkpoints of the 3 test scenes + dev | A, C → B | **Dec 11** |
 

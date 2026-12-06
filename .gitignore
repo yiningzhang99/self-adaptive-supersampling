@@ -7,6 +7,8 @@
 *.pt
 *.pth
 *.ckpt
+# Exception agreed by the team (Dec 7): the H1 hand-off checkpoint is shared through git
+!/results/qrisp/a10/best.pt
 *.npz
 *.npy
 *.exr
