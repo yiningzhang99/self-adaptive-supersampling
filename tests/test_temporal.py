@@ -111,3 +111,13 @@ def test_runner_temporal_metric(tiny_root):
     assert "tdiff" not in plain["per_frame"][0]                         # optional: off by default
     with pytest.raises(ValueError):
         evaluate(BicubicMethod(), src, ["tiny"], metrics=("flow",), **kw)
+
+
+@pytest.mark.skipif(not torch.backends.mps.is_available(), reason="needs MPS")
+def test_temporal_errors_on_mps_match_cpu():
+    # MPS grid_sample has no border padding: temporal_errors falls back to the CPU
+    mv, dp, dc = static_inputs()
+    prev, cur = pattern(0), (pattern(2) + 0.05).clamp(0, 1)
+    ref = temporal_errors(prev, cur, prev, prev, mv, dp, dc, S)
+    r = temporal_errors(*(t.to("mps") for t in (prev, cur, prev, prev, mv, dp, dc)), S)
+    assert all(r[k] == pytest.approx(ref[k], rel=1e-5, abs=1e-9) for k in TEMPORAL_METRICS)

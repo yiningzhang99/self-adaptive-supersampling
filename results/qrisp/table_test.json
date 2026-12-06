@@ -1,0 +1,194 @@
+{
+ "frames": "second_half",
+ "scenes": [
+  "AbandonedSchool",
+  "SeaPort",
+  "SpaceShipDemo"
+ ],
+ "metrics": [
+  "psnr",
+  "ssim",
+  "lpips",
+  "tdiff",
+  "twarp",
+  "twarp_ref"
+ ],
+ "methods": [
+  "bicubic",
+  "pretrained",
+  "adapted",
+  "oracle"
+ ],
+ "rows": [
+  {
+   "scene": "AbandonedSchool",
+   "n_frames": 300,
+   "values": {
+    "bicubic": {
+     "psnr": 25.116143938700358,
+     "ssim": 0.7446442103385925,
+     "lpips": 0.2445039949566126,
+     "tdiff": 0.005711182668726405,
+     "twarp": 0.004805642834761229,
+     "twarp_ref": 0.0016460144187649744
+    },
+    "pretrained": {
+     "psnr": 27.83445692698161,
+     "ssim": 0.8123391169309616,
+     "lpips": 0.1583521127452453,
+     "tdiff": 0.00171683686213578,
+     "twarp": 0.0007070771788242828,
+     "twarp_ref": 0.0016460144187649744
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "adapted_gain": null,
+   "oracle_gain": null,
+   "gap_closed": null
+  },
+  {
+   "scene": "SeaPort",
+   "n_frames": 150,
+   "values": {
+    "bicubic": {
+     "psnr": 22.789407958984373,
+     "ssim": 0.7861904474099477,
+     "lpips": 0.24671631962060928,
+     "tdiff": 0.005815624367233191,
+     "twarp": 0.0056258238189472445,
+     "twarp_ref": 0.0019109674029449944
+    },
+    "pretrained": {
+     "psnr": 25.24897248586019,
+     "ssim": 0.8522716887791951,
+     "lpips": 0.16750119845072428,
+     "tdiff": 0.0015862686370090025,
+     "twarp": 0.001360111139443603,
+     "twarp_ref": 0.0019109674029449944
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "adapted_gain": null,
+   "oracle_gain": null,
+   "gap_closed": null
+  },
+  {
+   "scene": "SpaceShipDemo",
+   "n_frames": 300,
+   "values": {
+    "bicubic": {
+     "psnr": 28.17877960205078,
+     "ssim": 0.8663741381963094,
+     "lpips": 0.16079946274558704,
+     "tdiff": 0.004709187873378208,
+     "twarp": 0.007441243842098043,
+     "twarp_ref": 0.005261075494913934
+    },
+    "pretrained": {
+     "psnr": 30.575130049387614,
+     "ssim": 0.9045424586534501,
+     "lpips": 0.10577289085835219,
+     "tdiff": 0.002371836479630395,
+     "twarp": 0.003558789465668019,
+     "twarp_ref": 0.005261075494913934
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "adapted_gain": null,
+   "oracle_gain": null,
+   "gap_closed": null
+  },
+  {
+   "scene": "mean",
+   "n_frames": 750,
+   "values": {
+    "bicubic": {
+     "psnr": 25.361443833245172,
+     "ssim": 0.7990695986482832,
+     "lpips": 0.21733992577426964,
+     "tdiff": 0.005411998303112601,
+     "twarp": 0.005957570165268839,
+     "twarp_ref": 0.0029393524388746342
+    },
+    "pretrained": {
+     "psnr": 27.8861864874098,
+     "ssim": 0.8563844214545355,
+     "lpips": 0.14387540068477392,
+     "tdiff": 0.0018916473262583925,
+     "twarp": 0.0018753259279786349,
+     "twarp_ref": 0.0029393524388746342
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "adapted_gain": null,
+   "oracle_gain": null,
+   "gap_closed": null
+  }
+ ],
+ "paper": {
+  "bicubic": 28.05817843331231,
+  "pretrained": 30.524029322730172,
+  "adapted": null,
+  "oracle": null
+ }
+}

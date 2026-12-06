@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.config import load_config  # noqa: E402
 from src.data.sources import make_source  # noqa: E402
+from src.eval.gap import SOURCE_VAL, WindowSource, source_val_windows  # noqa: E402
 from src.eval.runner import FRAME_SETS, METRIC_CHOICES, METRICS, evaluate, format_table, make_method, save_result  # noqa: E402
 
 
@@ -34,7 +35,8 @@ def main():
     ap.add_argument("--config", default=None)
     ap.add_argument("--method", required=True, choices=["bicubic", "nss"])
     ap.add_argument("--checkpoint", default=None)
-    ap.add_argument("--split", default="test", help="key of cfg['splits']: source_train | adapt_dev | test")
+    ap.add_argument("--split", default="test", help="key of cfg['splits']: source_train | adapt_dev | test, or 'source_val' "
+                    "(the Stage 1 held-out clips, use with --frames full; B9)")
     ap.add_argument("--frames", default="second_half", choices=FRAME_SETS)
     ap.add_argument("--metrics", nargs="+", default=list(METRICS), choices=list(METRIC_CHOICES),
                     help="add 'temporal' for the temporal stability metrics (B13)")
@@ -44,7 +46,11 @@ def main():
 
     cfg = load_config(args.config)
     source = make_source(cfg)
-    scenes = cfg["splits"][args.split]
+    if args.split == SOURCE_VAL:
+        source = WindowSource(source, source_val_windows(cfg, source))
+        scenes = source.scenes()
+    else:
+        scenes = cfg["splits"][args.split]
     method = make_method(args.method, cfg, args.checkpoint, args.device)
     print(f"{args.method} on {args.split} {scenes}, frames={args.frames}")
     result = evaluate(method, source, scenes, args.frames, float(cfg["splits"]["test_adapt_fraction"]),

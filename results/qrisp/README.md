@@ -123,3 +123,40 @@ Mean over target frames (PSNR, linear RGB); `kept` = fraction of samples passing
 - Compared with mock (coverage 0.72–0.97, kept 0.91–0.93), coverage (0.4–0.6) and kept
   (0.4–0.7) are low on QRISP: fewer than half of the HR pixels get a target. Stage 2 will
   supervise only those pixels.
+
+## B11. Test baselines with the A10 checkpoint (`table_test.md`, `eval/b11_*.json`)
+
+Test scenes, second halves (750 frames), sRGB, with the temporal metric (B13):
+
+```
+python scripts/evaluate.py --config configs/qrisp.yaml --method bicubic --split test --frames second_half --metrics psnr ssim lpips temporal --device mps --name b11_bicubic_test_second_half
+python scripts/evaluate.py --config configs/qrisp.yaml --method nss --checkpoint results/qrisp/a10/best.pt --split test --frames second_half --metrics psnr ssim lpips temporal --device cpu --name b11_pretrained_test_second_half
+python scripts/results_table.py --bicubic results/qrisp/eval/b11_bicubic_test_second_half.json --pretrained results/qrisp/eval/b11_pretrained_test_second_half.json --out results/qrisp/table_test
+```
+
+| Scene | frames | PSNR bicubic → NSS | SSIM | LPIPS | tdiff |
+|---|---|---|---|---|---|
+| AbandonedSchool | 300 | 25.12 → 27.83 (+2.71) | 0.745 → 0.812 | 0.245 → 0.158 | 5.7e-3 → 1.7e-3 |
+| SeaPort | 150 | 22.79 → 25.25 (+2.46) | 0.786 → 0.852 | 0.247 → 0.168 | 5.8e-3 → 1.6e-3 |
+| SpaceShipDemo | 300 | 28.18 → 30.58 (+2.40) | 0.866 → 0.905 | 0.161 → 0.106 | 4.7e-3 → 2.4e-3 |
+| **mean over scenes** | 750 | **25.36 → 27.89 (+2.52)** | 0.799 → 0.856 | 0.217 → 0.144 | 5.4e-3 → 1.9e-3 |
+
+- Bicubic second half reproduces B3 exactly (25.88 dB mean over frames).
+- Linear-RGB PSNR (paper comparison only): bicubic 28.06, NSS 30.52 dB.
+- Temporal: NSS removes most of the bicubic jitter shimmer (tdiff ÷3). NSS `twarp` (1.9e-3) is
+  below the reference's own `twarp_ref` (2.9e-3): it is temporally *smoother* than the reference
+  (over-smoothing of changes, e.g. the very low twarp on AbandonedSchool, 7e-4 vs 1.7e-3).
+- Per segment the gain is fairly uniform (+2 to +3 dB), but the absolute level varies a lot:
+  AbandonedSchool seg 0 (dense foliage) 22.8 dB vs seg 1 32.9 dB; SpaceShipDemo seg 1 drops from
+  ~35 to ~20 dB at its end (both methods, `outputs/b10/psnr_test.png`).
+- Visual (`outputs/b10/crops_*`, frame 225 of segment 0, box = largest bicubic error): NSS removes
+  the jitter aliasing but blurs thin branches and small text (AbandonedSchool) → a candidate
+  for B14 and for what Stage 2 could recover.
+
+## B9. Generalization gap (`scripts/generalization_gap.py`, in progress)
+
+Same protocol on both sides: every frame of 30-frame clips, sRGB. Source val = exactly the 44
+windows Stage 1 held out (`src/eval/gap.py`, `scripts/evaluate.py --split source_val --frames full`,
+1320 frames); dev = all 21 ScifiFacility segments (630 frames).
+Bicubic: source val 24.98 dB (mean over scenes; 24.75 over frames, matching A's training-log
+24.77), dev 23.79 dB. NSS numbers: running, table to follow in `b9_generalization_gap.md`.

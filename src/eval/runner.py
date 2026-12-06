@@ -259,8 +259,8 @@ def paper_comparison(per_frame: list[dict], scenes: list[str]) -> dict:
 def format_table(result: dict) -> str:
     """Per-scene + mean table of a result from `evaluate`."""
     ms = result["metrics"]
-    f = lambda x: f"{x:>9.4f}" if math.isnan(x) or abs(x) >= 0.01 else f"{x:>9.2e}"  # noqa: E731
-    lines = [f"{'scene':<26}{'frames':>7}" + "".join(f"{m:>9}" for m in ms)]
+    f = lambda x: f"{x:>10.4f}" if math.isnan(x) or abs(x) >= 0.01 else f"{x:>10.2e}"  # noqa: E731
+    lines = [f"{'scene':<26}{'frames':>7}" + "".join(f"{m:>10}" for m in ms)]
     for scene, v in result["scenes"].items():
         lines.append(f"{scene:<26}{v['n_frames']:>7}" + "".join(f(v[m]) for m in ms))
     n = sum(v["n_frames"] for v in result["scenes"].values())

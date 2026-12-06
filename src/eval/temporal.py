@@ -46,6 +46,9 @@ def temporal_errors(out_prev: torch.Tensor, out_cur: torch.Tensor, hr_prev: torc
     Returns:
         dict(tdiff, twarp, twarp_ref, valid_frac); errors are NaN if no pixel is valid.
     """
+    if out_cur.device.type == "mps":                 # MPS grid_sample has no border padding
+        out_prev, out_cur, hr_prev, hr_cur, mv_lr, depth_prev, depth_cur = (
+            t.cpu() for t in (out_prev, out_cur, hr_prev, hr_cur, mv_lr, depth_prev, depth_cur))
     mv_hr = upsample_mv(mv_lr.float(), scale)
     valid = history_validity(depth_cur.float(), depth_prev.float(), mv_hr, scale, rel_threshold)
     m = lambda x: to_metric_space(x.float().clamp(0, 1))  # noqa: E731

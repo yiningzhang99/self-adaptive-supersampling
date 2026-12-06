@@ -462,6 +462,19 @@ cut yet.
 - For B11 / B15: score every method with `--metrics psnr ssim lpips temporal` so the table carries
   the temporal columns.
 
+**B11 + B10 (part) status (Dec 7, branch `b/results-table`)**
+- B11 done: bicubic and A10 NSS on the 3 test scenes, second halves, with temporal
+  (`results/qrisp/table_test.md`, `results/qrisp/README.md` §B11). Mean over scenes: PSNR 25.36 →
+  27.89 dB (+2.52), SSIM 0.799 → 0.856, LPIPS 0.217 → 0.144, tdiff 5.4e-3 → 1.9e-3. Adapted /
+  oracle columns read TBD until H3.
+- B10 (bicubic / pretrained part) done: crops per test scene, per-frame PSNR and tdiff plots,
+  side-by-side videos of segment 0 in `outputs/b10/` (not in git). NSS blurs thin branches / text.
+- B9: code done (`src/eval/gap.py`, `--split source_val` in `scripts/evaluate.py`,
+  `scripts/generalization_gap.py`); bicubic scored (source val 24.98, dev 23.79 dB); NSS runs
+  in progress on the Mac CPU, numbers in the next commit.
+- Fix: the temporal metric falls back to the CPU on MPS (MPS grid_sample has no border padding).
+- Runs on the Mac: NSS on CPU ≈ 1 s/frame at 1080p, test set ≈ 1 h.
+
 ### C — Stage 2
 | Task | Needs | Due |
 |---|---|---|
