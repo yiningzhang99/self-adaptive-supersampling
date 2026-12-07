@@ -53,7 +53,8 @@ def tune(cfg: dict, checkpoint: str | Path, grid: dict[str, list], out_dir: str 
         oracle: also run the oracle for every setting (same settings, HR) -> Gap Closed.
         metrics: metrics for the runner ('psnr' is required).
     Row: the setting, mean-over-scenes metrics of the adapted model, d_<metric> vs pretrained,
-         and with oracle: oracle_psnr, gap_closed.
+         psnr_linear / d_psnr_linear (the loss's space; reported next to the sRGB main metric),
+         and with oracle: oracle_psnr, oracle_psnr_linear, gap_closed.
     """
     unknown = set(grid) - set(cfg["adapt"])
     if unknown:
@@ -67,7 +68,7 @@ def tune(cfg: dict, checkpoint: str | Path, grid: dict[str, list], out_dir: str 
         res = evaluate(NSSMethod(ckpt, cfg, device), source, scenes, "second_half", fraction,
                        metrics, device, verbose=False)
         save_result(res, out_dir / "eval" / f"{name}.json")
-        return res["mean"]
+        return {**res["mean"], "psnr_linear": res["paper"]["psnr_linear"]}
 
     pre = score(str(checkpoint), "pretrained")
     print("pretrained (dev, second half): " + " ".join(f"{m} {pre[m]:.4f}" for m in metrics), flush=True)
@@ -84,9 +85,12 @@ def tune(cfg: dict, checkpoint: str | Path, grid: dict[str, list], out_dir: str 
             means[is_oracle] = score(str(out_dir / name / "{scene}" / "last.pt"), name)
         row = {**{k: setting_tag({k: v}).split("=", 1)[1] for k, v in setting.items()},
                **{m: means[False][m] for m in metrics},
-               **{f"d_{m}": means[False][m] - pre[m] for m in metrics}}
+               **{f"d_{m}": means[False][m] - pre[m] for m in metrics},
+               "psnr_linear": means[False]["psnr_linear"],          # loss space; main table stays sRGB
+               "d_psnr_linear": means[False]["psnr_linear"] - pre["psnr_linear"]}
         if oracle:
             row["oracle_psnr"] = means[True]["psnr"]
+            row["oracle_psnr_linear"] = means[True]["psnr_linear"]
             row["gap_closed"] = gap_closed(means[False]["psnr"], pre["psnr"], means[True]["psnr"])
         rows.append(row)
         print(f"{tag}: " + " ".join(f"{k} {v:.4f}" if isinstance(v, float) else f"{k} {v}"

@@ -1,0 +1,18 @@
+# Direction 1 (docs/stage2_next_directions.md §1): narrow source model `a_narrow`.
+#     python scripts/train.py --config configs/qrisp_narrow.yaml --max-steps 20000 --run-name a_narrow
+# Merged over default.yaml only (not over qrisp.yaml), so it repeats the QRISP keys of qrisp.yaml
+# and changes only the source split: one scene family (SunTemple x3), far from the target
+# ScifiFacility. Never used for the main results (those use configs/qrisp.yaml).
+
+dataset:
+  name: qrisp                # qrisp_cache after `python scripts/build_cache.py` (set in configs/local.yaml)
+  window_len: 30
+
+splits:
+  source_train: [SunTemple, SunTempleBush, SunTempleLamps]
+  adapt_dev: [ScifiFacility]
+  test: [AbandonedSchool, SeaPort, SpaceShipDemo]
+
+train:
+  num_workers: 4             # as in the A10 run (results/qrisp/a10/config.yaml)
+  val_every: 2500

@@ -24,9 +24,11 @@ which the protocol allows for normalization).
 """
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 
+import torch
 import yaml
 from torch.utils.data import DataLoader
 
@@ -54,14 +56,17 @@ class SelfAdaptTrainer(BaseTrainer):
         super().__init__(model, train_loader, None, section, run_dir, device)
         self.theta0 = {n: p.detach().clone() for n, p in self.model.named_parameters() if p.requires_grad}
         self.anchor_lambda = float(section.get("anchor_lambda", 0.0))
+        self.blur_kernel = load_blur_kernel(section.get("target_blur"))
 
     def data_term(self, outputs, clip) -> tuple:
         """Future-sample L2. outputs (B,T,3,H,W). Refuses clips that carry HR (hard rule 2)."""
         if "hr" in clip:
             raise RuntimeError("self-adaptation must not see HR references (hard rule 2)")
         c = self.cfg
+        clip = target_geometry(clip, c.get("target_variant", "correct"))
         return future_l2_loss(outputs, clip, c.get("future_offsets", (1, 2)), int(c.get("warmup_frames", 1)),
-                              self.scale, float(c.get("rel_threshold", 0.05)), bool(c.get("reject_edges", False)))
+                              self.scale, float(c.get("rel_threshold", 0.05)), bool(c.get("reject_edges", False)),
+                              self.blur_kernel)
 
     def compute_loss(self, outputs, clip, aux):
         data, logs = self.data_term(outputs, clip)
@@ -77,6 +82,43 @@ class OracleTrainer(SelfAdaptTrainer):
     def data_term(self, outputs, clip):
         loss = l1_sequence_loss(outputs, clip["hr"], int(self.cfg.get("warmup_frames", 1)))
         return loss, {"l1": float(loss.detach())}
+
+
+def load_blur_kernel(path) -> torch.Tensor | None:
+    """Blur kernel K of the degradation-aware loss from cfg['adapt']['target_blur'].  [Ours]
+
+    Args:
+        path: None (switch off: plain P_{k->t}(H_t)) or a JSON file {"kernel": [[...]], ...}
+              written by the kernel fit (fitted where HR is allowed, never on test scenes).
+    Returns:
+        (n, n) float tensor with n odd, or None.
+    """
+    if not path:
+        return None
+    with open(path, encoding="utf-8") as f:
+        k = torch.tensor(json.load(f)["kernel"], dtype=torch.float32)
+    if k.dim() != 2 or k.shape[0] != k.shape[1] or k.shape[0] % 2 == 0:
+        raise ValueError(f"blur kernel must be square with odd size, got {tuple(k.shape)}")
+    return k
+
+
+def target_geometry(clip: dict, variant: str) -> dict:
+    """Clip whose mv / jitter build the Stage 2 targets; wrong variants are a control experiment.  [Ours]
+
+    Ablation switch only (cfg['adapt']['target_variant'], always "correct" in the method): the
+    model input keeps the true clip; only the back-tracing of the future samples uses the variant
+    (src/checks/dynamic_signal.VARIANTS: negated_mv, zero_mv, flip_mv_y, flip_jitter_y).
+    Args:
+        clip: batch dict on any device; mv (B,T,2,h,w), jitter (B,T,2).
+        variant: "correct" or one of the dynamic-check variants.
+    Returns:
+        clip dict (the same object for "correct", else a shallow copy with mv / jitter replaced).
+    """
+    if variant == "correct":
+        return clip
+    from ..checks.dynamic_signal import apply_variant
+    geo = apply_variant({"mv": clip["mv"].cpu(), "jitter": clip["jitter"].cpu()}, variant)
+    return {**clip, "mv": geo["mv"].to(clip["mv"].device), "jitter": geo["jitter"].to(clip["jitter"].device)}
 
 
 def freeze_parameters(model, prefixes) -> list[str]:

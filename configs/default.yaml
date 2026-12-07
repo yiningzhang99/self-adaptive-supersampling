@@ -46,6 +46,8 @@ adapt:                       # Stage 2 (reference-free). Tune on adapt_dev ONLY.
   freeze_prefix: []          # parameter name prefixes to freeze, e.g. [recon.head, recon.body.0]
   rel_threshold: 0.05        # depth test of V_{k->t} (trace_to_past)
   reject_edges: true         # also drop samples near depth edges (B7: +0.3-4.6 dB signal on QRISP)
+  target_variant: correct    # ablation only: wrong target geometry (negated_mv | zero_mv | flip_mv_y | flip_jitter_y)
+  target_blur: null          # degradation-aware loss: JSON with the blur kernel K (P(K*H) vs I_k); null = off
   clip_len: 8                # frame 0 warm-up, last 2 frames only targets -> 5 supervised outputs
   crop_hr: 128
   batch_size: 4
