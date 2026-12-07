@@ -69,6 +69,54 @@ def test_future_loss_only_sees_frames_it_uses(tiny_root):
     assert float(future_l2_loss(out, c3, [1], 1, 2)[0]) != pytest.approx(float(base))
 
 
+def test_target_variant_changes_only_the_targets(tiny_root, tmp_path):
+    """'correct' leaves the loss as it is; a wrong target geometry changes it; the clip is not modified."""
+    from src.adapt.adapt import target_geometry
+    clip = load_clip(MockSource(tiny_root), "tiny", 16, 6)
+    out = torch.rand(1, 6, 3, 48, 80)
+    assert target_geometry(clip, "correct") is clip
+    base = float(future_l2_loss(out, clip, [1, 2], 1, 2)[0])
+    mv0 = clip["mv"].clone()
+    for v in ("negated_mv", "flip_jitter_y"):
+        wrong = target_geometry(clip, v)
+        assert float(future_l2_loss(out, wrong, [1, 2], 1, 2)[0]) != pytest.approx(base)
+    assert torch.equal(clip["mv"], mv0)
+    trainer = build_adapt(_cfg(tiny_root, target_variant="negated_mv"), "tiny", _pretrained(tmp_path),
+                          tmp_path / "v", device="cpu")
+    c = next(iter(trainer.train_loader))
+    o = trainer.unroll(c)[0]
+    expected = future_l2_loss(o, target_geometry(c, "negated_mv"), [1, 2], 1, 2, 0.05, True)[0]
+    assert float(trainer.data_term(o, c)[0]) == pytest.approx(float(expected))
+
+
+def test_blur_kernel_switch(tiny_root, tmp_path):
+    """Degradation-aware loss: identity K = off; with K the loss equals the plain loss of K * H;
+    the kernel file is read by the trainer and validated."""
+    import json
+    from src.adapt.adapt import load_blur_kernel
+    from src.adapt.losses import blur_hr
+    clip = load_clip(MockSource(tiny_root), "tiny", 16, 6)
+    out = torch.rand(1, 6, 3, 48, 80)
+    ident = torch.zeros(3, 3)
+    ident[1, 1] = 1
+    base = float(future_l2_loss(out, clip, [1, 2], 1, 2)[0])
+    assert float(future_l2_loss(out, clip, [1, 2], 1, 2, blur_kernel=ident)[0]) == pytest.approx(base)
+    k = torch.tensor([[0, .1, 0], [.1, .6, .1], [0, .1, 0]])
+    flat = torch.full((1, 3, 8, 8), 0.3)
+    assert torch.allclose(blur_hr(flat, k), flat)                          # kernel sums to 1: flat stays flat
+    blurred = torch.stack([blur_hr(out[:, t], k) for t in range(6)], 1)
+    assert float(future_l2_loss(out, clip, [1, 2], 1, 2, blur_kernel=k)[0]) == pytest.approx(
+        float(future_l2_loss(blurred, clip, [1, 2], 1, 2)[0]), rel=1e-5)
+    path = tmp_path / "k.json"
+    path.write_text(json.dumps({"kernel": k.tolist()}))
+    trainer = build_adapt(_cfg(tiny_root, target_blur=str(path)), "tiny", _pretrained(tmp_path),
+                          tmp_path / "b", device="cpu")
+    assert torch.allclose(trainer.blur_kernel, k) and load_blur_kernel(None) is None
+    path.write_text(json.dumps({"kernel": [[1, 0], [0, 1]]}))
+    with pytest.raises(ValueError):
+        load_blur_kernel(path)
+
+
 def test_anchor_and_freezing():
     model = NSSModel()
     frozen = freeze_parameters(model, ["recon.head"])
@@ -154,3 +202,26 @@ def test_tune_runs_on_dev_only(tiny_root, tmp_path):
     assert (tmp_path / "sweep" / "lr=0.0001_oracle" / "tiny" / "last.pt").exists()
     with pytest.raises(KeyError):
         tune(cfg, _pretrained(tmp_path), {"no_such_key": [1]}, tmp_path / "x", device="cpu")
+
+
+# --------------------------------------------------------------------------- kernel fit (scripts/fit_blur_kernel.py)
+def test_blur_kernel_fit_recovers_kernel_and_matches_loss_convention():
+    """Least squares on targets = K * HR recovers K, in the same tap order as blur_hr (the loss)."""
+    import importlib.util
+    from pathlib import Path
+    from src.adapt.losses import blur_hr
+    path = Path(__file__).resolve().parents[1] / "scripts" / "fit_blur_kernel.py"
+    spec = importlib.util.spec_from_file_location("fit_blur_kernel", path)
+    fit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fit)
+    torch.manual_seed(0)
+    hr = torch.rand(3, 24, 20)
+    K = torch.tensor([[0.0, 0.1, 0.0], [0.15, 0.6, 0.05], [0.0, 0.08, 0.02]])   # asymmetric on purpose
+    target = blur_hr(hr[None], K)[0]
+    eq = fit.NormalEquations(3, "cpu")
+    w = torch.randint(1, 4, (hr[0].numel(),)).double()
+    eq.add(fit.hr_patches(hr, 3).double(), target.flatten(1).double(), w)
+    assert torch.allclose(eq.solve(), K, atol=1e-5)
+    assert eq.mse(K) == pytest.approx(0.0, abs=1e-10)
+    direct = float((((target - hr) ** 2).flatten(1) * w[None]).sum() / (3 * w.sum()))
+    assert eq.mse(None) == pytest.approx(direct, rel=1e-6)
