@@ -153,6 +153,10 @@ python scripts/results_table.py --bicubic results/qrisp/eval/b11_bicubic_test_se
   the jitter aliasing but blurs thin branches and small text (AbandonedSchool) → a candidate
   for B14 and for what Stage 2 could recover.
 
+Dev (ScifiFacility second half, 315 frames, `table_adapt_dev.md`, `eval/b11_*_adapt_dev_second_half.json`):
+bicubic 23.55 / 0.808 / 0.219, NSS 26.98 / 0.880 / 0.127 (matches A's H1 numbers); tdiff
+7.8e-3 → 1.7e-3. Ready for C / B15 to add the adapted and oracle columns.
+
 ## B9. Generalization gap (`b9_generalization_gap.md`, `eval/b9_*_full.json`)
 
 Same protocol on both sides: every frame of 30-frame clips, sRGB, A10 `best.pt`. Source val =

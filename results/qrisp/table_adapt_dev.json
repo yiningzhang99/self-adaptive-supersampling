@@ -1,0 +1,110 @@
+{
+ "frames": "second_half",
+ "scenes": [
+  "ScifiFacility"
+ ],
+ "metrics": [
+  "psnr",
+  "ssim",
+  "lpips",
+  "tdiff",
+  "twarp",
+  "twarp_ref"
+ ],
+ "methods": [
+  "bicubic",
+  "pretrained",
+  "adapted",
+  "oracle"
+ ],
+ "rows": [
+  {
+   "scene": "ScifiFacility",
+   "n_frames": 315,
+   "values": {
+    "bicubic": {
+     "psnr": 23.55239398895748,
+     "ssim": 0.8082621511958894,
+     "lpips": 0.21942172211314004,
+     "tdiff": 0.00779312024238285,
+     "twarp": 0.007507268439180085,
+     "twarp_ref": 0.0016282859107879537
+    },
+    "pretrained": {
+     "psnr": 26.978776271759518,
+     "ssim": 0.8798284532531859,
+     "lpips": 0.12683239728212356,
+     "tdiff": 0.0017118231858860157,
+     "twarp": 0.001381726350286242,
+     "twarp_ref": 0.0016282859107879537
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "adapted_gain": null,
+   "oracle_gain": null,
+   "gap_closed": null
+  },
+  {
+   "scene": "mean",
+   "n_frames": 315,
+   "values": {
+    "bicubic": {
+     "psnr": 23.55239398895748,
+     "ssim": 0.8082621511958894,
+     "lpips": 0.21942172211314004,
+     "tdiff": 0.00779312024238285,
+     "twarp": 0.007507268439180085,
+     "twarp_ref": 0.0016282859107879537
+    },
+    "pretrained": {
+     "psnr": 26.978776271759518,
+     "ssim": 0.8798284532531859,
+     "lpips": 0.12683239728212356,
+     "tdiff": 0.0017118231858860157,
+     "twarp": 0.001381726350286242,
+     "twarp_ref": 0.0016282859107879537
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "adapted_gain": null,
+   "oracle_gain": null,
+   "gap_closed": null
+  }
+ ],
+ "paper": {
+  "bicubic": 24.40091802203466,
+  "pretrained": 27.539014089675177,
+  "adapted": null,
+  "oracle": null
+ }
+}
