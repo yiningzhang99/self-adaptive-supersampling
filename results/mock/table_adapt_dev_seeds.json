@@ -1,0 +1,250 @@
+{
+ "frames": "second_half",
+ "scenes": [
+  "mock_scene_2"
+ ],
+ "metrics": [
+  "psnr",
+  "ssim",
+  "lpips",
+  "tdiff",
+  "twarp",
+  "twarp_ref"
+ ],
+ "methods": [
+  "bicubic",
+  "pretrained",
+  "adapted",
+  "oracle"
+ ],
+ "n_seeds": {
+  "bicubic": 1,
+  "pretrained": 1,
+  "adapted": 3,
+  "oracle": 3
+ },
+ "rows": [
+  {
+   "scene": "mock_scene_2",
+   "n_frames": 32,
+   "values": {
+    "bicubic": {
+     "psnr": 25.9695925116539,
+     "ssim": 0.8562808707356453,
+     "lpips": 0.08054448128677905,
+     "tdiff": 0.006058421113618439,
+     "twarp": 0.005898667138911063,
+     "twarp_ref": 0.00022988371417722515
+    },
+    "pretrained": {
+     "psnr": 29.0852352976799,
+     "ssim": 0.9143921695649624,
+     "lpips": 0.07261078874580562,
+     "tdiff": 0.0005339006020221859,
+     "twarp": 0.00035745218713512464,
+     "twarp_ref": 0.00022988371417722515
+    },
+    "adapted": {
+     "psnr": 30.464381515979767,
+     "ssim": 0.9338056935618321,
+     "lpips": 0.06415391034291436,
+     "tdiff": 0.0003930573453075222,
+     "twarp": 0.0002216071251720961,
+     "twarp_ref": 0.00022988371417722515
+    },
+    "oracle": {
+     "psnr": 30.731857001781464,
+     "ssim": 0.9369710839043061,
+     "lpips": 0.0661603946161146,
+     "tdiff": 0.0003493992315720446,
+     "twarp": 0.00018068828422235705,
+     "twarp_ref": 0.00022988371417722515
+    }
+   },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "adapted": {
+     "psnr": 0.014372672574256446,
+     "ssim": 0.0002160953283259019,
+     "lpips": 0.0004540971171540392,
+     "tdiff": 6.622827689299327e-06,
+     "twarp": 7.034787960312202e-06,
+     "twarp_ref": 0.0
+    },
+    "oracle": {
+     "psnr": 0.016942475658410148,
+     "ssim": 0.00018677864946565207,
+     "lpips": 0.00022955538076152167,
+     "tdiff": 5.576709921873905e-07,
+     "twarp": 7.385284013621917e-07,
+     "twarp_ref": 0.0
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": 1.3791462182998657,
+     "oracle_gain": 1.6466217041015625,
+     "gap_closed": 0.8375610590243993,
+     "gap_closed_seeds": [
+      0.8326209177184398,
+      0.8324229500847905,
+      0.8476393092699674
+     ],
+     "gap_closed_std": 0.00872858200426705
+    },
+    "lpips": {
+     "adapted_gain": 0.008456878402891263,
+     "oracle_gain": 0.00645039412969102,
+     "gap_closed": 1.3110638253815283,
+     "gap_closed_seeds": [
+      1.240452513058009,
+      1.3114916962355057,
+      1.3812472668510682
+     ],
+     "gap_closed_std": 0.0703983521043838
+    }
+   },
+   "adapted_gain": 1.3791462182998657,
+   "oracle_gain": 1.6466217041015625,
+   "gap_closed": 0.8375610590243993
+  },
+  {
+   "scene": "mean",
+   "n_frames": 32,
+   "values": {
+    "bicubic": {
+     "psnr": 25.9695925116539,
+     "ssim": 0.8562808707356453,
+     "lpips": 0.08054448128677905,
+     "tdiff": 0.006058421113618439,
+     "twarp": 0.005898667138911063,
+     "twarp_ref": 0.00022988371417722515
+    },
+    "pretrained": {
+     "psnr": 29.0852352976799,
+     "ssim": 0.9143921695649624,
+     "lpips": 0.07261078874580562,
+     "tdiff": 0.0005339006020221859,
+     "twarp": 0.00035745218713512464,
+     "twarp_ref": 0.00022988371417722515
+    },
+    "adapted": {
+     "psnr": 30.464381515979767,
+     "ssim": 0.9338056935618321,
+     "lpips": 0.06415391034291436,
+     "tdiff": 0.0003930573453075222,
+     "twarp": 0.0002216071251720961,
+     "twarp_ref": 0.00022988371417722515
+    },
+    "oracle": {
+     "psnr": 30.731857001781464,
+     "ssim": 0.9369710839043061,
+     "lpips": 0.0661603946161146,
+     "tdiff": 0.0003493992315720446,
+     "twarp": 0.00018068828422235705,
+     "twarp_ref": 0.00022988371417722515
+    }
+   },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "adapted": {
+     "psnr": 0.014372672574256446,
+     "ssim": 0.0002160953283259019,
+     "lpips": 0.0004540971171540392,
+     "tdiff": 6.622827689299327e-06,
+     "twarp": 7.034787960312202e-06,
+     "twarp_ref": 0.0
+    },
+    "oracle": {
+     "psnr": 0.016942475658410148,
+     "ssim": 0.00018677864946565207,
+     "lpips": 0.00022955538076152167,
+     "tdiff": 5.576709921873905e-07,
+     "twarp": 7.385284013621917e-07,
+     "twarp_ref": 0.0
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": 1.3791462182998657,
+     "oracle_gain": 1.6466217041015625,
+     "gap_closed": 0.8375610590243993,
+     "gap_closed_seeds": [
+      0.8326209177184398,
+      0.8324229500847905,
+      0.8476393092699674
+     ],
+     "gap_closed_std": 0.00872858200426705
+    },
+    "lpips": {
+     "adapted_gain": 0.008456878402891263,
+     "oracle_gain": 0.00645039412969102,
+     "gap_closed": 1.3110638253815283,
+     "gap_closed_seeds": [
+      1.240452513058009,
+      1.3114916962355057,
+      1.3812472668510682
+     ],
+     "gap_closed_std": 0.0703983521043838
+    }
+   },
+   "adapted_gain": 1.3791462182998657,
+   "oracle_gain": 1.6466217041015625,
+   "gap_closed": 0.8375610590243993
+  }
+ ],
+ "paper": {
+  "bicubic": 23.966427981853485,
+  "pretrained": 27.549395084381104,
+  "adapted": 28.824104885260265,
+  "oracle": 29.075086216131847
+ },
+ "sources": {
+  "bicubic": [
+   "results/mock/eval/mock_bicubic_adapt_dev_second_half.json"
+  ],
+  "pretrained": [
+   "results/mock/eval/mock_pretrained_adapt_dev_second_half.json"
+  ],
+  "adapted": [
+   "results/mock/eval/seeds/mock_b12_adapt_adapt_dev_s0.json",
+   "results/mock/eval/seeds/mock_b12_adapt_adapt_dev_s1.json",
+   "results/mock/eval/seeds/mock_b12_adapt_adapt_dev_s2.json"
+  ],
+  "oracle": [
+   "results/mock/eval/seeds/mock_b12_oracle_adapt_dev_s0.json",
+   "results/mock/eval/seeds/mock_b12_oracle_adapt_dev_s1.json",
+   "results/mock/eval/seeds/mock_b12_oracle_adapt_dev_s2.json"
+  ]
+ }
+}

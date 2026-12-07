@@ -1,3 +1,13 @@
+**Summary** (mean over scenes, second_half frames)
+
+| Method | PSNR ↑ | LPIPS ↓ |
+|---|---|---|
+| Bicubic | 25.37 | 0.2173 |
+| Pretrained | 27.89 | 0.1439 |
+| Adapted (ours) | TBD | TBD |
+| Oracle | TBD | TBD |
+| Gap Closed (adapted / oracle gain) | TBD | TBD |
+
 **PSNR ↑** (second_half frames)
 
 | Scene | frames | Bicubic | Pretrained | Adapted (ours) | Oracle | Gap Closed (adapted / oracle gain) |
@@ -18,12 +28,12 @@
 
 **LPIPS ↓** (second_half frames)
 
-| Scene | frames | Bicubic | Pretrained | Adapted (ours) | Oracle |
-|---|---|---|---|---|---|
-| AbandonedSchool | 300 | 0.245 | 0.158 | TBD | TBD |
-| SeaPort | 150 | 0.247 | 0.168 | TBD | TBD |
-| SpaceShipDemo | 300 | 0.161 | 0.106 | TBD | TBD |
-| **mean over scenes** | 750 | 0.217 | 0.144 | TBD | TBD |
+| Scene | frames | Bicubic | Pretrained | Adapted (ours) | Oracle | Gap Closed (adapted / oracle gain) |
+|---|---|---|---|---|---|---|
+| AbandonedSchool | 300 | 0.2445 | 0.1584 | TBD | TBD | TBD |
+| SeaPort | 150 | 0.2467 | 0.1675 | TBD | TBD | TBD |
+| SpaceShipDemo | 300 | 0.1608 | 0.1058 | TBD | TBD | TBD |
+| **mean over scenes** | 750 | 0.2173 | 0.1439 | TBD | TBD | TBD |
 
 **TDIFF ↓** (second_half frames)
 

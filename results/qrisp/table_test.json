@@ -19,6 +19,12 @@
   "adapted",
   "oracle"
  ],
+ "n_seeds": {
+  "bicubic": 1,
+  "pretrained": 1,
+  "adapted": 0,
+  "oracle": 0
+ },
  "rows": [
   {
    "scene": "AbandonedSchool",
@@ -55,6 +61,56 @@
      "tdiff": null,
      "twarp": null,
      "twarp_ref": null
+    }
+   },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
+    },
+    "lpips": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
     }
    },
    "adapted_gain": null,
@@ -98,6 +154,56 @@
      "twarp_ref": null
     }
    },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
+    },
+    "lpips": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
+    }
+   },
    "adapted_gain": null,
    "oracle_gain": null,
    "gap_closed": null
@@ -137,6 +243,56 @@
      "tdiff": null,
      "twarp": null,
      "twarp_ref": null
+    }
+   },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
+    },
+    "lpips": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
     }
    },
    "adapted_gain": null,
@@ -180,6 +336,56 @@
      "twarp_ref": null
     }
    },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
+    },
+    "lpips": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
+    }
+   },
    "adapted_gain": null,
    "oracle_gain": null,
    "gap_closed": null
@@ -190,5 +396,13 @@
   "pretrained": 30.524029322730172,
   "adapted": null,
   "oracle": null
+ },
+ "sources": {
+  "bicubic": [
+   "results/qrisp/eval/b11_bicubic_test_second_half.json"
+  ],
+  "pretrained": [
+   "results/qrisp/eval/b11_pretrained_test_second_half.json"
+  ]
  }
 }

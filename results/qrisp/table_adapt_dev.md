@@ -1,3 +1,13 @@
+**Summary** (mean over scenes, second_half frames)
+
+| Method | PSNR ↑ | LPIPS ↓ |
+|---|---|---|
+| Bicubic | 23.56 | 0.2194 |
+| Pretrained | 26.98 | 0.1268 |
+| Adapted (ours) | TBD | TBD |
+| Oracle | TBD | TBD |
+| Gap Closed (adapted / oracle gain) | TBD | TBD |
+
 **PSNR ↑** (second_half frames)
 
 | Scene | frames | Bicubic | Pretrained | Adapted (ours) | Oracle | Gap Closed (adapted / oracle gain) |
@@ -14,10 +24,10 @@
 
 **LPIPS ↓** (second_half frames)
 
-| Scene | frames | Bicubic | Pretrained | Adapted (ours) | Oracle |
-|---|---|---|---|---|---|
-| ScifiFacility | 315 | 0.219 | 0.127 | TBD | TBD |
-| **mean over scenes** | 315 | 0.219 | 0.127 | TBD | TBD |
+| Scene | frames | Bicubic | Pretrained | Adapted (ours) | Oracle | Gap Closed (adapted / oracle gain) |
+|---|---|---|---|---|---|---|
+| ScifiFacility | 315 | 0.2194 | 0.1268 | TBD | TBD | TBD |
+| **mean over scenes** | 315 | 0.2194 | 0.1268 | TBD | TBD | TBD |
 
 **TDIFF ↓** (second_half frames)
 

@@ -518,6 +518,26 @@ cut yet.
   `evaluate` now raises on impossible scores (`check_range`).
 - Runs on the Mac: NSS on CPU ≈ 1 s/frame at 1080p, test set ≈ 1 h.
 
+**B12 (seeds) + B16 status (Dec 7, branch `b/results-table`)**
+- B12 extended: `scripts/results_table.py` takes several JSONs per method (seeds → mean ± std),
+  Gap Closed on sRGB PSNR **and** on LPIPS (same weight; LPIPS undefined when the oracle improves
+  it by < 1e-3), per-seed Gap Closed (each adapted seed vs the oracle mean), a summary table
+  (PSNR and LPIPS side by side) and an optional `--reference` column for the Direction 1 table (A10
+  next to `a_narrow`; command in the script docstring). Checked on mock with 3 seeds:
+  `results/mock/table_*_seeds.md` (dev 84 ± 1%, test 68 ± 1%; LPIPS Gap Closed > 100%).
+- B16 evaluation part done: `scripts/diagnostics/stage2_q_vs_quality.py` + `src/eval/q_quality.py`.
+  Scores every `step_<N>.pt` of a run folder with the standard runner (sRGB PSNR, linear PSNR,
+  LPIPS), reads `Q` from `log.jsonl` (key `--q-key`, default `Q`), Spearman ρ per run and
+  pooled, Q2 table (fixed steps / lowest Q / best by HR), plot. Reuses already scored rows, so it
+  can be rerun as runs finish. Pipeline checked on mock (`results/mock/stage2_q/`).
+  **For C (C7):** save `step_<N>.pt` with `config.yaml` in the same folder, log `{"step": N, "Q": …}`
+  in `log.jsonl` (other key: tell B or use `--q-key`). Scoring costs ~10 min per checkpoint on dev on
+  the Mac CPU, so for the Q1 sweeps (30 checkpoints × 3 settings) whoever has the GPU should run the
+  script with `--device cuda` (or `--every 2`), and commit the CSV.
+- **For A (A14):** score H3 runs with `--metrics psnr ssim lpips temporal` added to the command that
+  `adapt.py` prints, so the final table carries the temporal columns.
+- Tests: `tests/test_results_table.py` (10), `tests/test_q_quality.py` (5); pytest 146 passed.
+
 ### C — Stage 2
 | Task | Needs | Due |
 |---|---|---|
