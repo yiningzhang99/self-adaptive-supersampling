@@ -183,12 +183,14 @@ Keep a stabilizer for H2 only if it improves the 3-seed mean without increasing 
 
 ## 4. Schedule
 
+Summary only; the binding tasks, commands and dates are in [tasks.md](tasks.md) §5.
+
 | Date | A | B | C |
 |---|---|---|---|
-| Dec 7 | Start `a_narrow` pretraining (Direction 1) | Analysis script for Q1 (on existing checkpoints first) | `probe_frames` / `eval_every` / `best_q.pt` in the trainer; S1–S3 runs |
+| Dec 7 | A16 (fit K on source scenes), then start `a_narrow` pretraining (A17) | Analysis script for Q1 (on existing checkpoints first) | `probe_frames` / `eval_every` / `best_q.pt` in the trainer; S1–S3 runs |
 | Dec 8 | A11 README check | Q1 on the new checkpoint sweeps; correlation table and plot | Q1 sweeps (3 settings × 30 checkpoints); S4; first `a_narrow` adaptation if ready |
-| Dec 9 | Direction 1 gap check, then adaptation runs with C | Q2 comparison table | Decide stopping rule + stabilizers |
-| Dec 10 | — | — | **Freeze H2**: K + chosen settings + (if B passes) `Q`-based stopping |
+| Dec 9 | A11 / A12 (C runs the Direction 1 gap check and adaptation, C9) | Q2 comparison table | Decide stopping rule + stabilizers |
+| Dec 10 | — | — | **Freeze H2**: K + chosen settings + (if Q2 passes) `Q`-based stopping |
 | Dec 11–13 | A14 oracle + self-adapted runs on test (C5 moved to A) | B12 results table incl. Directions 1 and 2 | C6 analysis, ablation table, report |
 
 Cut order if behind: S4 → S2 → Q2 (keep Q1 correlation) → Direction 1 seeds (keep 1 seed).
