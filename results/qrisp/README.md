@@ -153,10 +153,31 @@ python scripts/results_table.py --bicubic results/qrisp/eval/b11_bicubic_test_se
   the jitter aliasing but blurs thin branches and small text (AbandonedSchool) → a candidate
   for B14 and for what Stage 2 could recover.
 
-## B9. Generalization gap (`scripts/generalization_gap.py`, in progress)
+## B9. Generalization gap (`b9_generalization_gap.md`, `eval/b9_*_full.json`)
 
-Same protocol on both sides: every frame of 30-frame clips, sRGB. Source val = exactly the 44
-windows Stage 1 held out (`src/eval/gap.py`, `scripts/evaluate.py --split source_val --frames full`,
-1320 frames); dev = all 21 ScifiFacility segments (630 frames).
-Bicubic: source val 24.98 dB (mean over scenes; 24.75 over frames, matching A's training-log
-24.77), dev 23.79 dB. NSS numbers: running, table to follow in `b9_generalization_gap.md`.
+Same protocol on both sides: every frame of 30-frame clips, sRGB, A10 `best.pt`. Source val =
+exactly the 44 windows Stage 1 held out (`src/eval/gap.py`; bicubic 24.75 dB over frames matches
+A's training log, 24.77), dev = all 21 ScifiFacility segments.
+
+```
+python scripts/evaluate.py --config configs/qrisp.yaml --method bicubic --split source_val --frames full --device mps --name b9_bicubic_source_val_full
+python scripts/evaluate.py --config configs/qrisp.yaml --method nss --checkpoint results/qrisp/a10/best.pt --split source_val --frames full --device cpu --name b9_pretrained_source_val_full
+(same with --split adapt_dev, names b9_*_adapt_dev_full)
+python scripts/generalization_gap.py --eval-dir runs/eval --out results/qrisp/b9_generalization_gap
+```
+
+| Split | frames | PSNR bicubic → NSS | gain | SSIM | LPIPS |
+|---|---|---|---|---|---|
+| source val (9 scenes, held-out clips) | 1320 | 24.98 → 27.74 | +2.77 | 0.779 → 0.843 | 0.249 → 0.160 |
+| dev ScifiFacility | 630 | 23.79 → 27.11 | **+3.32** | 0.819 → 0.883 | 0.215 → 0.126 |
+| test, second halves (B11, for reference) | 750 | 25.36 → 27.89 | +2.52 | 0.799 → 0.856 | 0.217 → 0.144 |
+
+- **No generalization gap measured against bicubic:** NSS gains more on the unseen dev scene
+  (+3.32 dB) than on held-out clips of its own training scenes (+2.77; per source scene +2.4 to
+  +3.6). Source val is not "easy" either: the held-out clips are different 30-frame segments of
+  the same scenes, and gains per scene vary as much as dev vs source.
+- The test scenes gain less (+2.52, second halves; all three below dev), so **dev looks easier
+  for the pretrained model than test**. Stage 2 headroom on dev may be smaller than on test.
+- **No re-split proposed.** What matters for Stage 2 is the oracle gain on dev (C3): as long as
+  the oracle gains clearly more than 0.1 dB over pretrained, dev can tune Stage 2. If C finds
+  the dev oracle gain tiny, re-check with a test-like dev scene (B4 runner-up) before H2.

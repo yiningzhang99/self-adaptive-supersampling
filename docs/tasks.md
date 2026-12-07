@@ -469,9 +469,11 @@ cut yet.
   oracle columns read TBD until H3.
 - B10 (bicubic / pretrained part) done: crops per test scene, per-frame PSNR and tdiff plots,
   side-by-side videos of segment 0 in `outputs/b10/` (not in git). NSS blurs thin branches / text.
-- B9: code done (`src/eval/gap.py`, `--split source_val` in `scripts/evaluate.py`,
-  `scripts/generalization_gap.py`); bicubic scored (source val 24.98, dev 23.79 dB); NSS runs
-  in progress on the Mac CPU, numbers in the next commit.
+- B9 done (`results/qrisp/b9_generalization_gap.md`, README §B9): same protocol (every frame of
+  30-frame clips) on source val (A's 44 held-out clips) and dev. NSS − bicubic: source val
+  +2.77 dB (24.98 → 27.74), dev **+3.32** (23.79 → 27.11), test second halves +2.52. No gap
+  against bicubic, dev even easier than test for the pretrained model; no re-split proposed.
+  For C: judge dev headroom by the oracle gain (C3); if it is tiny, tell B before H2.
 - Fix: the temporal metric falls back to the CPU on MPS (MPS grid_sample has no border padding).
 - Runs on the Mac: NSS on CPU ≈ 1 s/frame at 1080p, test set ≈ 1 h.
 
