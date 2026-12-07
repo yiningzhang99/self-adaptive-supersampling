@@ -412,12 +412,26 @@ before it. Checkpoints go to the team's shared folder (link in the group chat), 
 | Hand-off | What | From → to | Date |
 |---|---|---|---|
 | **H1** | A10 pretrained model: `best.pt` + `config.yaml` + `log.jsonl`, in git at `results/qrisp/a10/` (done Dec 7) | A → B, C | **Dec 6** |
-| **H2** | Final Stage 2 settings in the `adapt:` section of `configs/qrisp.yaml` (frozen, never edited afterwards) | C → all | **Dec 9** |
-| **H3** | Self-adapted (C) and oracle (A) checkpoints of the 3 test scenes + dev | A, C → B | **Dec 11** |
+| **H2** | Final Stage 2 settings in the `adapt:` section of `configs/qrisp.yaml` (frozen, never edited afterwards): blur kernel K, lr / steps, stabilizers, and (if Q2 passes) the `Q` stopping rule | C → all | **Dec 10** (was Dec 9) |
+| **H3** | Self-adapted and oracle checkpoints of the 3 test scenes + dev (both run by A, see A14) | A → B, C | **Dec 12** (was Dec 11) |
+
+**Dec 7 update.** Stage 2 status: [stage2_dev_findings.md](stage2_dev_findings.md) §8. The plain
+loss gives no sRGB gain on dev. The degradation-aware loss (blur kernel K) improves LPIPS
+consistently (3 seeds), but sRGB stays ≈ 0. The dev oracle's ceiling is only +0.17 dB. New work
+from [stage2_next_directions.md](stage2_next_directions.md):
+- Direction 1: a narrow source model, to measure adaptation where there is headroom.
+- Direction 2: the held-out sample loss `Q` as a reference-free quality estimate and stopping
+  rule.
+- Stabilizers S1–S4.
+
+Changes to the plan:
+- H2 and H3 move by one day.
+- C5 (test-scene self-adaptation) moves to A, who has the test scenes and a faster GPU.
+- New tasks: A16–A17, B16, C7–C9.
 
 Fallbacks. H1 late: C tunes on SunTempleBush with the A9 checkpoint (held out in A9) and only
-re-checks the final settings on ScifiFacility; H2 stays Dec 9. Behind schedule overall: cut in
-the order of CLAUDE.md (ablations and viewer, then t+2, then a single test scene). Nothing is
+re-checks the final settings on ScifiFacility; H2 stays Dec 10. Behind schedule overall: cut in
+the order of stage2_next_directions.md §4 (S4 → S2 → Q2 → Direction 1 seeds), then CLAUDE.md (ablations and viewer, then t+2, then a single test scene). Nothing is
 cut yet.
 
 ### A — pretrained baseline, oracle, reproducibility
@@ -425,10 +439,12 @@ cut yet.
 |---|---|---|
 | A10. Final pretraining (§4) → **H1** | – | Dec 6 |
 | A11. **Clean-environment check of README** (hard rule 7: code that does not run gets zero): new conda env, follow README literally from install to `pytest`, mock training, evaluation, adaptation; fix every gap in README / `requirements.txt` (incl. the RTX 5070 CUDA 12.8 install) | – | Dec 9 |
-| A12. Packaging script for the submission zip (code, configs, docs, `results/` JSON/CSV; no data, checkpoints, `runs/`, `outputs/`, CLAUDE.md); test that the zip passes A11 | – | Dec 11 |
-| A13. (Optional ablation, Stage 1) pretrain the closer-to-Mercier variants on the 9 source scenes, same settings as A10: (a) `use_depth_mask: false`, (b) `jitter_mode: none, jitter_channels: false`. B scores them on dev (B9 commands) | – | Dec 10 |
-| A14. **Oracle runs** with the frozen settings: `python scripts/adapt.py --config configs/qrisp.yaml --checkpoint <H1 best.pt> --oracle --split adapt_dev`, then the same with `--split test` → **H3** | H1, H2 | Dec 11 |
-| A15. (Optional ablation, Stage 2) on dev with the frozen settings, one change at a time (in `configs/local.yaml`): `reject_edges: false`; `future_offsets: [1]`; another freezing choice (C names it in H2). Score with `scripts/evaluate.py`, table to C | H1, H2 | Dec 13 |
+| A12. Packaging script for the submission zip (code, configs, docs, `results/` JSON/CSV; no data, checkpoints, `runs/`, `outputs/`, CLAUDE.md; **also exclude `results/qrisp/a10/best.pt`**, which is in git only as the H1 exception); test that the zip passes A11 | – | Dec 11 |
+| A13. (Optional, **lowest priority now**: run only when the GPU is free of A16 / A17 / A14; Stage 1 ablation) pretrain the closer-to-Mercier variants on the 9 source scenes, same settings as A10: (a) `use_depth_mask: false`, (b) `jitter_mode: none, jitter_channels: false`. B scores them on dev (B9 commands) | – | Dec 10 |
+| A14. **Oracle and self-adapted runs** with the frozen settings (self-adaptation was C5, moved to A on Dec 7), 3 seeds each (`adapt.seed` 0 / 1 / 2): `python scripts/adapt.py --config configs/qrisp.yaml --checkpoint <H1 best.pt> --split test`, then the same with `--oracle`; also `--split adapt_dev`. Run the test scenes exactly once with the frozen settings: nothing is re-tuned after seeing test scores (hard rule 2) → **H3** | H1, H2 | Dec 12 |
+| A15. (Optional ablation, Stage 2) on dev with the frozen settings, one change at a time (in `configs/local.yaml`): **`target_blur: null` (no K; the most important ablation)**; `reject_edges: false`; `future_offsets: [1]`; another freezing choice (C names it in H2). Score with `scripts/evaluate.py`, table to C | H1, H2 | Dec 13 |
+| A16. **Fit the blur kernel K on the 9 source scenes** (needs all of them; about 1 min per scene): `python scripts/fit_blur_kernel.py --config configs/qrisp.yaml` → `results/qrisp/calibration/blur_kernel.json` (commit it). Send C the printed table: whether the per-scene kernels agree tells us if K is a renderer property | – | **Dec 8** |
+| A17. **Direction 1: narrow source model `a_narrow`**: pretrain on SunTemple, SunTempleBush and SunTempleLamps only (`configs/qrisp_narrow.yaml`, committed; A10 settings, 15–20k steps). Commit `config.yaml` + `log.jsonl` under `results/qrisp/a_narrow/`; put `best.pt` in the shared folder. Then fit its K (`fit_blur_kernel.py --config configs/qrisp_narrow.yaml --out results/qrisp/a_narrow/blur_kernel.json`). See stage2_next_directions.md §1 | – | start Dec 7, done Dec 8 |
 | Report: Related Work; appendix "data processing and reproduction" (QRISP conventions, cache, how to rerun) | – | Dec 13 |
 
 ### B — evaluation, results, figures
@@ -436,10 +452,11 @@ cut yet.
 |---|---|---|
 | B9. Generalization gap (§4): NSS vs bicubic on dev and on the source val split | H1 | Dec 7 |
 | B11. Test baselines: bicubic and pretrained NSS on the 3 test scenes, second halves (+ full for bicubic, already done) | H1 | Dec 8 |
-| B12. **Results table script**: read the evaluation JSONs → final table per scene + mean: PSNR / SSIM / LPIPS for bicubic, pretrained, adapted, oracle; Gap Closed per scene (raw dB too when the oracle gain < 0.1 dB); the linear-PSNR paper row. Build and test it now on mock JSONs | – | Dec 9 |
+| B12. **Results table script**: read the evaluation JSONs → final table per scene + mean: PSNR / SSIM / LPIPS for bicubic, pretrained, adapted, oracle; **mean ± std over the 3 seeds** for adapted and oracle; Gap Closed per scene (raw dB too when the oracle gain < 0.1 dB); LPIPS reported with equal weight to PSNR (the dev gain is in LPIPS); the linear-PSNR row. Also the Direction 1 table (`a_narrow`: pretrained / adapted / oracle on ScifiFacility, with A10 as the reference). Build and test it now on mock JSONs | – | Dec 9 |
 | B13. **Temporal stability metric** (success criterion: no new temporal artifacts), e.g. warping error between consecutive outputs vs the same quantity for HR, on valid pixels; add to the runner as an optional metric. Build and test on mock now | – | Dec 10 |
 | B10. Figures and videos: bicubic / pretrained now (after H1); adapted / oracle after H3. Zoomed crops, side-by-side video per test scene, per-frame PSNR plot | H1, H3 | Dec 13 |
 | B14. Failure-case figures (occlusion, lighting, alpha / valid masks) and (optional) the viewer | H3 | Dec 13 |
+| B16. **Direction 2, Q1 analysis script** `scripts/diagnostics/stage2_q_vs_quality.py`: for a folder of checkpoints, `Q` (from C7) next to sRGB / linear PSNR and LPIPS from the evaluation runner → `results/qrisp/stage2_dev/q_vs_quality.csv` + Spearman ρ + the Q-vs-steps plot (into `outputs/`). Start on the existing dev checkpoints; then the Q2 stopping table. See stage2_next_directions.md §2 | C7 for `Q` | Dec 9 |
 | B15. Score everything after H3 (adapted, oracle, A13 / A15 ablations) and fill the results table | H3 | Dec 12 |
 | Report: Data, Evaluation, Results tables and figures | – | Dec 13 |
 
@@ -448,9 +465,12 @@ cut yet.
 |---|---|---|
 | C1. Download ScifiFacility + the 3 test scenes (own Qualcomm account), cache ScifiFacility | – | Dec 6 |
 | C2. (Preview) A9 checkpoint on SunTempleBush: pretrained / adapted / oracle | A9 `best.pt` | Dec 6 |
-| C3. **Dev tuning** on ScifiFacility only: lr, steps, λ, freezing, `reject_edges` with `scripts/tune_adapt.py` (ready); choose by adapted dev PSNR / LPIPS, report Gap Closed | H1 | Dec 9 |
-| C4. Freeze the settings in the `adapt:` section of `configs/qrisp.yaml` → **H2** | C3 | Dec 9 |
-| C5. Self-adaptation on the 3 test scenes + dev with the frozen settings → **H3** | H2 | Dec 11 |
+| C3. **Dev tuning** on ScifiFacility only (findings §3, §8). Done: lr / steps, C1 wrong-geometry control, D1 bias diagnosis, blur kernel K (`adapt.target_blur`, `scripts/fit_blur_kernel.py`), 3 seeds. Current best: K, lr 1e-5 × 2000 | H1 | Dec 9 |
+| C7. **Direction 2 in the trainer:** `adapt.probe_frames` / `adapt.eval_every`; `Q` on held-out probe frames without gradients (held-out segments on dev; never reads HR); `best_q.pt`; mock unit test. Then the Q1 sweeps on dev (lr 1e-5 / 3e-5 / 1e-4 with K, checkpoints every 100 steps up to 3000) and the Q2 comparison. Design review with the team first | H1 | Dec 9 |
+| C8. **Stabilizers S1–S4** on dev (offsets t+1…t+4 / t+8 with K, larger batch, EMA, last-layer only), each 3 seeds; keep one only if it improves the mean without raising the std | H1 | Dec 9 |
+| C9. **Direction 1 adaptation runs:** `a_narrow` on ScifiFacility. Gap check first (go if the oracle gains ≥ 0.5 dB); then pretrained / adapted / oracle, 3 seeds; C1 control once | A17 | Dec 10 |
+| C4. Freeze the settings in the `adapt:` section of `configs/qrisp.yaml` → **H2** | C3, C7, C8 | **Dec 10** |
+| C5. ~~Self-adaptation on the test scenes~~ → moved to **A14** (Dec 7) | – | – |
 | C6. Analysis: loss vs PSNR over steps on dev, valid fraction per scene, where adaptation helps / hurts (with B14) | H3 | Dec 13 |
 | Report: Intro, Method (incl. deviations from Mercier), Results / Discussion text for Stage 2 | – | Dec 13 |
 
