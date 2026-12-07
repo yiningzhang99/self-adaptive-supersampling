@@ -178,6 +178,16 @@ def _mean(xs):
     return sum(xs) / len(xs) if xs else float("nan")
 
 
+def check_range(row: dict, device: str = "cpu"):
+    """Raise if a score is impossible (SSIM outside [-1, 1], negative LPIPS). Seen on MPS in long
+    runs (a few frames with SSIM up to 1.7, not reproducible frame by frame): score on CPU."""
+    bad = {m: row[m] for m in ("ssim", "lpips") if m in row and not math.isnan(row[m])
+           and (row[m] < (-1 if m == "ssim" else 0) - 1e-6 or row[m] > (1 if m == "ssim" else math.inf) + 1e-6)}
+    if bad:
+        raise RuntimeError(f"impossible scores {bad} at {row['scene']} frame {row['frame']} on {device}; "
+                           "rerun with --device cpu")
+
+
 def evaluate(method: Method, source: FrameSource, scenes: list[str], frames: str = "second_half",
              adapt_fraction: float = 0.5, metrics=("psnr", "ssim", "lpips"), device: str | None = None,
              verbose: bool = True) -> dict:
@@ -216,6 +226,7 @@ def evaluate(method: Method, source: FrameSource, scenes: list[str], frames: str
                     continue
                 row = {"scene": scene, "segment": seg, "frame": idx, "local": idx - s}
                 row.update({m: float(METRICS[m](out, hr)) for m in spatial})
+                check_range(row, device)
                 row[PAPER_METRIC] = float(psnr_linear(out, hr))
                 if tracker:
                     tracker.scale = out.shape[-1] // frame["color"].shape[-1]

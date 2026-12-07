@@ -136,13 +136,16 @@ python scripts/results_table.py --bicubic results/qrisp/eval/b11_bicubic_test_se
 
 | Scene | frames | PSNR bicubic → NSS | SSIM | LPIPS | tdiff |
 |---|---|---|---|---|---|
-| AbandonedSchool | 300 | 25.12 → 27.83 (+2.71) | 0.745 → 0.812 | 0.245 → 0.158 | 5.7e-3 → 1.7e-3 |
-| SeaPort | 150 | 22.79 → 25.25 (+2.46) | 0.786 → 0.852 | 0.247 → 0.168 | 5.8e-3 → 1.6e-3 |
-| SpaceShipDemo | 300 | 28.18 → 30.58 (+2.40) | 0.866 → 0.905 | 0.161 → 0.106 | 4.7e-3 → 2.4e-3 |
-| **mean over scenes** | 750 | **25.36 → 27.89 (+2.52)** | 0.799 → 0.856 | 0.217 → 0.144 | 5.4e-3 → 1.9e-3 |
+| AbandonedSchool | 300 | 25.12 → 27.83 (+2.72) | 0.742 → 0.812 | 0.245 → 0.158 | 5.7e-3 → 1.7e-3 |
+| SeaPort | 150 | 22.79 → 25.25 (+2.46) | 0.781 → 0.852 | 0.247 → 0.168 | 5.8e-3 → 1.6e-3 |
+| SpaceShipDemo | 300 | 28.20 → 30.58 (+2.38) | 0.862 → 0.905 | 0.161 → 0.106 | 4.7e-3 → 2.4e-3 |
+| **mean over scenes** | 750 | **25.37 → 27.89 (+2.52)** | 0.795 → 0.856 | 0.217 → 0.144 | 5.4e-3 → 1.9e-3 |
 
 - Bicubic second half reproduces B3 exactly (25.88 dB mean over frames).
-- Linear-RGB PSNR (paper comparison only): bicubic 28.06, NSS 30.52 dB.
+- **Score on CPU, not MPS.** A first bicubic run on MPS gave a few impossible frames (SSIM up to
+  1.7, PSNR off by up to 0.02 dB in the scene mean), not reproducible frame by frame. All B9 / B11
+  numbers here are CPU runs (NSS always ran on CPU); `evaluate` now raises on impossible scores.
+- Linear-RGB PSNR (paper comparison only): bicubic 28.07, NSS 30.52 dB.
 - Temporal: NSS removes most of the bicubic jitter shimmer (tdiff ÷3). NSS `twarp` (1.9e-3) is
   below the reference's own `twarp_ref` (2.9e-3): it is temporally *smoother* than the reference
   (over-smoothing of changes, e.g. the very low twarp on AbandonedSchool, 7e-4 vs 1.7e-3).
@@ -154,13 +157,13 @@ python scripts/results_table.py --bicubic results/qrisp/eval/b11_bicubic_test_se
   for B14 and for what Stage 2 could recover.
 
 Dev (ScifiFacility second half, 315 frames, `table_adapt_dev.md`, `eval/b11_*_adapt_dev_second_half.json`):
-bicubic 23.55 / 0.808 / 0.219, NSS 26.98 / 0.880 / 0.127 (matches A's H1 numbers); tdiff
+bicubic 23.56 / 0.808 / 0.219, NSS 26.98 / 0.880 / 0.127 (matches A's H1 numbers); tdiff
 7.8e-3 → 1.7e-3. Ready for C / B15 to add the adapted and oracle columns.
 
 ## B9. Generalization gap (`b9_generalization_gap.md`, `eval/b9_*_full.json`)
 
 Same protocol on both sides: every frame of 30-frame clips, sRGB, A10 `best.pt`. Source val =
-exactly the 44 windows Stage 1 held out (`src/eval/gap.py`; bicubic 24.75 dB over frames matches
+exactly the 44 windows Stage 1 held out (`src/eval/gap.py`; bicubic 24.76 dB over frames matches
 A's training log, 24.77), dev = all 21 ScifiFacility segments.
 
 ```
@@ -172,12 +175,12 @@ python scripts/generalization_gap.py --eval-dir runs/eval --out results/qrisp/b9
 
 | Split | frames | PSNR bicubic → NSS | gain | SSIM | LPIPS |
 |---|---|---|---|---|---|
-| source val (9 scenes, held-out clips) | 1320 | 24.98 → 27.74 | +2.77 | 0.779 → 0.843 | 0.249 → 0.160 |
-| dev ScifiFacility | 630 | 23.79 → 27.11 | **+3.32** | 0.819 → 0.883 | 0.215 → 0.126 |
-| test, second halves (B11, for reference) | 750 | 25.36 → 27.89 | +2.52 | 0.799 → 0.856 | 0.217 → 0.144 |
+| source val (9 scenes, held-out clips) | 1320 | 24.99 → 27.74 | +2.76 | 0.776 → 0.843 | 0.249 → 0.160 |
+| dev ScifiFacility | 630 | 23.79 → 27.11 | **+3.32** | 0.816 → 0.883 | 0.215 → 0.126 |
+| test, second halves (B11, for reference) | 750 | 25.37 → 27.89 | +2.52 | 0.795 → 0.856 | 0.217 → 0.144 |
 
 - **No generalization gap measured against bicubic:** NSS gains more on the unseen dev scene
-  (+3.32 dB) than on held-out clips of its own training scenes (+2.77; per source scene +2.4 to
+  (+3.32 dB) than on held-out clips of its own training scenes (+2.76; per source scene +2.4 to
   +3.6). Source val is not "easy" either: the held-out clips are different 30-frame segments of
   the same scenes, and gains per scene vary as much as dev vs source.
 - The test scenes gain less (+2.52, second halves; all three below dev), so **dev looks easier

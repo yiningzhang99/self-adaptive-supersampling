@@ -2,8 +2,8 @@
 
 | Scene | frames | Bicubic | Pretrained | Adapted (ours) | Oracle | Gap Closed (adapted / oracle gain) |
 |---|---|---|---|---|---|---|
-| ScifiFacility | 315 | 23.55 | 26.98 | TBD | TBD | TBD |
-| **mean over scenes** | 315 | 23.55 | 26.98 | TBD | TBD | TBD |
+| ScifiFacility | 315 | 23.56 | 26.98 | TBD | TBD | TBD |
+| **mean over scenes** | 315 | 23.56 | 26.98 | TBD | TBD | TBD |
 
 **SSIM ↑** (second_half frames)
 

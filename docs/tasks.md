@@ -464,18 +464,21 @@ cut yet.
 
 **B11 + B10 (part) status (Dec 7, branch `b/results-table`)**
 - B11 done: bicubic and A10 NSS on the 3 test scenes, second halves, with temporal
-  (`results/qrisp/table_test.md`, `results/qrisp/README.md` §B11). Mean over scenes: PSNR 25.36 →
-  27.89 dB (+2.52), SSIM 0.799 → 0.856, LPIPS 0.217 → 0.144, tdiff 5.4e-3 → 1.9e-3. Adapted /
+  (`results/qrisp/table_test.md`, `results/qrisp/README.md` §B11). Mean over scenes: PSNR 25.37 →
+  27.89 dB (+2.52), SSIM 0.795 → 0.856, LPIPS 0.217 → 0.144, tdiff 5.4e-3 → 1.9e-3. Adapted /
   oracle columns read TBD until H3. Dev table too (`results/qrisp/table_adapt_dev.md`, with temporal:
-  23.55 → 26.98 dB, tdiff 7.8e-3 → 1.7e-3).
+  23.56 → 26.98 dB, tdiff 7.8e-3 → 1.7e-3).
 - B10 (bicubic / pretrained part) done: crops per test scene, per-frame PSNR and tdiff plots,
   side-by-side videos of segment 0 in `outputs/b10/` (not in git). NSS blurs thin branches / text.
 - B9 done (`results/qrisp/b9_generalization_gap.md`, README §B9): same protocol (every frame of
   30-frame clips) on source val (A's 44 held-out clips) and dev. NSS − bicubic: source val
-  +2.77 dB (24.98 → 27.74), dev **+3.32** (23.79 → 27.11), test second halves +2.52. No gap
+  +2.76 dB (24.99 → 27.74), dev **+3.32** (23.79 → 27.11), test second halves +2.52. No gap
   against bicubic, dev even easier than test for the pretrained model; no re-split proposed.
   For C: judge dev headroom by the oracle gain (C3); if it is tiny, tell B before H2.
 - Fix: the temporal metric falls back to the CPU on MPS (MPS grid_sample has no border padding).
+- **Score on CPU, not MPS:** a long bicubic run on MPS gave a few impossible frames (SSIM up to
+  1.7); all bicubic runs redone on CPU (identical to B3), B4 stats re-checked on CPU (identical).
+  `evaluate` now raises on impossible scores (`check_range`).
 - Runs on the Mac: NSS on CPU ≈ 1 s/frame at 1080p, test set ≈ 1 h.
 
 ### C — Stage 2

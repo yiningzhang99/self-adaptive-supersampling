@@ -121,3 +121,12 @@ def test_temporal_errors_on_mps_match_cpu():
     ref = temporal_errors(prev, cur, prev, prev, mv, dp, dc, S)
     r = temporal_errors(*(t.to("mps") for t in (prev, cur, prev, prev, mv, dp, dc)), S)
     assert all(r[k] == pytest.approx(ref[k], rel=1e-5, abs=1e-9) for k in TEMPORAL_METRICS)
+
+
+def test_check_range_rejects_impossible_scores():
+    from src.eval.runner import check_range
+    check_range({"scene": "s", "frame": 0, "ssim": 0.9, "lpips": 0.1})
+    with pytest.raises(RuntimeError, match="impossible"):
+        check_range({"scene": "s", "frame": 0, "ssim": 1.69})
+    with pytest.raises(RuntimeError):
+        check_range({"scene": "s", "frame": 0, "lpips": -0.2})

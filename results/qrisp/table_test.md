@@ -4,17 +4,17 @@
 |---|---|---|---|---|---|---|
 | AbandonedSchool | 300 | 25.12 | 27.83 | TBD | TBD | TBD |
 | SeaPort | 150 | 22.79 | 25.25 | TBD | TBD | TBD |
-| SpaceShipDemo | 300 | 28.18 | 30.58 | TBD | TBD | TBD |
-| **mean over scenes** | 750 | 25.36 | 27.89 | TBD | TBD | TBD |
+| SpaceShipDemo | 300 | 28.20 | 30.58 | TBD | TBD | TBD |
+| **mean over scenes** | 750 | 25.37 | 27.89 | TBD | TBD | TBD |
 
 **SSIM ↑** (second_half frames)
 
 | Scene | frames | Bicubic | Pretrained | Adapted (ours) | Oracle |
 |---|---|---|---|---|---|
-| AbandonedSchool | 300 | 0.745 | 0.812 | TBD | TBD |
-| SeaPort | 150 | 0.786 | 0.852 | TBD | TBD |
-| SpaceShipDemo | 300 | 0.866 | 0.905 | TBD | TBD |
-| **mean over scenes** | 750 | 0.799 | 0.856 | TBD | TBD |
+| AbandonedSchool | 300 | 0.742 | 0.812 | TBD | TBD |
+| SeaPort | 150 | 0.781 | 0.852 | TBD | TBD |
+| SpaceShipDemo | 300 | 0.862 | 0.905 | TBD | TBD |
+| **mean over scenes** | 750 | 0.795 | 0.856 | TBD | TBD |
 
 **LPIPS ↓** (second_half frames)
 
@@ -52,4 +52,4 @@
 | SpaceShipDemo | 300 | 5.26e-03 | 5.26e-03 | TBD | TBD |
 | **mean over scenes** | 750 | 2.94e-03 | 2.94e-03 | TBD | TBD |
 
-Paper comparison only, linear-RGB PSNR mean over scenes: Bicubic 28.06 · Pretrained 30.52 · Adapted (ours) TBD · Oracle TBD (paper bicubic: 29.51 dB, test set, full segments).
+Paper comparison only, linear-RGB PSNR mean over scenes: Bicubic 28.07 · Pretrained 30.52 · Adapted (ours) TBD · Oracle TBD (paper bicubic: 29.51 dB, test set, full segments).
