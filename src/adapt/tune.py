@@ -13,6 +13,7 @@ from __future__ import annotations
 import copy
 import csv
 import itertools
+import re
 from pathlib import Path
 
 from ..data.sources import make_source
@@ -27,12 +28,18 @@ def grid_combinations(grid: dict[str, list]) -> list[dict]:
 
 
 def setting_tag(setting: dict) -> str:
-    """Folder-safe name of one setting, e.g. 'lr=1e-05_steps=200_freeze_prefix=recon.head'."""
+    """Folder-safe name of one setting, e.g. 'lr=1e-05_steps=200_freeze_prefix=recon.head';
+    dicts become 'probe=segments_every-4', file paths their stem."""
     def fmt(v):
+        if isinstance(v, dict):
+            return "+".join(f"{k}-{fmt(x)}" for k, x in v.items()) or "none"
         if isinstance(v, (list, tuple)):
             return "+".join(str(x) for x in v) or "none"
+        if isinstance(v, str) and ("/" in v or "\\" in v):
+            return Path(v).stem                                   # file settings, e.g. target_blur
         return f"{v:g}" if isinstance(v, float) else str(v)
-    return "_".join(f"{k}={fmt(v)}" for k, v in setting.items()) or "default"
+    tag = "_".join(f"{k}={fmt(v)}" for k, v in setting.items()) or "default"
+    return re.sub(r"[^A-Za-z0-9._=+-]", "-", tag)               # folder-safe on every OS
 
 
 def gap_closed(adapted: float, pretrained: float, oracle: float) -> float | None:

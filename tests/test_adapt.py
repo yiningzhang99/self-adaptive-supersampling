@@ -225,3 +225,74 @@ def test_blur_kernel_fit_recovers_kernel_and_matches_loss_convention():
     assert eq.mse(K) == pytest.approx(0.0, abs=1e-10)
     direct = float((((target - hr) ** 2).flatten(1) * w[None]).sum() / (3 * w.sum()))
     assert eq.mse(None) == pytest.approx(direct, rel=1e-6)
+
+
+# --------------------------------------------------------------------------- probe loss Q (src/adapt/probe.py)
+def test_split_probe_modes():
+    from src.adapt.probe import split_probe
+    from src.data.dataset import Window
+    ws = [Window("s", 30 * i, 30 * i + 15) for i in range(9)]
+    train, items = split_probe(ws, {"segments_every": 4}, [1, 2], 1, 8)
+    assert [it.window.start for it in items] == [0, 120, 240] and len(train) == 6
+    assert all(it.q_from == it.window.start + 1 for it in items)
+    train, items = split_probe([Window("s", 0, 150)], {"frames": 20}, [1, 2], 1, 8)
+    assert train == [Window("s", 0, 130)] and items[0].q_from == 130 and items[0].window.end == 150
+    assert split_probe(ws, None, [1, 2], 1, 8) == (ws, [])
+    with pytest.raises(ValueError):                                   # 2 probe frames, offsets up to 2
+        split_probe([Window("s", 0, 150)], {"frames": 2}, [1, 2], 1, 8)
+    with pytest.raises(ValueError):                                   # every segment a probe
+        split_probe(ws[:1], {"segments_every": 4}, [1, 2], 1, 8)
+
+
+class _Replay(torch.nn.Module):
+    """Fake model whose step returns given HR images in order (probe_loss only calls step)."""
+    def __init__(self, images):
+        super().__init__()
+        self.images, self.i = images, 0
+
+    def step(self, frame, state=None):
+        out = self.images[self.i % len(self.images)].unsqueeze(0)
+        self.i += 1
+        return out, state, {}
+
+
+class _NoHR:
+    """Source wrapper that fails if HR is requested."""
+    def __init__(self, src):
+        self.src = src
+
+    def load_frame(self, scene, idx, with_hr=True):
+        assert not with_hr, "probe loss requested HR"
+        return self.src.load_frame(scene, idx, with_hr=False)
+
+
+def test_probe_loss_ranks_reference_first_and_never_reads_hr(tiny_root):
+    from src.adapt.probe import ProbeItem, probe_loss
+    from src.data.dataset import Window
+    src = MockSource(tiny_root)
+    item = ProbeItem(Window("tiny", 14, 24), 16)                     # moving frames 16-23
+    hr = [src.load_frame("tiny", i)["hr"] for i in range(14, 24)]
+    q = {name: probe_loss(_Replay(imgs), _NoHR(src), [item], [1, 2], 2, 0.05, False, None, "cpu")
+         for name, imgs in [("hr", hr), ("shift", [torch.roll(h, 3, dims=-1) for h in hr]),
+                            ("blur", [torch.nn.functional.avg_pool2d(h[None], 5, 1, 2)[0] for h in hr])]}
+    assert q["hr"]["Q"] < q["blur"]["Q"] < q["shift"]["Q"]
+    assert q["hr"]["q_frames"] == 24 - 2 - 16 and q["hr"]["q_valid"] > 0
+
+
+def test_trainer_logs_q_and_keeps_best_q(tiny_root, tmp_path):
+    """Probe frames are excluded from training; Q logged at step 0 and every eval_every steps."""
+    import json
+    cfg = _cfg(tiny_root, steps=2, probe={"frames": 4}, eval_every=1, save_steps=True)
+    tr = build_adapt(cfg, "tiny", _pretrained(tmp_path), tmp_path / "run", device="cpu")
+    ds = tr.train_loader.dataset
+    assert max(s for _, s in ds.starts) + ds.clip_len <= 8           # adaptation half [0, 12), probes 8-11
+    tr.run(2)
+    qs = [r for r in map(json.loads, (tmp_path / "run" / "log.jsonl").read_text(encoding="utf-8").splitlines())
+          if "Q" in r]
+    assert [r["step"] for r in qs] == [0, 1, 2]
+    assert tr.best_val == min(r["Q"] for r in qs)
+    for name in ("best_q", "last", "step_0", "step_1", "step_2"):
+        assert (tmp_path / "run" / f"{name}.pt").exists()
+    with pytest.raises(ValueError):                                  # probe without eval_every
+        build_adapt(_cfg(tiny_root, probe={"frames": 4}), "tiny", _pretrained(tmp_path), tmp_path / "r2",
+                    device="cpu")

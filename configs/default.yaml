@@ -48,6 +48,10 @@ adapt:                       # Stage 2 (reference-free). Tune on adapt_dev ONLY.
   reject_edges: true         # also drop samples near depth edges (B7: +0.3-4.6 dB signal on QRISP)
   target_variant: correct    # ablation only: wrong target geometry (negated_mv | zero_mv | flip_mv_y | flip_jitter_y)
   target_blur: null          # degradation-aware loss: JSON with the blur kernel K (P(K*H) vs I_k); null = off
+  probe: null                # held-out probe loss Q (src/adapt/probe.py): null = off,
+                             #   {segments_every: 4} (dev) or {frames: 20} (test scenes)
+  eval_every: 0              # Q every N steps (and at step 0) -> log.jsonl, best_q.pt; needs probe
+  save_steps: false          # with probe: also keep step_<N>.pt at every evaluation (Q1 sweeps)
   clip_len: 8                # frame 0 warm-up, last 2 frames only targets -> 5 supervised outputs
   crop_hr: 128
   batch_size: 4

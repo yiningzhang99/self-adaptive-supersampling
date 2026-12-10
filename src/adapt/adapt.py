@@ -14,9 +14,12 @@
                                              ▼
        scripts/evaluate.py --method nss --checkpoint runs/adapt/<run>/{scene}/last.pt --frames second_half
 
-One model per scene (offline adaptation on the scene's adaptation frames). No validation during
-adaptation (val_loader=None, only last.pt is kept): dev-scene scores come from scripts/evaluate.py,
-the same code as the final scoring. Hyperparameters are tuned on the dev scene only.
+One model per scene (offline adaptation on the scene's adaptation frames). Dev-scene scores come
+from scripts/evaluate.py, the same code as the final scoring. Hyperparameters are tuned on the dev
+scene only. Optional (cfg['adapt']['probe'], default off): part of the adaptation frames is held
+out as probes, and every `eval_every` steps (and at step 0) the reference-free probe loss Q
+(src/adapt/probe.py) is logged; the checkpoint with the lowest Q is kept as best_q.pt, and with
+`save_steps` every evaluated step as step_<N>.pt. No HR is read for Q.
 
 OracleTrainer is the reference-fine-tuned upper bound: identical data frames, crops, steps, lr,
 freezing and anchor; only the data term is replaced by Stage 1's L1 against HR (first halves only,
@@ -39,6 +42,7 @@ from ..train.base_trainer import BaseTrainer
 from ..train.losses import l1_sequence_loss
 from ..train.stage1 import seed_everything
 from .losses import anchor_penalty, future_l2_loss
+from .probe import probe_loss, split_probe
 
 
 class SelfAdaptTrainer(BaseTrainer):
@@ -46,17 +50,42 @@ class SelfAdaptTrainer(BaseTrainer):
 
     The model passed in must already hold the pretrained weights: θ0 is recorded at construction.
     Section keys (cfg['adapt']): lr, steps, anchor_lambda, freeze_prefix, future_offsets,
-    warmup_frames, rel_threshold, reject_edges, amp, log_every.
+    warmup_frames, rel_threshold, reject_edges, target_blur, amp, log_every; probe, eval_every,
+    save_steps (probe loss Q, see src/adapt/probe.py).
     """
     uses_hr = False
+    val_key, val_mode, best_name = "Q", "min", "best_q"     # checkpoint selection by the probe loss
 
-    def __init__(self, model, train_loader, section: dict, run_dir, scale: int, device: str | None = None):
+    def __init__(self, model, train_loader, section: dict, run_dir, scale: int, device: str | None = None,
+                 source=None, probe_items=None):
         self.scale = int(scale)
         self.frozen = freeze_parameters(model, section.get("freeze_prefix") or [])
         super().__init__(model, train_loader, None, section, run_dir, device)
         self.theta0 = {n: p.detach().clone() for n, p in self.model.named_parameters() if p.requires_grad}
         self.anchor_lambda = float(section.get("anchor_lambda", 0.0))
         self.blur_kernel = load_blur_kernel(section.get("target_blur"))
+        self.source, self.probe_items = source, list(probe_items or [])
+        eval_every = int(section.get("eval_every", 0) or 0)
+        if self.probe_items and eval_every <= 0:
+            raise ValueError("adapt.probe is set but adapt.eval_every is 0")
+        # without probes: only last.pt, saved at the last step (run() always validates there); with probes:
+        # Q at step 0 and every eval_every steps
+        self.val_every = eval_every if self.probe_items else 10 ** 12
+        self.validate_at_start = bool(self.probe_items)
+
+    def validate(self) -> dict:
+        """Probe loss Q (reference-free); {} when no probes are configured."""
+        if not self.probe_items:
+            return {}
+        c = self.cfg
+        return probe_loss(self.model, self.source, self.probe_items, c.get("future_offsets", (1, 2)), self.scale,
+                          float(c.get("rel_threshold", 0.05)), bool(c.get("reject_edges", False)),
+                          self.blur_kernel, self.device, self.use_amp)
+
+    def _validate_and_save(self):
+        super()._validate_and_save()
+        if self.probe_items and self.cfg.get("save_steps"):
+            self.save_checkpoint(f"step_{self.step}")
 
     def data_term(self, outputs, clip) -> tuple:
         """Future-sample L2. outputs (B,T,3,H,W). Refuses clips that carry HR (hard rule 2)."""
@@ -166,6 +195,8 @@ def build_adapt(cfg: dict, scene: str, checkpoint: str | Path, run_dir: str | Pa
     source = make_source(cfg)
     trainer_cls = OracleTrainer if oracle else SelfAdaptTrainer
     windows = adaptation_windows(source, scene, float(cfg["splits"]["test_adapt_fraction"]))
+    windows, probes = split_probe(windows, ac.get("probe"), ac.get("future_offsets", (1, 2)),
+                                  int(ac.get("warmup_frames", 1)), int(ac["clip_len"]))
     ds = ClipDataset(source, windows, clip_len=int(ac["clip_len"]), crop_hr=int(ac["crop_hr"]),
                      with_hr=trainer_cls.uses_hr, samples_per_epoch=1000 * int(ac["batch_size"]),
                      seed=int(ac.get("seed", 0)))
@@ -181,6 +212,8 @@ def build_adapt(cfg: dict, scene: str, checkpoint: str | Path, run_dir: str | Pa
     (run_dir / "adapt.yaml").write_text(yaml.safe_dump(
         {"scene": scene, "checkpoint": str(checkpoint), "oracle": oracle, "adapt": ac,
          "dataset": cfg["dataset"]["name"]}, sort_keys=False), encoding="utf-8")
-    print(f"{'oracle' if oracle else 'self-adapt'} {scene}: {len(windows)} segments, "
-          f"{len(ds.starts)} clip starts, frames per segment {[w.end - w.start for w in windows][:3]}...")
-    return trainer_cls(model, loader, ac, run_dir, scale=source.conventions.scale, device=device)
+    print(f"{'oracle' if oracle else 'self-adapt'} {scene}: {len(windows)} training windows, "
+          f"{len(ds.starts)} clip starts, frames per window {[w.end - w.start for w in windows][:3]}..., "
+          f"{len(probes)} probe items")
+    return trainer_cls(model, loader, ac, run_dir, scale=source.conventions.scale, device=device,
+                       source=source, probe_items=probes)

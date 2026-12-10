@@ -31,6 +31,11 @@ FRAME_KEYS = ("color", "depth", "mv", "jitter", "hr")
 
 
 class BaseTrainer(ABC):
+    # Checkpoint selection: validate() returns a dict with `val_key`; the best value (max or min
+    # by `val_mode`) is saved as `<best_name>.pt`. Stage 1: val_psnr, max, best.pt.
+    val_key, val_mode, best_name = "val_psnr", "max", "best"
+    validate_at_start = False        # also validate (and possibly save best) before the first step
+
     def __init__(self, model: NSSModel, train_loader, val_loader, section: dict, run_dir: str | Path,
                  device: str | None = None):
         """
@@ -51,7 +56,8 @@ class BaseTrainer(ABC):
         self.scaler = torch.amp.GradScaler("cuda", enabled=self.use_amp)
         self.optimizer = self.configure_optimizer()
         self.step = 0
-        self.best_val = -float("inf")
+        self.best_val = -float("inf") if self.val_mode == "max" else float("inf")
+        self.val_every = int(section.get("val_every", 1000))
         self.log_file = self.run_dir / "log.jsonl"
 
     # ------------------------------------------------------------------ hooks
@@ -134,9 +140,11 @@ class BaseTrainer(ABC):
               flush=True)
 
     def run(self, max_steps: int):
-        """Train until `max_steps` total steps. Validates every val_every steps and at the end,
-        keeping last.pt and best.pt (by val_psnr)."""
-        log_every, val_every = int(self.cfg.get("log_every", 50)), int(self.cfg.get("val_every", 1000))
+        """Train until `max_steps` total steps. Validates every `val_every` steps and at the end
+        (and at step 0 if validate_at_start), keeping last.pt and <best_name>.pt (by val_key)."""
+        log_every, val_every = int(self.cfg.get("log_every", 50)), self.val_every
+        if self.step == 0 and self.validate_at_start:
+            self._validate_and_save()
         t0, window = time.time(), []
         while self.step < max_steps:
             for clip in self.train_loader:
@@ -159,7 +167,8 @@ class BaseTrainer(ABC):
         val = self.validate()
         if val:
             self.log(val)
-            if val["val_psnr"] > self.best_val:
-                self.best_val = val["val_psnr"]
-                self.save_checkpoint("best")
+            v = val[self.val_key]
+            if (v > self.best_val) if self.val_mode == "max" else (v < self.best_val):
+                self.best_val = v
+                self.save_checkpoint(self.best_name)
         self.save_checkpoint("last")

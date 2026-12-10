@@ -58,17 +58,38 @@ def future_l2_loss(outputs: torch.Tensor, clip: dict, offsets, warmup_frames: in
         raise ValueError(f"clip of {T} frames too short for warmup {warmup_frames} and offsets {offsets}")
     sq_err, n_valid, n_total = outputs.new_zeros((), dtype=torch.float32), 0.0, 0
     for t in range(warmup_frames, last_t + 1):
-        pred_t = outputs[:, t].float()
-        if blur_kernel is not None:
-            pred_t = blur_hr(pred_t, blur_kernel.float())
-        for o in offsets:
-            k = t + o
-            pred_lr, valid = project_future(pred_t, clip, t, k, scale, rel_threshold, reject_edges)
-            sq_err = sq_err + (((pred_lr - clip["color"][:, k].float()) ** 2) * valid).sum()
-            n_valid += float(valid.sum())
-            n_total += valid.numel()
+        e, n, tot = future_sq_err(outputs[:, t], clip, t, offsets, scale, rel_threshold, reject_edges,
+                                  blur_kernel)
+        sq_err, n_valid, n_total = sq_err + e, n_valid + n, n_total + tot
     loss = sq_err / (3.0 * max(n_valid, 1.0))
     return loss, {"l2": float(loss.detach()), "valid_frac": n_valid / max(n_total, 1)}
+
+
+def future_sq_err(pred_t: torch.Tensor, clip: dict, t: int, offsets, scale: int,
+                  rel_threshold: float = 0.05, reject_edges: bool = False,
+                  blur_kernel: torch.Tensor | None = None) -> tuple[torch.Tensor, float, int]:
+    """Summed squared error of one prediction H_t against its future samples.  [Ours]
+
+    Shared by the training loss (future_l2_loss) and the held-out probe loss Q (src/adapt/probe.py).
+    Args:
+        pred_t (B, 3, H, W): model output at clip frame t.
+        clip: color / mv / depth / jitter with T > t + max(offsets).
+        offsets, scale, rel_threshold, reject_edges, blur_kernel: as in future_l2_loss.
+    Returns:
+        sq_err: scalar tensor, sum over valid samples and channels of (P_{k->t}(K*H_t) - I_k)^2;
+        n_valid: number of valid samples (float); n_total: number of traced samples.
+    """
+    pred_t = pred_t.float()
+    if blur_kernel is not None:
+        pred_t = blur_hr(pred_t, blur_kernel.float())
+    sq_err, n_valid, n_total = pred_t.new_zeros(()), 0.0, 0
+    for o in offsets:
+        k = t + int(o)
+        pred_lr, valid = project_future(pred_t, clip, t, k, scale, rel_threshold, reject_edges)
+        sq_err = sq_err + (((pred_lr - clip["color"][:, k].float()) ** 2) * valid).sum()
+        n_valid += float(valid.sum())
+        n_total += valid.numel()
+    return sq_err, n_valid, n_total
 
 
 def anchor_penalty(model: torch.nn.Module, theta0: dict[str, torch.Tensor]) -> torch.Tensor:
