@@ -83,7 +83,7 @@ def test_extra_metric_column_and_csv(four, tmp_path):
     assert t["rows"][0]["values"]["adapted"]["temporal"] == 0.01
     assert t["rows"][0]["values"]["bicubic"]["temporal"] is None
     p = write_csv(t, tmp_path / "t.csv")
-    rows = list(csv.DictReader(p.open()))
+    rows = list(csv.DictReader(p.open(encoding="utf-8")))
     gap = [r for r in rows if r["scene"] == "A" and r["method"] == "gap" and r["metric"] == "gap_closed"]
     assert len(gap) == 1 and float(gap[0]["value"]) == pytest.approx(0.5)
 
@@ -98,8 +98,8 @@ def test_script_end_to_end(four, tmp_path):
     for m, p in paths.items():
         cmd += [f"--{m}", str(p)]
     subprocess.run(cmd, check=True, capture_output=True)
-    assert "Gap Closed" in (tmp_path / "table.md").read_text()
-    assert json.loads((tmp_path / "table.json").read_text())["rows"][0]["gap_closed"] == pytest.approx(0.5)
+    assert "Gap Closed" in (tmp_path / "table.md").read_text(encoding="utf-8")
+    assert json.loads((tmp_path / "table.json").read_text(encoding="utf-8"))["rows"][0]["gap_closed"] == pytest.approx(0.5)
 
 
 def seeded(psnrs: list[float], lpips: list[float]):
@@ -159,5 +159,5 @@ def test_script_with_seeds(tmp_path):
     subprocess.run([sys.executable, str(ROOT / "scripts" / "results_table.py"), "--pretrained", str(pre),
                     "--adapted", *map(str, paths), "--reference", str(pre), "--reference-label", "A10",
                     "--out", str(out)], check=True, capture_output=True)
-    md = (tmp_path / "t.md").read_text()
+    md = (tmp_path / "t.md").read_text(encoding="utf-8")
     assert "28.50 ± 0.14" in md and "A10" in md

@@ -50,5 +50,5 @@ def test_gap_script_end_to_end(tmp_path):
     root = Path(__file__).resolve().parents[1]
     subprocess.run([sys.executable, str(root / "scripts" / "generalization_gap.py"), "--eval-dir", str(tmp_path),
                     "--out", str(tmp_path / "gap")], check=True, capture_output=True)
-    assert json.loads((tmp_path / "gap.json").read_text())["summary"]["gain_drop_psnr"] == 1
-    assert "+3.00" in (tmp_path / "gap.md").read_text()
+    assert json.loads((tmp_path / "gap.json").read_text(encoding="utf-8"))["summary"]["gain_drop_psnr"] == 1
+    assert "+3.00" in (tmp_path / "gap.md").read_text(encoding="utf-8")
