@@ -123,3 +123,68 @@ Mean over target frames (PSNR, linear RGB); `kept` = fraction of samples passing
 - Compared with mock (coverage 0.72–0.97, kept 0.91–0.93), coverage (0.4–0.6) and kept
   (0.4–0.7) are low on QRISP: fewer than half of the HR pixels get a target. Stage 2 will
   supervise only those pixels.
+
+## B11. Test baselines with the A10 checkpoint (`table_test.md`, `eval/b11_*.json`)
+
+Test scenes, second halves (750 frames), sRGB, with the temporal metric (B13):
+
+```
+python scripts/evaluate.py --config configs/qrisp.yaml --method bicubic --split test --frames second_half --metrics psnr ssim lpips temporal --device mps --name b11_bicubic_test_second_half
+python scripts/evaluate.py --config configs/qrisp.yaml --method nss --checkpoint results/qrisp/a10/best.pt --split test --frames second_half --metrics psnr ssim lpips temporal --device cpu --name b11_pretrained_test_second_half
+python scripts/results_table.py --bicubic results/qrisp/eval/b11_bicubic_test_second_half.json --pretrained results/qrisp/eval/b11_pretrained_test_second_half.json --out results/qrisp/table_test
+```
+
+| Scene | frames | PSNR bicubic → NSS | SSIM | LPIPS | tdiff |
+|---|---|---|---|---|---|
+| AbandonedSchool | 300 | 25.12 → 27.83 (+2.72) | 0.742 → 0.812 | 0.245 → 0.158 | 5.7e-3 → 1.7e-3 |
+| SeaPort | 150 | 22.79 → 25.25 (+2.46) | 0.781 → 0.852 | 0.247 → 0.168 | 5.8e-3 → 1.6e-3 |
+| SpaceShipDemo | 300 | 28.20 → 30.58 (+2.38) | 0.862 → 0.905 | 0.161 → 0.106 | 4.7e-3 → 2.4e-3 |
+| **mean over scenes** | 750 | **25.37 → 27.89 (+2.52)** | 0.795 → 0.856 | 0.217 → 0.144 | 5.4e-3 → 1.9e-3 |
+
+- Bicubic second half reproduces B3 exactly (25.88 dB mean over frames).
+- **Score on CPU, not MPS.** A first bicubic run on MPS gave a few impossible frames (SSIM up to
+  1.7, PSNR off by up to 0.02 dB in the scene mean), not reproducible frame by frame. All B9 / B11
+  numbers here are CPU runs (NSS always ran on CPU); `evaluate` now raises on impossible scores.
+- Linear-RGB PSNR (paper comparison only): bicubic 28.07, NSS 30.52 dB.
+- Temporal: NSS removes most of the bicubic jitter shimmer (tdiff ÷3). NSS `twarp` (1.9e-3) is
+  below the reference's own `twarp_ref` (2.9e-3): it is temporally *smoother* than the reference
+  (over-smoothing of changes, e.g. the very low twarp on AbandonedSchool, 7e-4 vs 1.7e-3).
+- Per segment the gain is fairly uniform (+2 to +3 dB), but the absolute level varies a lot:
+  AbandonedSchool seg 0 (dense foliage) 22.8 dB vs seg 1 32.9 dB; SpaceShipDemo seg 1 drops from
+  ~35 to ~20 dB at its end (both methods, `outputs/b10/psnr_test.png`).
+- Visual (`outputs/b10/crops_*`, frame 225 of segment 0, box = largest bicubic error): NSS removes
+  the jitter aliasing but blurs thin branches and small text (AbandonedSchool) → a candidate
+  for B14 and for what Stage 2 could recover.
+
+Dev (ScifiFacility second half, 315 frames, `table_adapt_dev.md`, `eval/b11_*_adapt_dev_second_half.json`):
+bicubic 23.56 / 0.808 / 0.219, NSS 26.98 / 0.880 / 0.127 (matches A's H1 numbers); tdiff
+7.8e-3 → 1.7e-3. Ready for C / B15 to add the adapted and oracle columns.
+
+## B9. Generalization gap (`b9_generalization_gap.md`, `eval/b9_*_full.json`)
+
+Same protocol on both sides: every frame of 30-frame clips, sRGB, A10 `best.pt`. Source val =
+exactly the 44 windows Stage 1 held out (`src/eval/gap.py`; bicubic 24.76 dB over frames matches
+A's training log, 24.77), dev = all 21 ScifiFacility segments.
+
+```
+python scripts/evaluate.py --config configs/qrisp.yaml --method bicubic --split source_val --frames full --device mps --name b9_bicubic_source_val_full
+python scripts/evaluate.py --config configs/qrisp.yaml --method nss --checkpoint results/qrisp/a10/best.pt --split source_val --frames full --device cpu --name b9_pretrained_source_val_full
+(same with --split adapt_dev, names b9_*_adapt_dev_full)
+python scripts/generalization_gap.py --eval-dir runs/eval --out results/qrisp/b9_generalization_gap
+```
+
+| Split | frames | PSNR bicubic → NSS | gain | SSIM | LPIPS |
+|---|---|---|---|---|---|
+| source val (9 scenes, held-out clips) | 1320 | 24.99 → 27.74 | +2.76 | 0.776 → 0.843 | 0.249 → 0.160 |
+| dev ScifiFacility | 630 | 23.79 → 27.11 | **+3.32** | 0.816 → 0.883 | 0.215 → 0.126 |
+| test, second halves (B11, for reference) | 750 | 25.37 → 27.89 | +2.52 | 0.795 → 0.856 | 0.217 → 0.144 |
+
+- **No generalization gap measured against bicubic:** NSS gains more on the unseen dev scene
+  (+3.32 dB) than on held-out clips of its own training scenes (+2.76; per source scene +2.4 to
+  +3.6). Source val is not "easy" either: the held-out clips are different 30-frame segments of
+  the same scenes, and gains per scene vary as much as dev vs source.
+- The test scenes gain less (+2.52, second halves; all three below dev), so **dev looks easier
+  for the pretrained model than test**. Stage 2 headroom on dev may be smaller than on test.
+- **No re-split proposed.** What matters for Stage 2 is the oracle gain on dev (C3): as long as
+  the oracle gains clearly more than 0.1 dB over pretrained, dev can tune Stage 2. If C finds
+  the dev oracle gain tiny, re-check with a test-like dev scene (B4 runner-up) before H2.

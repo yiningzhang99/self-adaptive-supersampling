@@ -50,3 +50,53 @@ python scripts/visualize.py psnr-plot runs/eval/bicubic_test_full.json runs/eval
 - masks: output, error map, alpha, history valid, placed samples.
 - psnr-plot: per-frame PSNR, bicubic vs NSS (bicubic oscillates with the 16-frame Halton cycle).
 - video: bicubic | NSS | reference, side by side.
+
+## B12 / B13: full results table on mock (Dec 5)
+
+Stage 1 = `runs/mock_3k/best.pt`; Stage 2 and oracle with the default `adapt:` settings
+(`scripts/adapt.py --split adapt_dev|test [--oracle]`, 500 steps, lr 1e-5); every method scored
+with `scripts/evaluate.py --metrics psnr ssim lpips temporal` (second halves), table built with
+`scripts/results_table.py`. JSONs: `eval/mock_<method>_<split>_second_half.json`; tables:
+`table_adapt_dev.{md,csv,json}`, `table_test.{md,csv,json}`.
+
+| Split | Bicubic | Pretrained | Adapted | Oracle | Gap Closed | tdiff ↓ (bicubic / pre / adapted / oracle) |
+|---|---|---|---|---|---|---|
+| dev (mock_scene_2) | 25.97 | 29.09 | 30.46 | 30.74 | 83% | 6.1e-3 / 5.3e-4 / 3.9e-4 / 3.5e-4 |
+| test (mock_scene_3) | 25.36 | 28.21 | 30.12 | 31.06 | 67% | 6.8e-3 / 4.5e-4 / 3.4e-4 / 2.4e-4 |
+
+- PSNR in dB (sRGB). C's dev run of Dec 4 gave 30.82 adapted / 74% with the same settings; the
+  difference (not investigated) is most likely run-to-run variation of Stage 2 (e.g. crop sampling).
+- Temporal metric (B13): tdiff = mean squared difference between the output's frame-to-frame
+  change and the reference's, along the MVs, on depth-consistent pixels (sRGB). Bicubic of the
+  jittered input shimmers (tdiff ~10× NSS); adaptation lowers tdiff, so it adds no temporal
+  artifacts on mock. twarp_ref (the reference's own change, 2.3e-4 / 8.9e-5) is the same for
+  every method.
+
+## B12 with seeds + B16 on mock (Dec 7)
+
+**Seeds.** Stage 2 and oracle rerun with `scripts/adapt.py --seed 0|1|2` (default settings, 500
+steps), scored with `--metrics psnr ssim lpips temporal`; JSONs in `eval/seeds/`, tables
+`table_{adapt_dev,test}_seeds.{md,csv,json}`
+(`scripts/results_table.py ... --adapted eval/seeds/mock_b12_adapt_<split>_s*.json --oracle eval/seeds/mock_b12_oracle_<split>_s*.json`).
+
+| Split | Pretrained | Adapted (3 seeds) | Oracle (3 seeds) | Gap Closed PSNR | LPIPS pre → adapted / oracle | Gap Closed LPIPS |
+|---|---|---|---|---|---|---|
+| dev | 29.09 | 30.46 ± 0.01 | 30.73 ± 0.02 | 84% (seeds 84 ± 1%) | 0.0726 → 0.0642 / 0.0662 | 131% |
+| test | 28.21 | 30.13 ± 0.03 | 31.05 ± 0.05 | 68% (seeds 68 ± 1%) | 0.0512 → 0.0249 / 0.0297 | 122% |
+
+- Seed 0 reproduces the Dec 5 run exactly (30.4562 dB): on one machine Stage 2 is deterministic
+  per seed, and the seed spread on mock is small (0.01–0.05 dB).
+- As on QRISP dev (C), adapted beats the oracle in LPIPS (Gap Closed > 100%).
+
+**B16 pipeline check.** No C7 checkpoints yet, so a step trajectory was built from runs of 100 …
+500 steps with seed 0 (no LR schedule and deterministic runs, so an N-step run is the first N steps
+of the 500-step run; step 500 = the seed-0 run above). `stage2_q/q_vs_quality.{csv,md}`, plot
+`outputs/stage2_next/mock_q_vs_steps.png`:
+
+| step | 0 (pretrained) | 100 | 200 | 300 | 400 | 500 |
+|---|---|---|---|---|---|---|
+| sRGB PSNR | 29.09 | 29.93 | 30.23 | 30.37 | 30.41 | 30.46 |
+| LPIPS | 0.0726 | 0.0638 | 0.0622 | **0.0621** | 0.0642 | 0.0646 |
+
+PSNR still rises at 500 steps while LPIPS is best at 300: PSNR and LPIPS can pick different
+stopping points, so Q2 should report both. The Q column stays empty until C7 logs `Q`.

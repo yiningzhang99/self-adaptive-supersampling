@@ -1,7 +1,7 @@
 # Report draft: Data and Evaluation sections (owner: B)
 
-Draft for the final report (due Dec 16). Numbers marked **TBD** need A's pretrained checkpoint
-(B9) or C's Stage 2 / oracle runs; everything else is measured. Sources for every number:
+Draft for the final report (due Dec 16). Numbers marked **TBD** need C's Stage 2 / oracle runs
+(H3); everything else is measured (pretrained = A10 `best.pt`). Sources for every number:
 `results/qrisp/README.md` and `results/mock/README.md`.
 
 ---
@@ -109,24 +109,43 @@ reference-free adaptation recovers.
 
 **Results (scored second halves, sRGB).**
 
-| Method | PSNR | SSIM | LPIPS ↓ | PSNR, linear, mean over scenes (paper comparison) |
-|---|---|---|---|---|
-| Bicubic | 25.37 | 0.795 | 0.217 | 28.07 (full set: 29.22; paper: 29.51) |
-| Pretrained NSS | TBD | TBD | TBD | TBD |
-| Adapted NSS | TBD | TBD | TBD | TBD |
-| Oracle | TBD | TBD | TBD | TBD |
+| Method | PSNR | SSIM | LPIPS ↓ | tdiff ↓ | PSNR, linear, mean over scenes (paper comparison) |
+|---|---|---|---|---|---|
+| Bicubic | 25.37 | 0.795 | 0.217 | 5.4e-3 | 28.07 (full set: 29.22; paper: 29.51) |
+| Pretrained NSS | 27.89 | 0.856 | 0.144 | 1.9e-3 | 30.52 |
+| Adapted NSS | TBD | TBD | TBD | TBD | TBD |
+| Oracle | TBD | TBD | TBD | TBD | TBD |
+
+Per scene (sRGB PSNR, bicubic → pretrained): AbandonedSchool 25.12 → 27.83, SeaPort 22.79 →
+25.25, SpaceShipDemo 28.20 → 30.58 dB. The pretrained model gains +2.4 to +2.7 dB on every scene.
+
+**Temporal stability.** Since NSS is recurrent, adaptation could add flicker that per-frame
+metrics miss. For consecutive scored frames we warp the previous output and the previous
+reference to the current frame with the MVs, keep pixels that are inside the frame and pass a
+depth test, and measure how much the output changes along the motion beyond what the reference
+changes: tdiff = mean((D_out − D_ref)²), with D = x_t − warp(x_{t−1}) in sRGB (0 when the output
+changes exactly like the reference). It uses only references of scored frames. Bicubic flickers
+with the camera jitter (tdiff 5.4e-3); the pretrained model removes most of it (1.9e-3). Its own
+frame-to-frame change (1.9e-3) is even below the reference's (2.9e-3): it is temporally smoother
+than the reference.
 
 Per scene, bicubic (sRGB PSNR, second half): AbandonedSchool 25.12, SeaPort 22.79,
 SpaceShipDemo 28.20 dB. SeaPort is the hardest scene and SpaceShipDemo the easiest; even the
 native 1080p render scores only 32.0 dB against the reference over the full set (35.5 dB in
 linear RGB), because the reference is supersampled.
 
-**Generalization gap (B9, TBD).** Adaptation can only help if the pretrained model is worse on an
-unseen scene than on the scenes it was trained on. We measure NSS − bicubic PSNR on the source
-validation clips and on the dev scene. On synthetic data the gap is 31.98 dB (source validation)
-vs 29.09 dB (dev) vs 28.21 dB (test).
+**Generalization gap.** Adaptation can only help if the pretrained model is worse on an unseen
+scene than on the scenes it was trained on. We score the source validation clips (the 44 clips
+held out from Stage 1, 1320 frames) and the dev scene (630 frames) with the same protocol, every
+frame of the 30-frame clips. NSS gains +2.76 dB over bicubic on source validation (24.99 → 27.74)
+and +3.32 dB on the dev scene (23.79 → 27.11); on the test second halves it gains +2.52 dB.
+Measured against bicubic, the pretrained model therefore generalizes to the unseen dev scene as
+well as to new clips of its training scenes, and the test scenes are somewhat harder than dev.
+Whether there is room for adaptation is measured directly by the oracle gain (TBD).
 
-**Qualitative results (B10, TBD).** Zoomed crops and side-by-side videos of bicubic, pretrained,
-adapted and reference frames (`scripts/visualize.py`). On synthetic data the pretrained model is
-sharper than bicubic in PSNR / SSIM but smoother than the reference, which shows up as a worse
-LPIPS.
+**Qualitative results.** Zoomed crops and side-by-side videos of bicubic, pretrained, (adapted,
+TBD) and reference frames (`scripts/visualize.py`, `outputs/b10/`). The pretrained model removes
+the jagged, flickering edges of bicubic but blurs thin structures, such as bare branches and
+small text in AbandonedSchool, which the reference shows sharply. Per-frame PSNR follows the
+content: both methods drop together, e.g. from about 35 to 20 dB at the end of the second
+SpaceShipDemo segment, and the pretrained model stays 2–3 dB above bicubic throughout.

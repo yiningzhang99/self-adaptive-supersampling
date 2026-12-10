@@ -1,0 +1,224 @@
+{
+ "frames": "second_half",
+ "scenes": [
+  "ScifiFacility"
+ ],
+ "metrics": [
+  "psnr",
+  "ssim",
+  "lpips",
+  "tdiff",
+  "twarp",
+  "twarp_ref"
+ ],
+ "methods": [
+  "bicubic",
+  "pretrained",
+  "adapted",
+  "oracle"
+ ],
+ "n_seeds": {
+  "bicubic": 1,
+  "pretrained": 1,
+  "adapted": 0,
+  "oracle": 0
+ },
+ "rows": [
+  {
+   "scene": "ScifiFacility",
+   "n_frames": 315,
+   "values": {
+    "bicubic": {
+     "psnr": 23.560429842509922,
+     "ssim": 0.8082520600349185,
+     "lpips": 0.21942172963467854,
+     "tdiff": 0.007793120260597492,
+     "twarp": 0.0075072684423478486,
+     "twarp_ref": 0.0016282859107879537
+    },
+    "pretrained": {
+     "psnr": 26.978776271759518,
+     "ssim": 0.8798284532531859,
+     "lpips": 0.12683239728212356,
+     "tdiff": 0.0017118231858860157,
+     "twarp": 0.001381726350286242,
+     "twarp_ref": 0.0016282859107879537
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
+    },
+    "lpips": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
+    }
+   },
+   "adapted_gain": null,
+   "oracle_gain": null,
+   "gap_closed": null
+  },
+  {
+   "scene": "mean",
+   "n_frames": 315,
+   "values": {
+    "bicubic": {
+     "psnr": 23.560429842509922,
+     "ssim": 0.8082520600349185,
+     "lpips": 0.21942172963467854,
+     "tdiff": 0.007793120260597492,
+     "twarp": 0.0075072684423478486,
+     "twarp_ref": 0.0016282859107879537
+    },
+    "pretrained": {
+     "psnr": 26.978776271759518,
+     "ssim": 0.8798284532531859,
+     "lpips": 0.12683239728212356,
+     "tdiff": 0.0017118231858860157,
+     "twarp": 0.001381726350286242,
+     "twarp_ref": 0.0016282859107879537
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "adapted": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    },
+    "oracle": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null,
+     "tdiff": null,
+     "twarp": null,
+     "twarp_ref": null
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
+    },
+    "lpips": {
+     "adapted_gain": null,
+     "oracle_gain": null,
+     "gap_closed": null,
+     "gap_closed_seeds": [],
+     "gap_closed_std": null
+    }
+   },
+   "adapted_gain": null,
+   "oracle_gain": null,
+   "gap_closed": null
+  }
+ ],
+ "paper": {
+  "bicubic": 24.400918167356462,
+  "pretrained": 27.539014089675177,
+  "adapted": null,
+  "oracle": null
+ },
+ "sources": {
+  "bicubic": [
+   "results/qrisp/eval/b11_bicubic_adapt_dev_second_half.json"
+  ],
+  "pretrained": [
+   "results/qrisp/eval/b11_pretrained_adapt_dev_second_half.json"
+  ]
+ }
+}
