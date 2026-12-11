@@ -1,0 +1,4 @@
+run,seed,psnr_srgb,ssim,lpips,psnr_linear
+best_q lr3e-5 3000 K,0,26.9878,0.8781,0.1222,27.62
+best_q lr3e-5 3000 K,1,26.9575,0.8781,0.1229,27.6132
+best_q lr3e-5 3000 K,2,26.9413,0.8762,0.1232,27.5776

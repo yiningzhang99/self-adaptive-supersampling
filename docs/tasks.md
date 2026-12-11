@@ -412,8 +412,8 @@ before it. Checkpoints go to the team's shared folder (link in the group chat), 
 | Hand-off | What | From → to | Date |
 |---|---|---|---|
 | **H1** | A10 pretrained model: `best.pt` + `config.yaml` + `log.jsonl`, in git at `results/qrisp/a10/` (done Dec 7) | A → B, C | **Dec 6** |
-| **H2** | Final Stage 2 settings in the `adapt:` section of `configs/qrisp.yaml` (frozen, never edited afterwards): blur kernel K, lr / steps, stabilizers, and (if Q2 passes) the `Q` stopping rule | C → all | **Dec 10** (was Dec 9) |
-| **H3** | Self-adapted and oracle checkpoints of the 3 test scenes + dev (both run by A, see A14) | A → B, C | **Dec 12** (was Dec 11) |
+| **H2** | Final Stage 2 settings in the `adapt:` section of `configs/qrisp.yaml` (frozen, never edited afterwards): blur kernel K, lr / steps, the `Q` stopping rule (`best_q.pt`, Q2 passed Dec 10) | C → all | **after C9** (needs A17; was Dec 10) |
+| **H3** | Self-adapted and oracle checkpoints of the 3 test scenes + dev (both run by A, see A14) | A → B, C | **H2 + 1 day** (was Dec 12) |
 
 **Dec 7 update.** Stage 2 status: [stage2_dev_findings.md](stage2_dev_findings.md) §8. The plain
 loss gives no sRGB gain on dev. The degradation-aware loss (blur kernel K) improves LPIPS
@@ -438,16 +438,28 @@ Changes to the plan:
   2. Start A17 right after; it trains for a few hours.
   3. A11 while A17 trains.
   4. A12.
-  5. After H2 (Dec 10): A14, then A15.
+  5. After H2: A14, then A15.
 - **B**, in order:
   1. B9 and B11 (needs only H1, already on `main`).
   2. B12 (now with seeds and the Direction 1 table).
   3. B13.
   4. B16: write the evaluation part now; add the `Q` column after C7 is pushed.
-- **C**: C7, C8 and C9 (C9 after A17), then H2.
+- **C**: C7, C9 (after A17), then H2. C8 on hold (Dec 10).
 - A hand-off counts as done when its files are on `main`, or in the shared folder for
   checkpoints, and the commit message names the task (e.g. `A16: ...`). `git log` shows who is
   done; no extra message is needed.
+
+**Dec 10 update.** Direction 2 passed on dev ([stage2_dev_findings.md](stage2_dev_findings.md) §8.6):
+the probe loss `Q` tracks linear PSNR and LPIPS, and keeping the lowest-Q checkpoint (`best_q.pt`)
+keeps sRGB within 0.04 dB of the pretrained model over 3 seeds, and LPIPS improves by about 0.004
+(about 91 % of the 3-seed oracle's LPIPS gain; the oracle's sRGB gain is only +0.18 dB). Proposed H2: dev K, lr 3e-5, 3000 steps,
+Q every 100 steps, `best_q.pt`; probe `{frames: 20}` on the test scenes.
+- **H2 now waits for C9** (decided Dec 10): C9 runs on dev, so its result may still change the
+  settings. C9 needs `a_narrow` from A17. **A: A17 is now the item that blocks H2 and H3; run it
+  first.**
+- `scripts/adapt.py` now prints the score command with `best_q.pt` when `adapt.probe` is set.
+- Nothing new to install or download. B: nothing new; C ran B16 on the Q1/Q2 runs
+  (`results/qrisp/stage2_dev/q_vs_quality.*`, `q2_seeds.*`).
 
 Fallbacks. H1 late: C tunes on SunTempleBush with the A9 checkpoint (held out in A9) and only
 re-checks the final settings on ScifiFacility; H2 stays Dec 10. Behind schedule overall: cut in
@@ -461,7 +473,7 @@ cut yet.
 | A11. **Clean-environment check of README** (hard rule 7: code that does not run gets zero): new conda env, follow README literally from install to `pytest`, mock training, evaluation, adaptation; fix every gap in README / `requirements.txt` (incl. the RTX 5070 CUDA 12.8 install) | – | Dec 9 |
 | A12. Packaging script for the submission zip (code, configs, docs, `results/` JSON/CSV; no data, checkpoints, `runs/`, `outputs/`, CLAUDE.md; **also exclude `results/qrisp/a10/best.pt`**, which is in git only as the H1 exception); test that the zip passes A11 | – | Dec 11 |
 | A13. (Optional, **lowest priority now**: run only when the GPU is free of A16 / A17 / A14; Stage 1 ablation) pretrain the closer-to-Mercier variants on the 9 source scenes, same settings as A10: (a) `use_depth_mask: false`, (b) `jitter_mode: none, jitter_channels: false`. B scores them on dev (B9 commands) | – | Dec 10 |
-| A14. **Oracle and self-adapted runs on the test scenes + dev** (self-adaptation was C5, moved to A on Dec 7). Start only after H2 is pushed (`git pull`; the `adapt:` section of `configs/qrisp.yaml` then holds the frozen settings, including `target_blur`). For each seed S in 0, 1, 2 and each split in `test`, `adapt_dev`: `python scripts/adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --split test --seed S --run-name h3_adapt_test_sS`, then the same with `--oracle --run-name h3_oracle_test_sS` (and `adapt_dev` in place of `test` in both split and name). Score each run with the command `adapt.py` prints at the end **plus `--metrics psnr ssim lpips temporal`** (B13; the command includes `--name <run-name>`, so the result lands in `runs/eval/<run-name>.json` and runs do not overwrite each other); commit these JSONs as `results/qrisp/h3/<run-name>.json`. Run the test scenes exactly once with the frozen settings; nothing is re-tuned after seeing test scores (hard rule 2). Put the `runs/adapt/h3_*` folders (checkpoints) in the shared folder → **H3** | H1, H2 | Dec 12 |
+| A14. **Oracle and self-adapted runs on the test scenes + dev** (self-adaptation was C5, moved to A on Dec 7). Start only after H2 is pushed (`git pull`; the `adapt:` section of `configs/qrisp.yaml` then holds the frozen settings, including `target_blur` and `probe`). First, a 10-min dry run of the probe split on the test scenes (LR only, no training): `python scripts/diagnostics/probe_dry_run.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --split test --probe "{frames: 20}"`; each scene must print training windows, probe items and a finite `Q0` (C could not run it: no test scenes on C's machine). For each seed S in 0, 1, 2 and each split in `test`, `adapt_dev`: `python scripts/adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --split test --seed S --run-name h3_adapt_test_sS`, then the same with `--oracle --run-name h3_oracle_test_sS` (and `adapt_dev` in place of `test` in both split and name). Score each run with the command `adapt.py` prints at the end **plus `--metrics psnr ssim lpips temporal`** (B13; the command includes `--name <run-name>`, so the result lands in `runs/eval/<run-name>.json` and runs do not overwrite each other); commit these JSONs as `results/qrisp/h3/<run-name>.json`. Run the test scenes exactly once with the frozen settings; nothing is re-tuned after seeing test scores (hard rule 2). Put the `runs/adapt/h3_*` folders (checkpoints) in the shared folder → **H3** | H1, H2 | Dec 12 |
 | A15. (Optional ablation, Stage 2) on dev, after H2, 3 seeds per change, one change at a time: `python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --set seed 0 1 2 --set target_blur null --name a15_no_k`. **No K (`target_blur null`) is the most important ablation.** Then `--set reject_edges false --name a15_no_edges` and `--set future_offsets "[1]" --name a15_t1` (same command, `target_blur` left as frozen). Commit each `runs/tune/<name>/summary.csv` as `results/qrisp/ablations/<name>.csv` | H1, H2 | Dec 13 |
 | A16. (**Supporting analysis only since Dec 10; no longer blocks H2**, which uses the dev-fitted K) Fit the blur kernel K on the 9 source scenes (`git pull` first; needs the 9 source scenes, about 1 min per scene, any GPU): `python scripts/fit_blur_kernel.py --config configs/qrisp.yaml`. It writes `results/qrisp/calibration/blur_kernel.json`: commit and push it, and paste the printed table (per-scene K and held-out MSE) into the commit message. The report uses the per-scene kernels to show whether K is a property of the renderer | – | when the GPU is free |
 | A17. **Direction 1: narrow source model `a_narrow`** (stage2_next_directions.md §1). Pretrain on the 3 SunTemple scenes only, with the A10 settings, as in the committed `configs/qrisp_narrow.yaml`: `python scripts/train.py --config configs/qrisp_narrow.yaml --max-steps 20000 --run-name a_narrow`. Then: (1) copy `runs/a_narrow/config.yaml` and `log.jsonl` to `results/qrisp/a_narrow/` and commit them; (2) put `runs/a_narrow/best.pt` in the shared folder under `a_narrow/best.pt` (not in git: the checkpoint exception covers A10 only); (3) fit its kernel: `python scripts/fit_blur_kernel.py --config configs/qrisp_narrow.yaml --out results/qrisp/a_narrow/blur_kernel.json` and commit it. Done when all three are pushed or uploaded | – | start Dec 7, done Dec 8 |
@@ -544,10 +556,10 @@ cut yet.
 | C1. Download ScifiFacility + the 3 test scenes (own Qualcomm account), cache ScifiFacility | – | Dec 6 |
 | C2. (Preview) A9 checkpoint on SunTempleBush: pretrained / adapted / oracle | A9 `best.pt` | Dec 6 |
 | C3. **Dev tuning** on ScifiFacility only (findings §3, §8). Done: lr / steps, C1 wrong-geometry control, D1 bias diagnosis, blur kernel K (`adapt.target_blur`, `scripts/fit_blur_kernel.py`), 3 seeds. Current best: K, lr 1e-5 × 2000 | H1 | Dec 9 |
-| C7. **Direction 2 in the trainer — done Dec 10.** `adapt.probe` (`{segments_every: 4}` on dev, `{frames: 20}` on test scenes), `adapt.eval_every`, `adapt.save_steps`; `Q` (src/adapt/probe.py) logged in `log.jsonl` at step 0 and every `eval_every` steps; lowest-Q checkpoint saved as `best_q.pt`, plus `step_<N>.pt` if `save_steps`. Never reads HR (tested). Next: Q1 sweeps on dev (lr 1e-5 / 3e-5 / 1e-4 with K, 3000 steps, `eval_every 100`, run name `q1`), scored with B16, then Q2 | H1 | Dec 11 |
-| C8. **Stabilizers S1–S4** on dev (offsets t+1…t+4 / t+8 with K, larger batch, EMA, last-layer only), each 3 seeds; keep one only if it improves the mean without raising the std | H1 | Dec 9 |
-| C9. **Direction 1 adaptation runs:** `a_narrow` on ScifiFacility. Gap check first (go if the oracle gains ≥ 0.5 dB); then pretrained / adapted / oracle, 3 seeds; C1 control once | A17 | Dec 10 |
-| C4. Freeze the settings in the `adapt:` section of `configs/qrisp.yaml` (with `target_blur: results/qrisp/stage2_dev/blur_kernel_dev_3x3.json`, the dev-fitted K, decided Dec 10; the report states that K comes from the dev scene) and push; commit message starts with `H2` → **H2** | C3, C7 (Q1/Q2) | after Q2; course deadline extended |
+| C7. **Direction 2 in the trainer — done Dec 10.** `adapt.probe` (`{segments_every: 4}` on dev, `{frames: 20}` on test scenes), `adapt.eval_every`, `adapt.save_steps`; `Q` (src/adapt/probe.py) logged in `log.jsonl` at step 0 and every `eval_every` steps; lowest-Q checkpoint saved as `best_q.pt`, plus `step_<N>.pt` if `save_steps`. Never reads HR (tested). **Q1 and Q2 done Dec 10** (findings §8.6): Q tracks linear PSNR / LPIPS; `best_q.pt` stops the drift over 3 seeds. Dev oracle with 3 seeds at the H2 candidate: +0.18 ± 0.02 dB; `best_q.pt` closes about 91 % of the LPIPS gap, sRGB ≈ 0 (findings §8.6) | H1 | Dec 11 |
+| C8. (**On hold**, decided Dec 10) **Stabilizers S1–S4** on dev (offsets t+1…t+4 / t+8 with K, larger batch, EMA, last-layer only), each 3 seeds; keep one only if it improves the mean without raising the std | H1 | Dec 9 |
+| C9. **Direction 1 adaptation runs:** `a_narrow` on ScifiFacility, with the H2 candidate settings. Gap check first (go if the oracle gains ≥ 0.5 dB); then pretrained / adapted (`best_q.pt`) / oracle, 3 seeds; C1 control once. **H2 is frozen after C9** | A17 | A17 + 1 day |
+| C4. Freeze the settings in the `adapt:` section of `configs/qrisp.yaml` (with `target_blur: results/qrisp/stage2_dev/blur_kernel_dev_3x3.json`, the dev-fitted K, decided Dec 10; the report states that K comes from the dev scene) and push; commit message starts with `H2` → **H2** | C3, C7 (Q1/Q2), C9 | after C9; course deadline extended |
 | C5. ~~Self-adaptation on the test scenes~~ → moved to **A14** (Dec 7) | – | – |
 | C6. Analysis: loss vs PSNR over steps on dev, valid fraction per scene, where adaptation helps / hurts (with B14) | H3 | Dec 13 |
 | Report: Intro, Method (incl. deviations from Mercier), Results / Discussion text for Stage 2 | – | Dec 13 |

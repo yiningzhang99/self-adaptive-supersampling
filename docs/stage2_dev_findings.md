@@ -419,3 +419,84 @@ lr × steps ≤ 1e-4 × 1000.
   improves consistently at lr 1e-5 × 2000.
 - It does not give a reliable PSNR gain.
 - Whether this is enough for the project is a team decision (§6.2).
+
+### 8.6 Probe loss Q: quality signal and checkpoint choice (Q1/Q2, Dec 10)
+
+**What Q is.** The Stage 2 loss, P(K ∗ Ĥ_t) vs I_k, measured on probe frames held out from
+training (`src/adapt/probe.py`), with no gradients and no HR. With `adapt.probe` set, the trainer
+logs Q at step 0 and every `eval_every` steps and keeps the lowest-Q checkpoint as `best_q.pt`.
+
+**Setup.**
+- Dev K (`results/qrisp/stage2_dev/blur_kernel_dev_3x3.json`), 3000 steps.
+- Probe: every 4th segment of the dev adaptation halves (`{segments_every: 4}`, 72 scored frames).
+- Q every 100 steps; `save_steps: true` keeps every checkpoint.
+- Every 2nd checkpoint was scored on every 2nd frame of the evaluation halves
+  (`scripts/diagnostics/stage2_q_vs_quality.py --every 2`).
+- Runs: Q1 = lr 1e-5 / 3e-5 / 1e-4, seed 0. Q2 = lr 1e-5 / 3e-5, seeds 1 and 2.
+- Results: `results/qrisp/stage2_dev/q_vs_quality.{csv,md}` (Q1) and `q2_seeds.{csv,md}` (Q2).
+
+**Q1: does Q track quality?** Spearman ρ over 17 checkpoints per run. Q is a loss, so the
+expected signs are ρ < 0 against PSNR and ρ > 0 against LPIPS.
+
+| Runs | ρ(Q, sRGB PSNR) | ρ(Q, linear PSNR) | ρ(Q, LPIPS) |
+|---|---|---|---|
+| seed 0, lr 1e-4 / 1e-5 / 3e-5 | −0.55 / −0.39 / −0.33 | −0.72 / −0.59 / −0.60 | +0.48 / +0.70 / +0.42 |
+| seed 0, pooled (51) | −0.34 | −0.67 | +0.52 |
+| seeds 1–2, pooled (68) | −0.15 | −0.41 | +0.33 |
+
+- All signs are as expected against linear PSNR and LPIPS, in every run.
+- Q tracks linear PSNR best, as expected: it is computed in linear space.
+- Against sRGB PSNR, the correlation is weak and not reliable (two of four seed-1/2 runs have
+  ρ > 0). The sRGB changes between checkpoints are only a few hundredths of a dB.
+
+**Q2: which checkpoint?** Change against the pretrained model (26.979 dB / LPIPS 0.1268), on
+the same frames. "Best by HR" is an upper bound, not a method.
+
+| lr | seed | fixed 2000 steps | lowest Q (`best_q.pt`) | best by HR |
+|---|---|---|---|---|
+| 3e-5 | 0 / 1 / 2 | −0.391 / −0.107 / −0.107 dB | +0.009 / −0.021 / +0.002 dB | +0.009 / −0.019 / +0.002 dB |
+| 3e-5 | LPIPS | 0.1248 / 0.1234 / 0.1251 | 0.1222 / 0.1229 / 0.1242 | 0.1222 / 0.1226 / 0.1242 |
+| 1e-5 | 0 / 1 / 2 | −0.181 / −0.078 / −0.078 dB | −0.007 / −0.037 / −0.004 dB | +0.013 / +0.004 / +0.005 dB |
+| 1e-5 | LPIPS | 0.1236 / 0.1225 / 0.1242 | 0.1225 / 0.1225 / 0.1231 | 0.1220 / 0.1243 / 0.1240 |
+
+- **The lowest-Q checkpoint does not drift.** In all 6 runs, sRGB stays within 0.04 dB of the
+  pretrained model and LPIPS improves by 0.003–0.005. Mean over seeds at lr 3e-5: −0.003 dB,
+  LPIPS −0.0037.
+- **Step 2000 drifts.** All 6 runs lose 0.08–0.39 dB sRGB at step 2000. The drift is not
+  monotonic: the full evaluation below shows only −0.04 dB at step 3000.
+- **The HR-chosen checkpoint does not gain sRGB either.** On dev, the method has no sRGB headroom
+  to select from, so the claim is perceptual quality (LPIPS) without loss of PSNR, not a PSNR
+  gain.
+- Not comparable with §8.5: these numbers use every 2nd frame and a 3000-step schedule.
+
+**Full evaluation with a 3-seed oracle** (H2 candidate: K, lr 3e-5, 3000 steps; every frame
+of the evaluation halves; mean over seeds 0/1/2; oracle = same settings, L1 vs HR, `last.pt`).
+Results: `results/qrisp/stage2_dev/oracle3_seeds.csv` and `bestq_full_eval.csv`.
+
+| Model | sRGB PSNR | LPIPS | linear PSNR |
+|---|---|---|---|
+| Pretrained (A10) | 26.979 | 0.1268 | 27.539 |
+| Adapted, `last.pt` (step 3000) | −0.037 (−0.039 / −0.026 / −0.047) | 0.1237 | +0.124 |
+| Adapted, `best_q.pt` | −0.016 (+0.009 / −0.021 / −0.037) | 0.1228 | +0.065 |
+| Oracle | +0.179 (+0.160 / +0.190 / +0.187) | 0.1224 | +0.189 |
+
+- The oracle gain is now measured over 3 seeds: +0.18 ± 0.02 dB sRGB. Its seed spread is small,
+  so the headroom estimate is reliable, and it is small.
+- Gap Closed with `best_q.pt`: sRGB about −9 % (raw −0.016 dB, inside the seed spread); LPIPS
+  about 91 % (−0.0040 of the oracle's −0.0044); linear PSNR 34 %.
+- `best_q.pt` vs `last.pt` at step 3000: +0.02 dB sRGB and better LPIPS, but less linear PSNR
+  (+0.065 vs +0.124). At the end of a 3000-step run, Q selection is a small gain and insurance
+  against drift, not a large effect.
+
+**Dry run of frames mode (test-scene probe).**
+- `scripts/diagnostics/probe_dry_run.py` splits the adaptation frames with a given `probe` setting
+  and computes Q at step 0, reading LR only.
+- Dev adaptation windows are 15 frames, so `{frames: 20}` cannot be used on dev (no training
+  window). `{frames: 5}` on dev splits correctly: training windows of 10 frames; the probe scores
+  the last frames, and their targets are not in any training window. Q0 = 0.003561 over 63 frames.
+- The test scenes are not on C's machine. The dry run with `{frames: 20}` on the test split
+  is part of A14 (command in docs/tasks.md).
+
+**Status after §8.6.** Q-based checkpoint choice is the proposed stopping rule for H2
+(lr 3e-5, 3000 steps, `best_q.pt`). H2 is frozen after C9 (narrow source model, Direction 1),
+because C9 is also a dev experiment and may still change the settings.

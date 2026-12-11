@@ -5,8 +5,10 @@
 
 Self-adaptation (default) never loads HR. --oracle fine-tunes against the HR of the adaptation
 frames (first halves) with identical settings: the upper bound used for Gap Closed.
-Output: runs/adapt/<run-name>/<scene>/{last.pt, log.jsonl, config.yaml, adapt.yaml}. Score with
-    python scripts/evaluate.py --method nss --checkpoint runs/adapt/<run-name>/{scene}/last.pt --split <split>
+Output: runs/adapt/<run-name>/<scene>/{last.pt, log.jsonl, config.yaml, adapt.yaml}, plus best_q.pt when
+adapt.probe is set (the lowest-Q checkpoint, chosen without HR). Score with the command printed at the end:
+    python scripts/evaluate.py --method nss --checkpoint runs/adapt/<run-name>/{scene}/<ckpt> --split <split>
+where <ckpt> is best_q.pt if adapt.probe is set, else last.pt.
 Tune hyperparameters on adapt_dev only (hard rule 2).
 """
 from __future__ import annotations
@@ -43,8 +45,9 @@ def main():
     for scene in cfg["splits"][args.split]:
         trainer = build_adapt(cfg, scene, args.checkpoint, root / scene, args.oracle, args.device)
         trainer.run(int(cfg["adapt"]["steps"]))
+    ckpt = "best_q.pt" if cfg["adapt"].get("probe") else "last.pt"      # Q stopping rule, no HR
     print(f"done -> {root}\nscore: python scripts/evaluate.py --method nss --checkpoint "
-          f"{root.as_posix()}/{{scene}}/last.pt --split {args.split} --name {name}"
+          f"{root.as_posix()}/{{scene}}/{ckpt} --split {args.split} --name {name}"
           + (f" --config {args.config}" if args.config else ""))
 
 
