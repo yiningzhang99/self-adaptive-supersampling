@@ -30,8 +30,15 @@ pip install -r requirements.txt
 Check: `python -c "import torch; print(torch.cuda.is_available())"` should print `True`.
 
 One build (torch 2.7.1 + CUDA 12.8) for all team GPUs; tested on Windows 11 with an RTX 2060
-(6 GB, NVIDIA driver 555) and intended for RTX 5070 (Blackwell needs the CUDA 12.8 build).
-Long trainings run on the RTX 5070 machines.
+(6 GB, NVIDIA driver 555) and an RTX 5070 Laptop GPU (8 GB, driver 592.27; Blackwell needs this
+CUDA 12.8 build, older CUDA builds of torch do not run on it). Long trainings run on the RTX 5070.
+
+Clean-environment check (A11, Dec 14): a fresh clone + `conda env create -f environment.yml` on
+Windows 11 / RTX 5070 runs every mock row of §3 below; `pytest -q` gives 145 passed, 4 skipped
+(3 need QRISP on disk, 1 needs an Apple GPU). Two Windows tips:
+- If packages installed with `pip install --user` shadow the env's own, run with user site-packages
+  off: `set PYTHONNOUSERSITE=1` (cmd) or `$env:PYTHONNOUSERSITE=1` (PowerShell).
+- If a console shows garbled arrows (`→`) on a non-UTF-8 code page, `set PYTHONIOENCODING=utf-8`.
 
 ## 2. Data
 
@@ -56,6 +63,11 @@ bash scripts/extract_qrisp.sh ~/Downloads        # merges split archives, skips 
 python scripts/evaluate.py --config configs/qrisp.yaml ...   # QRISP settings + final split (B4)
 ```
 
+Training reads the frames many times, so build the frame cache first (~20 MB per frame, about
+150 GB for the 10 training scenes, about 2.6 frames/s to build): `python scripts/build_cache.py
+--config configs/qrisp.yaml` (add `--scenes AbandonedSchool SeaPort SpaceShipDemo` for the test
+scenes, needed by Stage 2 on them), then set `dataset: {name: qrisp_cache}` in `configs/local.yaml`.
+
 `configs/local.example.yaml` shows per-machine overrides (e.g. data on another drive).
 
 Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 10 training scenes, 540p +
@@ -67,7 +79,7 @@ Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 10 training 
 |---|---|---|
 | Generate mock data (~1 min) | `python scripts/make_mock_data.py` | done |
 | Unit tests | `pytest -q` | done |
-| Stage 1 training | `python scripts/train.py [--max-steps N] [--run-name NAME]` | runs on mock |
+| Stage 1 training | `python scripts/train.py [--config configs/qrisp.yaml] [--max-steps N] [--run-name NAME] [--resume]` (`--resume` continues `runs/NAME/` from `last.pt`) | runs on mock + QRISP (A10: `results/qrisp/a10/`) |
 | Memory/speed benchmark | `python scripts/benchmark.py [--crop 128]` | done |
 | Dynamic signal check (model-free) | `python scripts/run_dynamic_check.py [--split source_train] [--num-future 8]` | runs on mock + QRISP |
 | Static signal check (model-free) | `python scripts/run_static_check.py [--split source_train]` | runs on mock + QRISP |
@@ -83,6 +95,7 @@ Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 10 training 
 | Oracle (reference fine-tuning, upper bound) | same as Stage 2 plus `--oracle` | runs on mock |
 | Stage 2 sweep on the dev scene | `python scripts/tune_adapt.py --checkpoint runs/X/best.pt --set lr 1e-5 1e-4 --set steps 200 500 [--oracle]` → `runs/tune/NAME/summary.csv` | runs on mock |
 | Blur kernel K of the degradation-aware Stage 2 loss (`adapt.target_blur`) | `python scripts/fit_blur_kernel.py --config configs/qrisp.yaml [--scenes ...] [--out results/qrisp/calibration/blur_kernel.json]` (source scenes by default; test scenes refused) | needs QRISP (HR) |
+| Submission zip (A12) | `python scripts/package_submission.py` → `outputs/submission.zip`: git-tracked code, configs, docs, tests, `results/` (no data, checkpoints, `runs/`, `outputs/`) | done |
 
 ## 4. Repository layout
 
