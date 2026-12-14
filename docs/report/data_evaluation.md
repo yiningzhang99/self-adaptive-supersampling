@@ -157,6 +157,13 @@ improves in all 21 segments for both models; PSNR improves in 6 of 21 segments w
 and in 20 of 21 with the narrow one (Figure: `outputs/b10/dev_segment_gains.png`). Two
 caveats: the Stage 2 settings were tuned on this scene, and the main model's oracle also trained on
 the 6 segments that the adapted runs hold out to choose their checkpoint.
+
+Adaptation does not add flicker on this scene (main model, seed 0): tdiff is 1.71e-3 for the
+pretrained, 1.66e-3 for the adapted and 1.69e-3 for the oracle model (bicubic: 7.79e-3), and it is
+lower than pretrained in 17 of 21 segments. The flat PSNR hides two opposite effects (regions defined
+under *Failure cases*): the adapted model is better on fine detail (18.88 → 19.08 dB, 7 % of the
+pixels, 44 % of the error) and slightly worse on smooth areas (31.62 → 31.36 dB).
+
 **Generalization gap.** Adaptation can only help if the pretrained model is worse on an unseen
 scene than on the scenes it was trained on. We score the source validation clips (the 44 clips
 held out from Stage 1, 1320 frames) and the dev scene (630 frames) with the same protocol, every
@@ -189,7 +196,7 @@ reference gradients) and *smooth* (the rest). For the pretrained model on the te
 (share of pixels → share of the squared error). Fine detail dominates in two scenes. In
 SpaceShipDemo almost half of the error comes from 4 % of the pixels: an animated energy core
 (glowing rings, sparks, light rays) whose motion the motion vectors do not describe. Samples of future frames are wrong targets for such pixels too, so our
-adaptation cannot correct them. (Adapted and oracle: TBD.)
+adaptation cannot correct them. (Adapted and oracle on the test scenes: TBD.)
 
 **Limitation: the depth test.** History is rejected when a surface's depth differs by more than 5 %
 between two frames. Forward camera motion changes the depth of all static surfaces by the same

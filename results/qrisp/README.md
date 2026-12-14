@@ -205,6 +205,22 @@ state next to them:
   A fairer statement, true in all 7 runs: the lowest-Q checkpoint has a better sRGB PSNR than at
   least 11 of the 15 scored checkpoints (`stage2_dev/q_vs_quality.csv`, `q2_seeds.csv`).
 
+### Dev seed 0 reproduced, with temporal metrics (B, Dec 14)
+
+Adapted and oracle seed 0 trained again with the frozen settings on another machine (Mac) and scored
+on the CPU (`eval/b_dev_adapted_s0.json`, `eval/b_dev_oracle_s0.json`). Same lowest-Q step as C's run
+(2200), and per-frame PSNR within 0.0015 dB of C's files.
+
+| Dev, seed 0 | PSNR | SSIM | LPIPS | tdiff | twarp (reference: 1.63e-3) |
+|---|---|---|---|---|---|
+| Bicubic | 23.56 | 0.808 | 0.2194 | 7.79e-3 | 7.51e-3 |
+| Pretrained | 26.98 | 0.880 | 0.1268 | 1.71e-3 | 1.38e-3 |
+| Adapted | 26.99 | 0.878 | 0.1222 | 1.66e-3 | 1.33e-3 |
+| Oracle | 27.14 | 0.882 | 0.1212 | 1.69e-3 | 1.39e-3 |
+
+**Adaptation adds no flicker on dev:** tdiff is 3 % lower than pretrained on average, lower in 17 of
+21 segments, and at most 1 % higher in the others. One seed, A10 only.
+
 ## B14. Where the errors are (`regions_test_pretrained.md`, `depth_test_rejection.md`)
 
 `scripts/failure_cases.py` puts every pixel of the scored halves in one region (definitions in
@@ -222,6 +238,19 @@ A10 on the test scenes: share of pixels → share of the squared error (PSNR of 
   SpaceShipDemo this is the animated energy core in segment 1 (glowing rings, sparks, light rays),
   whose motion the MVs do not describe; the PSNR falls from ~35 to ~20 dB as it fills the view. Future samples are wrong targets
   for such pixels too, so Stage 2 cannot fix them.
+
+Dev, A10, seed 0 (`regions_dev_a10_s0.md`), PSNR of each region in dB:
+
+| Region | pixels | pretrained | adapted | oracle |
+|---|---|---|---|---|
+| no history | 37.5% | 27.05 | 26.99 | 27.20 |
+| changed | 2.1% | 23.40 | 23.23 | 23.57 |
+| detail | 7.3% | 18.88 | **19.08** | 18.97 |
+| smooth | 53.1% | 31.62 | 31.36 | 31.97 |
+
+Adaptation improves fine detail (+0.20 dB, more than the oracle's +0.09) and loses a little
+everywhere else (smooth −0.26, changed −0.17, no history −0.06). This is why the total PSNR stays
+flat; it fits the LPIPS gain. In the worst crops the three models look almost the same: the change is small.
 
 **The depth test rejects usable history** (`python scripts/diagnostics/depth_test_rejection.py
 --config configs/qrisp.yaml --out results/qrisp/depth_test_rejection`). `history_validity` compares a

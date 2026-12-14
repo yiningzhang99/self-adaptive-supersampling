@@ -48,7 +48,7 @@ def failure_figure(case: dict, region: str, scene: str, subject: str, path: str 
               (f"region: {region}", case["mask"][0].numpy(), dict(cmap="gray", vmin=0, vmax=1))]
     bottom += [(k, v[0].numpy(), dict(cmap="gray", vmin=0, vmax=1)) for k, v in case["aux"].items()]
     n = max(len(top), len(bottom))
-    fig, ax = plt.subplots(2, n, figsize=(2.9 * n, 6.2), squeeze=False)
+    fig, ax = plt.subplots(2, n, figsize=(2.9 * n, 6.8), squeeze=False)
     for a in ax.flat:
         a.set_xticks([])
         a.set_yticks([])                                  # keep the frame: some maps are all white
@@ -63,7 +63,7 @@ def failure_figure(case: dict, region: str, scene: str, subject: str, path: str 
         a.set_title(label, fontsize=10)
     y, x, s = case["box"]
     fig.suptitle(f"{scene}, frame {case['frame']}, crop y={y} x={x} ({s} px)", fontsize=11)
-    fig.tight_layout()
+    fig.tight_layout(h_pad=1.5)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=130)

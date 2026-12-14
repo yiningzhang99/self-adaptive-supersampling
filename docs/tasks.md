@@ -576,14 +576,15 @@ cut yet.
   `adapt.py` prints, so the final table carries the temporal columns.
 - Tests: `tests/test_results_table.py` (10), `tests/test_q_quality.py` (5); pytest 146 passed.
 
-**B status (Dec 14, branch `b/final-eval`): everything that does not need H3 is done**
+**B status (Dec 14, on `main`): everything that does not need H3 is done**
 
 | Task | Status |
 |---|---|
 | B1–B9, B11, B13 | done (PRs #10–#14) |
 | B12 + dev tables | done. The 15 dev JSONs (`h2_dev/`, `c9/`) rechecked from their per-frame rows; both tables rebuilt with the bicubic row. Test table waits for H3 |
 | B16 | done (script B, runs C); the plot now has separate panels for Q and PSNR |
-| B14 | tool + pretrained results done; adapted / oracle wait for the H3 checkpoints |
+| B14 | tool, pretrained on test, and pretrained / adapted / oracle on dev done; adapted / oracle on test wait for the H3 checkpoints |
+| Dev seed 0 reproduced | done: same as C's run (per-frame PSNR within 0.0015 dB), now with temporal metrics. Adaptation adds no flicker (tdiff 1.71e-3 → 1.66e-3) |
 | B10 | bicubic / pretrained + gain per segment (dev) done; adapted / oracle on test wait for H3 |
 | B15 | waits for H3; commands below |
 | Report (Data, Evaluation, Results) | all rows filled except adapted / oracle on the test scenes |
