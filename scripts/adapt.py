@@ -8,7 +8,7 @@ frames (first halves) with identical settings: the upper bound used for Gap Clos
 Output: runs/adapt/<run-name>/<scene>/{last.pt, log.jsonl, config.yaml, adapt.yaml}, plus best_q.pt when
 adapt.probe is set (the lowest-Q checkpoint, chosen without HR). Score with the command printed at the end:
     python scripts/evaluate.py --method nss --checkpoint runs/adapt/<run-name>/{scene}/<ckpt> --split <split>
-where <ckpt> is best_q.pt if adapt.probe is set, else last.pt.
+where <ckpt> is best_q.pt for self-adaptation with adapt.probe set, else last.pt (always for --oracle).
 Tune hyperparameters on adapt_dev only (hard rule 2).
 """
 from __future__ import annotations
@@ -45,7 +45,8 @@ def main():
     for scene in cfg["splits"][args.split]:
         trainer = build_adapt(cfg, scene, args.checkpoint, root / scene, args.oracle, args.device)
         trainer.run(int(cfg["adapt"]["steps"]))
-    ckpt = "best_q.pt" if cfg["adapt"].get("probe") else "last.pt"      # Q stopping rule, no HR
+    # self-adaptation: lowest-Q checkpoint (no HR); the oracle (upper bound) is scored at its last step
+    ckpt = "best_q.pt" if cfg["adapt"].get("probe") and not args.oracle else "last.pt"
     print(f"done -> {root}\nscore: python scripts/evaluate.py --method nss --checkpoint "
           f"{root.as_posix()}/{{scene}}/{ckpt} --split {args.split} --name {name}"
           + (f" --config {args.config}" if args.config else ""))

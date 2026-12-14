@@ -1,0 +1,222 @@
+{
+ "frames": "second_half",
+ "scenes": [
+  "ScifiFacility"
+ ],
+ "metrics": [
+  "psnr",
+  "ssim",
+  "lpips"
+ ],
+ "methods": [
+  "bicubic",
+  "pretrained",
+  "adapted",
+  "oracle",
+  "reference"
+ ],
+ "n_seeds": {
+  "bicubic": 0,
+  "pretrained": 1,
+  "adapted": 3,
+  "oracle": 3,
+  "reference": 1
+ },
+ "rows": [
+  {
+   "scene": "ScifiFacility",
+   "n_frames": 315,
+   "values": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "pretrained": {
+     "psnr": 26.047642565530445,
+     "ssim": 0.8585278348317222,
+     "lpips": 0.1711961115873049
+    },
+    "adapted": {
+     "psnr": 26.260587742719697,
+     "ssim": 0.8599434921981165,
+     "lpips": 0.15447510388635452
+    },
+    "oracle": {
+     "psnr": 26.48640686519562,
+     "ssim": 0.8664841208508406,
+     "lpips": 0.15237002060526894
+    },
+    "reference": {
+     "psnr": 26.978505452473957,
+     "ssim": 0.8798099710827783,
+     "lpips": 0.1268339728670461
+    }
+   },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "adapted": {
+     "psnr": 0.02159793034301565,
+     "ssim": 0.000435897401452703,
+     "lpips": 0.000955479558862028
+    },
+    "oracle": {
+     "psnr": 0.009653192366839553,
+     "ssim": 0.00022343065522659116,
+     "lpips": 0.0002843035532461451
+    },
+    "reference": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": 0.2129451771892512,
+     "oracle_gain": 0.4387642996651735,
+     "gap_closed": 0.4853293154245966,
+     "gap_closed_seeds": [
+      0.42858853107494416,
+      0.5107999145485997,
+      0.5165995006502702
+     ],
+     "gap_closed_std": 0.04922444774904725
+    },
+    "lpips": {
+     "adapted_gain": 0.01672100770095039,
+     "oracle_gain": 0.01882609098203597,
+     "gap_closed": 0.8881826671774683,
+     "gap_closed_seeds": [
+      0.8557690184055539,
+      0.9466727973596276,
+      0.8621061857672219
+     ],
+     "gap_closed_std": 0.050752944930190516
+    }
+   },
+   "adapted_gain": 0.2129451771892512,
+   "oracle_gain": 0.4387642996651735,
+   "gap_closed": 0.4853293154245966
+  },
+  {
+   "scene": "mean",
+   "n_frames": 315,
+   "values": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "pretrained": {
+     "psnr": 26.047642565530445,
+     "ssim": 0.8585278348317222,
+     "lpips": 0.1711961115873049
+    },
+    "adapted": {
+     "psnr": 26.260587742719697,
+     "ssim": 0.8599434921981165,
+     "lpips": 0.15447510388635452
+    },
+    "oracle": {
+     "psnr": 26.48640686519562,
+     "ssim": 0.8664841208508406,
+     "lpips": 0.15237002060526894
+    },
+    "reference": {
+     "psnr": 26.978505452473957,
+     "ssim": 0.8798099710827783,
+     "lpips": 0.1268339728670461
+    }
+   },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "adapted": {
+     "psnr": 0.02159793034301565,
+     "ssim": 0.000435897401452703,
+     "lpips": 0.000955479558862028
+    },
+    "oracle": {
+     "psnr": 0.009653192366839553,
+     "ssim": 0.00022343065522659116,
+     "lpips": 0.0002843035532461451
+    },
+    "reference": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": 0.2129451771892512,
+     "oracle_gain": 0.4387642996651735,
+     "gap_closed": 0.4853293154245966,
+     "gap_closed_seeds": [
+      0.42858853107494416,
+      0.5107999145485997,
+      0.5165995006502702
+     ],
+     "gap_closed_std": 0.04922444774904725
+    },
+    "lpips": {
+     "adapted_gain": 0.01672100770095039,
+     "oracle_gain": 0.01882609098203597,
+     "gap_closed": 0.8881826671774683,
+     "gap_closed_seeds": [
+      0.8557690184055539,
+      0.9466727973596276,
+      0.8621061857672219
+     ],
+     "gap_closed_std": 0.050752944930190516
+    }
+   },
+   "adapted_gain": 0.2129451771892512,
+   "oracle_gain": 0.4387642996651735,
+   "gap_closed": 0.4853293154245966
+  }
+ ],
+ "paper": {
+  "bicubic": null,
+  "pretrained": 26.87232593354725,
+  "adapted": 27.18533690921844,
+  "oracle": 27.316774753792576,
+  "reference": 27.538478372967433
+ },
+ "sources": {
+  "pretrained": [
+   "results/qrisp/c9/a_narrow_pretrained.json"
+  ],
+  "adapted": [
+   "results/qrisp/c9/a_narrow_adapted_s0.json",
+   "results/qrisp/c9/a_narrow_adapted_s1.json",
+   "results/qrisp/c9/a_narrow_adapted_s2.json"
+  ],
+  "oracle": [
+   "results/qrisp/c9/a_narrow_oracle_s0.json",
+   "results/qrisp/c9/a_narrow_oracle_s1.json",
+   "results/qrisp/c9/a_narrow_oracle_s2.json"
+  ],
+  "reference": [
+   "results/qrisp/h2_dev/a10_pretrained.json"
+  ]
+ }
+}

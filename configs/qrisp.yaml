@@ -17,3 +17,14 @@ splits:
                  ScifiBaseNightStartStop, ScifiBaseStartStop, SunTemple, SunTempleBush, SunTempleLamps]
   adapt_dev: [ScifiFacility]
   test: [AbandonedSchool, SeaPort, SpaceShipDemo]
+
+# H2 (Dec 14): FROZEN Stage 2 settings for the test scenes. Never edit after this commit (hard rule 2).
+# Chosen on the dev scene only: docs/stage2_dev_findings.md §8.4–§8.7. Keys not listed stay as in
+# default.yaml (L2 loss, future_offsets [1, 2], anchor_lambda 1e-3, reject_edges, clip_len 8,
+# crop_hr 128, batch_size 4, seed 0; A14 overrides only the seed).
+adapt:
+  target_blur: results/qrisp/stage2_dev/blur_kernel_dev_3x3.json   # K fitted on the dev first halves
+  lr: 3.0e-5
+  steps: 3000
+  probe: {frames: 20}        # last 20 adaptation frames of each test segment: probe loss Q, no HR
+  eval_every: 100            # Q at step 0 and every 100 steps; self-adaptation is scored with best_q.pt

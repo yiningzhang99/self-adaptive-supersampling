@@ -500,3 +500,56 @@ Results: `results/qrisp/stage2_dev/oracle3_seeds.csv` and `bestq_full_eval.csv`.
 **Status after §8.6.** Q-based checkpoint choice is the proposed stopping rule for H2
 (lr 3e-5, 3000 steps, `best_q.pt`). H2 is frozen after C9 (narrow source model, Direction 1),
 because C9 is also a dev experiment and may still change the settings.
+
+### 8.7 Direction 1: narrow source model on the dev scene (C9, Dec 14)
+
+**Setup.**
+- Model: `a_narrow` (A17), pretrained on the 3 SunTemple scenes only. On ScifiFacility it is
+  0.93 dB below A10, so the adaptation has headroom.
+- Stage 2: the H2 candidate settings (dev K, lr 3e-5, 3000 steps, probe `{segments_every: 4}`,
+  Q every 100 steps), seeds 0/1/2.
+- Oracle: the same settings (same training frames, probe segments held out), L1 vs HR,
+  scored at `last.pt`.
+- Every frame of the evaluation halves.
+- Tables: `results/qrisp/c9/table_c9.md`; JSONs and CSVs in `results/qrisp/c9/`.
+- The go/no-go rule (oracle gain ≥ 0.5 dB) gave 0.44 dB with seed 0. Since that is 2.4× the A10
+  headroom and adaptation already gained +0.25 dB, the seeds were run anyway (decided Dec 14).
+
+| Model | sRGB PSNR | LPIPS | linear PSNR |
+|---|---|---|---|
+| a_narrow pretrained | 26.05 | 0.1712 | 26.87 |
+| Adapted, `best_q.pt` (method) | **26.26 ± 0.02** (+0.19 / +0.22 / +0.23) | **0.1545 ± 0.0010** | 27.19 |
+| Adapted, `last.pt` (step 3000) | 26.24 ± 0.06 (+0.25 / +0.13 / +0.19) | 0.1558 | 27.22 |
+| Oracle | 26.49 ± 0.01 | 0.1524 ± 0.0003 | 27.32 |
+| A10 pretrained (reference) | 26.98 | 0.1268 | 27.54 |
+
+- **With headroom, reference-free adaptation gains real sRGB PSNR.** Gap Closed is 49 ± 5 %
+  sRGB (+0.21 of +0.44 dB) and 89 ± 5 % LPIPS. Every seed gains, and the gains are about ten times
+  the seed spread.
+- **`best_q.pt` beats `last.pt`.** It gives a higher mean, a third of the spread
+  (±0.02 vs ±0.06 dB) and better LPIPS. Linear PSNR is slightly lower (+0.31 vs +0.35). This
+  confirms the Q stopping rule.
+- **The A10 result is the low-headroom case.** On A10 the oracle gains only +0.18 dB (§8.6). There
+  the method keeps sRGB (−0.02 dB) and gains 92 % of the oracle's LPIPS improvement
+  (`results/qrisp/h2_dev/table_dev_a10.md`). The two models together show that the method
+  recovers about half of what reference fine-tuning recovers, and that it does not hurt when
+  there is nothing to recover.
+
+**C1 control on a_narrow** (seed 0, `last.pt`). The target jitter's y is flipped, so only a
+sub-pixel error remains; everything else is identical:
+
+| Target geometry | Δ sRGB | LPIPS | Δ linear |
+|---|---|---|---|
+| correct | +0.25 | 0.1541 | +0.37 |
+| jitter y flipped | −0.34 | 0.1962 | +0.08 |
+
+As on A10 (§8.1), the gain needs the exact sampling positions, so it is not generic fine-tuning.
+
+**H2 frozen (Dec 14), `adapt:` in `configs/qrisp.yaml`:**
+- dev K; lr 3e-5; 3000 steps; anchor, offsets and crops as in default.yaml;
+- probe `{frames: 20}` (the last 20 adaptation frames of each test segment), Q every 100 steps;
+- self-adaptation is scored with `best_q.pt`, the oracle with `last.pt` (the score command printed
+  by `scripts/adapt.py`).
+- Protocol difference to state in the report: the dev scene uses `{segments_every: 4}`, because
+  its 15-frame adaptation windows are shorter than 20 frames (§8.6). The test scenes use
+  `{frames: 20}`.

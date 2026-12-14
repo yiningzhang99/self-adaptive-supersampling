@@ -1,0 +1,196 @@
+{
+ "frames": "second_half",
+ "scenes": [
+  "ScifiFacility"
+ ],
+ "metrics": [
+  "psnr",
+  "ssim",
+  "lpips"
+ ],
+ "methods": [
+  "bicubic",
+  "pretrained",
+  "adapted",
+  "oracle"
+ ],
+ "n_seeds": {
+  "bicubic": 0,
+  "pretrained": 1,
+  "adapted": 3,
+  "oracle": 3
+ },
+ "rows": [
+  {
+   "scene": "ScifiFacility",
+   "n_frames": 315,
+   "values": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "pretrained": {
+     "psnr": 26.978505452473957,
+     "ssim": 0.8798099710827783,
+     "lpips": 0.1268339728670461
+    },
+    "adapted": {
+     "psnr": 26.96219588385688,
+     "ssim": 0.8774518712487801,
+     "lpips": 0.12275898406902948
+    },
+    "oracle": {
+     "psnr": 27.157769628050463,
+     "ssim": 0.8822023189257062,
+     "lpips": 0.12240887092692511
+    }
+   },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "adapted": {
+     "psnr": 0.023603830291134775,
+     "ssim": 0.0010810974114266062,
+     "lpips": 0.0004686101362167525
+    },
+    "oracle": {
+     "psnr": 0.01644557415047074,
+     "ssim": 0.00010489452055943463,
+     "lpips": 0.001040683684264068
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": -0.01630956861707844,
+     "oracle_gain": 0.1792641755765061,
+     "gap_closed": -0.09098063550415218,
+     "gap_closed_seeds": [
+      0.05180910377756508,
+      -0.1171485496615782,
+      -0.2076024606284236
+     ],
+     "gap_closed_std": 0.13167064872401774
+    },
+    "lpips": {
+     "adapted_gain": 0.004074988798016613,
+     "oracle_gain": 0.004425101940120982,
+     "gap_closed": 0.9208802086727076,
+     "gap_closed_seeds": [
+      1.0376964983393246,
+      0.8937751839156594,
+      0.8311689437631324
+     ],
+     "gap_closed_std": 0.10589815614596684
+    }
+   },
+   "adapted_gain": -0.01630956861707844,
+   "oracle_gain": 0.1792641755765061,
+   "gap_closed": -0.09098063550415218
+  },
+  {
+   "scene": "mean",
+   "n_frames": 315,
+   "values": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "pretrained": {
+     "psnr": 26.978505452473957,
+     "ssim": 0.8798099710827783,
+     "lpips": 0.1268339728670461
+    },
+    "adapted": {
+     "psnr": 26.96219588385688,
+     "ssim": 0.8774518712487801,
+     "lpips": 0.12275898406902948
+    },
+    "oracle": {
+     "psnr": 27.157769628050463,
+     "ssim": 0.8822023189257062,
+     "lpips": 0.12240887092692511
+    }
+   },
+   "std": {
+    "bicubic": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "pretrained": {
+     "psnr": null,
+     "ssim": null,
+     "lpips": null
+    },
+    "adapted": {
+     "psnr": 0.023603830291134775,
+     "ssim": 0.0010810974114266062,
+     "lpips": 0.0004686101362167525
+    },
+    "oracle": {
+     "psnr": 0.01644557415047074,
+     "ssim": 0.00010489452055943463,
+     "lpips": 0.001040683684264068
+    }
+   },
+   "gaps": {
+    "psnr": {
+     "adapted_gain": -0.01630956861707844,
+     "oracle_gain": 0.1792641755765061,
+     "gap_closed": -0.09098063550415218,
+     "gap_closed_seeds": [
+      0.05180910377756508,
+      -0.1171485496615782,
+      -0.2076024606284236
+     ],
+     "gap_closed_std": 0.13167064872401774
+    },
+    "lpips": {
+     "adapted_gain": 0.004074988798016613,
+     "oracle_gain": 0.004425101940120982,
+     "gap_closed": 0.9208802086727076,
+     "gap_closed_seeds": [
+      1.0376964983393246,
+      0.8937751839156594,
+      0.8311689437631324
+     ],
+     "gap_closed_std": 0.10589815614596684
+    }
+   },
+   "adapted_gain": -0.01630956861707844,
+   "oracle_gain": 0.1792641755765061,
+   "gap_closed": -0.09098063550415218
+  }
+ ],
+ "paper": {
+  "bicubic": null,
+  "pretrained": 27.538478372967433,
+  "adapted": 27.603592383167733,
+  "oracle": 27.727902393240146
+ },
+ "sources": {
+  "pretrained": [
+   "results/qrisp/h2_dev/a10_pretrained.json"
+  ],
+  "adapted": [
+   "results/qrisp/h2_dev/a10_adapted_s0.json",
+   "results/qrisp/h2_dev/a10_adapted_s1.json",
+   "results/qrisp/h2_dev/a10_adapted_s2.json"
+  ],
+  "oracle": [
+   "results/qrisp/h2_dev/a10_oracle_s0.json",
+   "results/qrisp/h2_dev/a10_oracle_s1.json",
+   "results/qrisp/h2_dev/a10_oracle_s2.json"
+  ]
+ }
+}

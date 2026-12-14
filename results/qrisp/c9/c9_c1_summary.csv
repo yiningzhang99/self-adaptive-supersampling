@@ -1,0 +1,2 @@
+target_blur,lr,steps,probe,eval_every,seed,target_variant,psnr,ssim,lpips,d_psnr,d_ssim,d_lpips,psnr_linear,d_psnr_linear
+blur_kernel_dev_3x3,3e-05,3000,segments_every-4,100,0,flip_jitter_y,25.712535809713696,0.833323896120465,0.19617451890593485,-0.3351067558167493,-0.025203938711257257,0.024978407318629936,26.948104047018383,0.07577811347113439

@@ -1,0 +1,3187 @@
+{
+ "method": "nss",
+ "frames": "second_half",
+ "metric_space": "srgb",
+ "metrics": [
+  "psnr",
+  "ssim",
+  "lpips"
+ ],
+ "scenes": {
+  "ScifiFacility": {
+   "n_frames": 315,
+   "psnr": 26.48311909872388,
+   "ssim": 0.866299845869579,
+   "lpips": 0.15234865702333905
+  }
+ },
+ "mean": {
+  "psnr": 26.48311909872388,
+  "ssim": 0.866299845869579,
+  "lpips": 0.15234865702333905
+ },
+ "mean_frames": {
+  "psnr": 26.48311909872388,
+  "ssim": 0.866299845869579,
+  "lpips": 0.15234865702333905
+ },
+ "paper": {
+  "psnr_linear": 27.309476858472067,
+  "scenes": {
+   "ScifiFacility": 27.309476858472067
+  },
+  "note": "linear-RGB PSNR, mean over scenes; paper comparison only (main table: sRGB)"
+ },
+ "per_frame": [
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 15,
+   "local": 15,
+   "psnr": 25.348857879638672,
+   "ssim": 0.8118407130241394,
+   "lpips": 0.2075236290693283,
+   "psnr_linear": 25.51079750061035
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 16,
+   "local": 16,
+   "psnr": 25.609724044799805,
+   "ssim": 0.8226161003112793,
+   "lpips": 0.196709543466568,
+   "psnr_linear": 25.775371551513672
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 17,
+   "local": 17,
+   "psnr": 25.716964721679688,
+   "ssim": 0.821789562702179,
+   "lpips": 0.19596663117408752,
+   "psnr_linear": 25.92951774597168
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 18,
+   "local": 18,
+   "psnr": 25.46059799194336,
+   "ssim": 0.8136864304542542,
+   "lpips": 0.20325680077075958,
+   "psnr_linear": 25.589210510253906
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 19,
+   "local": 19,
+   "psnr": 25.513072967529297,
+   "ssim": 0.8169856667518616,
+   "lpips": 0.19805088639259338,
+   "psnr_linear": 25.635986328125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 20,
+   "local": 20,
+   "psnr": 25.210559844970703,
+   "ssim": 0.8055053949356079,
+   "lpips": 0.21001558005809784,
+   "psnr_linear": 25.26424217224121
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 21,
+   "local": 21,
+   "psnr": 25.707015991210938,
+   "ssim": 0.8202544450759888,
+   "lpips": 0.20650914311408997,
+   "psnr_linear": 25.866872787475586
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 22,
+   "local": 22,
+   "psnr": 25.695903778076172,
+   "ssim": 0.8229371309280396,
+   "lpips": 0.19684197008609772,
+   "psnr_linear": 25.85843276977539
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 23,
+   "local": 23,
+   "psnr": 25.65930938720703,
+   "ssim": 0.8195175528526306,
+   "lpips": 0.18918542563915253,
+   "psnr_linear": 25.749500274658203
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 24,
+   "local": 24,
+   "psnr": 25.446372985839844,
+   "ssim": 0.8128991723060608,
+   "lpips": 0.21697263419628143,
+   "psnr_linear": 25.456180572509766
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 25,
+   "local": 25,
+   "psnr": 25.456993103027344,
+   "ssim": 0.8196070790290833,
+   "lpips": 0.20047271251678467,
+   "psnr_linear": 25.46853256225586
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 26,
+   "local": 26,
+   "psnr": 25.43634796142578,
+   "ssim": 0.8206583857536316,
+   "lpips": 0.18477730453014374,
+   "psnr_linear": 25.422210693359375
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 27,
+   "local": 27,
+   "psnr": 25.332706451416016,
+   "ssim": 0.8154523372650146,
+   "lpips": 0.19695870578289032,
+   "psnr_linear": 25.333826065063477
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 28,
+   "local": 28,
+   "psnr": 25.357980728149414,
+   "ssim": 0.8172897100448608,
+   "lpips": 0.20759955048561096,
+   "psnr_linear": 25.386638641357422
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 0,
+   "frame": 29,
+   "local": 29,
+   "psnr": 25.488500595092773,
+   "ssim": 0.8216512203216553,
+   "lpips": 0.20133806765079498,
+   "psnr_linear": 25.539255142211914
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 45,
+   "local": 15,
+   "psnr": 24.5467529296875,
+   "ssim": 0.881941556930542,
+   "lpips": 0.1430020034313202,
+   "psnr_linear": 26.769132614135742
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 46,
+   "local": 16,
+   "psnr": 24.551097869873047,
+   "ssim": 0.877612829208374,
+   "lpips": 0.14761114120483398,
+   "psnr_linear": 26.670040130615234
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 47,
+   "local": 17,
+   "psnr": 24.63831329345703,
+   "ssim": 0.8772830963134766,
+   "lpips": 0.1389271318912506,
+   "psnr_linear": 26.644916534423828
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 48,
+   "local": 18,
+   "psnr": 24.479257583618164,
+   "ssim": 0.8764416575431824,
+   "lpips": 0.15123796463012695,
+   "psnr_linear": 26.53864097595215
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 49,
+   "local": 19,
+   "psnr": 24.47704315185547,
+   "ssim": 0.8715236783027649,
+   "lpips": 0.1524154096841812,
+   "psnr_linear": 26.537155151367188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 50,
+   "local": 20,
+   "psnr": 24.48993682861328,
+   "ssim": 0.8651803731918335,
+   "lpips": 0.14138926565647125,
+   "psnr_linear": 26.471237182617188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 51,
+   "local": 21,
+   "psnr": 24.643869400024414,
+   "ssim": 0.8744139075279236,
+   "lpips": 0.14157038927078247,
+   "psnr_linear": 26.578086853027344
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 52,
+   "local": 22,
+   "psnr": 25.279155731201172,
+   "ssim": 0.886851966381073,
+   "lpips": 0.13222728669643402,
+   "psnr_linear": 27.29888153076172
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 53,
+   "local": 23,
+   "psnr": 25.108211517333984,
+   "ssim": 0.8861423134803772,
+   "lpips": 0.1348240226507187,
+   "psnr_linear": 27.163190841674805
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 54,
+   "local": 24,
+   "psnr": 24.941707611083984,
+   "ssim": 0.883148193359375,
+   "lpips": 0.126897931098938,
+   "psnr_linear": 26.89847183227539
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 55,
+   "local": 25,
+   "psnr": 24.94295310974121,
+   "ssim": 0.8849231004714966,
+   "lpips": 0.1254967749118805,
+   "psnr_linear": 27.063278198242188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 56,
+   "local": 26,
+   "psnr": 24.830110549926758,
+   "ssim": 0.8833200931549072,
+   "lpips": 0.12522658705711365,
+   "psnr_linear": 26.928930282592773
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 57,
+   "local": 27,
+   "psnr": 25.008655548095703,
+   "ssim": 0.8821191787719727,
+   "lpips": 0.12609997391700745,
+   "psnr_linear": 27.17391586303711
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 58,
+   "local": 28,
+   "psnr": 24.754196166992188,
+   "ssim": 0.8831737041473389,
+   "lpips": 0.12853160500526428,
+   "psnr_linear": 26.746994018554688
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 1,
+   "frame": 59,
+   "local": 29,
+   "psnr": 24.601898193359375,
+   "ssim": 0.8628115653991699,
+   "lpips": 0.13597483932971954,
+   "psnr_linear": 26.534597396850586
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 75,
+   "local": 15,
+   "psnr": 26.00927734375,
+   "ssim": 0.9193324446678162,
+   "lpips": 0.10718609392642975,
+   "psnr_linear": 28.02875518798828
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 76,
+   "local": 16,
+   "psnr": 25.90843391418457,
+   "ssim": 0.9214193224906921,
+   "lpips": 0.10298634320497513,
+   "psnr_linear": 27.951623916625977
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 77,
+   "local": 17,
+   "psnr": 26.220165252685547,
+   "ssim": 0.9229914546012878,
+   "lpips": 0.10889920592308044,
+   "psnr_linear": 28.33696746826172
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 78,
+   "local": 18,
+   "psnr": 25.968456268310547,
+   "ssim": 0.919362485408783,
+   "lpips": 0.10162976384162903,
+   "psnr_linear": 27.881784439086914
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 79,
+   "local": 19,
+   "psnr": 26.095458984375,
+   "ssim": 0.9215730428695679,
+   "lpips": 0.10321786254644394,
+   "psnr_linear": 28.067169189453125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 80,
+   "local": 20,
+   "psnr": 26.406856536865234,
+   "ssim": 0.9247210025787354,
+   "lpips": 0.10097399353981018,
+   "psnr_linear": 28.47073745727539
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 81,
+   "local": 21,
+   "psnr": 26.460779190063477,
+   "ssim": 0.9258873462677002,
+   "lpips": 0.10076998174190521,
+   "psnr_linear": 28.444711685180664
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 82,
+   "local": 22,
+   "psnr": 26.14090919494629,
+   "ssim": 0.923200786113739,
+   "lpips": 0.10481959581375122,
+   "psnr_linear": 28.064895629882812
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 83,
+   "local": 23,
+   "psnr": 26.213573455810547,
+   "ssim": 0.9175688028335571,
+   "lpips": 0.1063273549079895,
+   "psnr_linear": 28.151409149169922
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 84,
+   "local": 24,
+   "psnr": 25.897350311279297,
+   "ssim": 0.9165812730789185,
+   "lpips": 0.10679914057254791,
+   "psnr_linear": 27.60586166381836
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 85,
+   "local": 25,
+   "psnr": 26.523273468017578,
+   "ssim": 0.9260093569755554,
+   "lpips": 0.10403145849704742,
+   "psnr_linear": 28.60076904296875
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 86,
+   "local": 26,
+   "psnr": 26.59294891357422,
+   "ssim": 0.9264996647834778,
+   "lpips": 0.1043100506067276,
+   "psnr_linear": 28.578475952148438
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 87,
+   "local": 27,
+   "psnr": 26.564250946044922,
+   "ssim": 0.9267746210098267,
+   "lpips": 0.09378069639205933,
+   "psnr_linear": 28.407596588134766
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 88,
+   "local": 28,
+   "psnr": 26.47403907775879,
+   "ssim": 0.9266636967658997,
+   "lpips": 0.10473616421222687,
+   "psnr_linear": 28.358028411865234
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 2,
+   "frame": 89,
+   "local": 29,
+   "psnr": 26.62279510498047,
+   "ssim": 0.9264647364616394,
+   "lpips": 0.10569614171981812,
+   "psnr_linear": 28.567676544189453
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 105,
+   "local": 15,
+   "psnr": 26.0540771484375,
+   "ssim": 0.8974118232727051,
+   "lpips": 0.12558455765247345,
+   "psnr_linear": 28.00497055053711
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 106,
+   "local": 16,
+   "psnr": 25.68890380859375,
+   "ssim": 0.8913375735282898,
+   "lpips": 0.13305625319480896,
+   "psnr_linear": 27.53204345703125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 107,
+   "local": 17,
+   "psnr": 25.763042449951172,
+   "ssim": 0.8917355537414551,
+   "lpips": 0.12249920517206192,
+   "psnr_linear": 27.628877639770508
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 108,
+   "local": 18,
+   "psnr": 25.525846481323242,
+   "ssim": 0.8898694515228271,
+   "lpips": 0.13026434183120728,
+   "psnr_linear": 27.214906692504883
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 109,
+   "local": 19,
+   "psnr": 26.282970428466797,
+   "ssim": 0.9024010300636292,
+   "lpips": 0.12169685959815979,
+   "psnr_linear": 28.26228904724121
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 110,
+   "local": 20,
+   "psnr": 26.364635467529297,
+   "ssim": 0.9037519097328186,
+   "lpips": 0.11992309242486954,
+   "psnr_linear": 28.2368106842041
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 111,
+   "local": 21,
+   "psnr": 26.486766815185547,
+   "ssim": 0.9043669104576111,
+   "lpips": 0.11076288670301437,
+   "psnr_linear": 28.36849594116211
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 112,
+   "local": 22,
+   "psnr": 26.350526809692383,
+   "ssim": 0.9046477675437927,
+   "lpips": 0.12828180193901062,
+   "psnr_linear": 28.257862091064453
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 113,
+   "local": 23,
+   "psnr": 26.578277587890625,
+   "ssim": 0.9056348204612732,
+   "lpips": 0.12574192881584167,
+   "psnr_linear": 28.418777465820312
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 114,
+   "local": 24,
+   "psnr": 26.864900588989258,
+   "ssim": 0.9092637300491333,
+   "lpips": 0.10414540767669678,
+   "psnr_linear": 28.659761428833008
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 115,
+   "local": 25,
+   "psnr": 27.61408805847168,
+   "ssim": 0.9179262518882751,
+   "lpips": 0.10650814324617386,
+   "psnr_linear": 29.42997169494629
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 116,
+   "local": 26,
+   "psnr": 28.433704376220703,
+   "ssim": 0.9283371567726135,
+   "lpips": 0.10967906564474106,
+   "psnr_linear": 30.249956130981445
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 117,
+   "local": 27,
+   "psnr": 26.36102867126465,
+   "ssim": 0.9093157649040222,
+   "lpips": 0.12551113963127136,
+   "psnr_linear": 27.843910217285156
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 118,
+   "local": 28,
+   "psnr": 25.969083786010742,
+   "ssim": 0.9007596373558044,
+   "lpips": 0.11520615220069885,
+   "psnr_linear": 27.447689056396484
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 3,
+   "frame": 119,
+   "local": 29,
+   "psnr": 26.30429458618164,
+   "ssim": 0.9055058360099792,
+   "lpips": 0.11366794258356094,
+   "psnr_linear": 27.824565887451172
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 135,
+   "local": 15,
+   "psnr": 25.110673904418945,
+   "ssim": 0.8207103610038757,
+   "lpips": 0.17299021780490875,
+   "psnr_linear": 25.875812530517578
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 136,
+   "local": 16,
+   "psnr": 25.057802200317383,
+   "ssim": 0.8139244914054871,
+   "lpips": 0.21312610805034637,
+   "psnr_linear": 25.93067169189453
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 137,
+   "local": 17,
+   "psnr": 25.073060989379883,
+   "ssim": 0.8168213367462158,
+   "lpips": 0.1996576189994812,
+   "psnr_linear": 26.10105323791504
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 138,
+   "local": 18,
+   "psnr": 25.124568939208984,
+   "ssim": 0.81877601146698,
+   "lpips": 0.18267008662223816,
+   "psnr_linear": 26.320287704467773
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 139,
+   "local": 19,
+   "psnr": 25.343807220458984,
+   "ssim": 0.8196055293083191,
+   "lpips": 0.19337323307991028,
+   "psnr_linear": 26.579185485839844
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 140,
+   "local": 20,
+   "psnr": 25.517894744873047,
+   "ssim": 0.8246138691902161,
+   "lpips": 0.20644842088222504,
+   "psnr_linear": 26.889774322509766
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 141,
+   "local": 21,
+   "psnr": 25.799253463745117,
+   "ssim": 0.8303301334381104,
+   "lpips": 0.19271622598171234,
+   "psnr_linear": 27.37582778930664
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 142,
+   "local": 22,
+   "psnr": 25.75312614440918,
+   "ssim": 0.8277618885040283,
+   "lpips": 0.1846044659614563,
+   "psnr_linear": 27.41802978515625
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 143,
+   "local": 23,
+   "psnr": 25.905569076538086,
+   "ssim": 0.8326050043106079,
+   "lpips": 0.18531636893749237,
+   "psnr_linear": 27.56417465209961
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 144,
+   "local": 24,
+   "psnr": 25.99379539489746,
+   "ssim": 0.8399496674537659,
+   "lpips": 0.18456169962882996,
+   "psnr_linear": 27.631330490112305
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 145,
+   "local": 25,
+   "psnr": 26.213279724121094,
+   "ssim": 0.8457978367805481,
+   "lpips": 0.1732591688632965,
+   "psnr_linear": 27.922378540039062
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 146,
+   "local": 26,
+   "psnr": 25.95232391357422,
+   "ssim": 0.840185284614563,
+   "lpips": 0.18451383709907532,
+   "psnr_linear": 27.59023666381836
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 147,
+   "local": 27,
+   "psnr": 25.869810104370117,
+   "ssim": 0.8384710550308228,
+   "lpips": 0.17419904470443726,
+   "psnr_linear": 27.267852783203125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 148,
+   "local": 28,
+   "psnr": 25.668872833251953,
+   "ssim": 0.8326756954193115,
+   "lpips": 0.1962982416152954,
+   "psnr_linear": 26.8900089263916
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 4,
+   "frame": 149,
+   "local": 29,
+   "psnr": 26.126813888549805,
+   "ssim": 0.8483565449714661,
+   "lpips": 0.1770978420972824,
+   "psnr_linear": 27.38703727722168
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 165,
+   "local": 15,
+   "psnr": 27.85110092163086,
+   "ssim": 0.8988458514213562,
+   "lpips": 0.13498154282569885,
+   "psnr_linear": 28.939668655395508
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 166,
+   "local": 16,
+   "psnr": 27.841171264648438,
+   "ssim": 0.8978174924850464,
+   "lpips": 0.12805230915546417,
+   "psnr_linear": 28.858118057250977
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 167,
+   "local": 17,
+   "psnr": 27.847949981689453,
+   "ssim": 0.8950654864311218,
+   "lpips": 0.136173814535141,
+   "psnr_linear": 28.795791625976562
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 168,
+   "local": 18,
+   "psnr": 27.774024963378906,
+   "ssim": 0.8948920369148254,
+   "lpips": 0.13989414274692535,
+   "psnr_linear": 28.7602596282959
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 169,
+   "local": 19,
+   "psnr": 27.821443557739258,
+   "ssim": 0.8936639428138733,
+   "lpips": 0.14024637639522552,
+   "psnr_linear": 28.855438232421875
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 170,
+   "local": 20,
+   "psnr": 27.547502517700195,
+   "ssim": 0.8884798884391785,
+   "lpips": 0.14400450885295868,
+   "psnr_linear": 28.654830932617188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 171,
+   "local": 21,
+   "psnr": 27.56939697265625,
+   "ssim": 0.8844815492630005,
+   "lpips": 0.14192034304141998,
+   "psnr_linear": 28.667308807373047
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 172,
+   "local": 22,
+   "psnr": 27.503921508789062,
+   "ssim": 0.88343346118927,
+   "lpips": 0.1524282991886139,
+   "psnr_linear": 28.590641021728516
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 173,
+   "local": 23,
+   "psnr": 27.907075881958008,
+   "ssim": 0.8934686779975891,
+   "lpips": 0.14678703248500824,
+   "psnr_linear": 29.083520889282227
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 174,
+   "local": 24,
+   "psnr": 27.91751480102539,
+   "ssim": 0.8965563178062439,
+   "lpips": 0.14247870445251465,
+   "psnr_linear": 29.276302337646484
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 175,
+   "local": 25,
+   "psnr": 28.089759826660156,
+   "ssim": 0.9035223722457886,
+   "lpips": 0.12916867434978485,
+   "psnr_linear": 29.459556579589844
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 176,
+   "local": 26,
+   "psnr": 28.259033203125,
+   "ssim": 0.9090527892112732,
+   "lpips": 0.13483205437660217,
+   "psnr_linear": 29.476486206054688
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 177,
+   "local": 27,
+   "psnr": 28.216766357421875,
+   "ssim": 0.911321759223938,
+   "lpips": 0.13011425733566284,
+   "psnr_linear": 29.504802703857422
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 178,
+   "local": 28,
+   "psnr": 28.272485733032227,
+   "ssim": 0.9116315245628357,
+   "lpips": 0.11456736922264099,
+   "psnr_linear": 29.58284568786621
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 5,
+   "frame": 179,
+   "local": 29,
+   "psnr": 28.2877140045166,
+   "ssim": 0.9106757044792175,
+   "lpips": 0.1255960464477539,
+   "psnr_linear": 29.640106201171875
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 195,
+   "local": 15,
+   "psnr": 29.355670928955078,
+   "ssim": 0.9089851975440979,
+   "lpips": 0.12619580328464508,
+   "psnr_linear": 29.785602569580078
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 196,
+   "local": 16,
+   "psnr": 29.20752716064453,
+   "ssim": 0.9083219766616821,
+   "lpips": 0.1309322565793991,
+   "psnr_linear": 29.568431854248047
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 197,
+   "local": 17,
+   "psnr": 29.33954429626465,
+   "ssim": 0.9154089689254761,
+   "lpips": 0.130035400390625,
+   "psnr_linear": 29.655536651611328
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 198,
+   "local": 18,
+   "psnr": 29.05605125427246,
+   "ssim": 0.9132388830184937,
+   "lpips": 0.13225972652435303,
+   "psnr_linear": 29.30465316772461
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 199,
+   "local": 19,
+   "psnr": 28.793128967285156,
+   "ssim": 0.9120692610740662,
+   "lpips": 0.12358248233795166,
+   "psnr_linear": 28.774240493774414
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 200,
+   "local": 20,
+   "psnr": 28.55032730102539,
+   "ssim": 0.9085761308670044,
+   "lpips": 0.1421211063861847,
+   "psnr_linear": 28.38148307800293
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 201,
+   "local": 21,
+   "psnr": 28.376445770263672,
+   "ssim": 0.9055867791175842,
+   "lpips": 0.13407480716705322,
+   "psnr_linear": 28.09933853149414
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 202,
+   "local": 22,
+   "psnr": 28.34377670288086,
+   "ssim": 0.9049041867256165,
+   "lpips": 0.11869878321886063,
+   "psnr_linear": 28.001911163330078
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 203,
+   "local": 23,
+   "psnr": 28.24294662475586,
+   "ssim": 0.905052125453949,
+   "lpips": 0.12533964216709137,
+   "psnr_linear": 27.965116500854492
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 204,
+   "local": 24,
+   "psnr": 28.402122497558594,
+   "ssim": 0.910326361656189,
+   "lpips": 0.12496789544820786,
+   "psnr_linear": 28.15704345703125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 205,
+   "local": 25,
+   "psnr": 28.34514617919922,
+   "ssim": 0.9084991216659546,
+   "lpips": 0.12979228794574738,
+   "psnr_linear": 28.14965057373047
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 206,
+   "local": 26,
+   "psnr": 28.168521881103516,
+   "ssim": 0.9041427969932556,
+   "lpips": 0.12376915663480759,
+   "psnr_linear": 28.128929138183594
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 207,
+   "local": 27,
+   "psnr": 28.13373565673828,
+   "ssim": 0.9000668525695801,
+   "lpips": 0.13384418189525604,
+   "psnr_linear": 28.114042282104492
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 208,
+   "local": 28,
+   "psnr": 28.06314468383789,
+   "ssim": 0.8972823619842529,
+   "lpips": 0.1399235874414444,
+   "psnr_linear": 28.007509231567383
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 6,
+   "frame": 209,
+   "local": 29,
+   "psnr": 28.006221771240234,
+   "ssim": 0.8943492770195007,
+   "lpips": 0.1395234912633896,
+   "psnr_linear": 27.896377563476562
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 225,
+   "local": 15,
+   "psnr": 27.854854583740234,
+   "ssim": 0.8904989361763,
+   "lpips": 0.13833576440811157,
+   "psnr_linear": 29.271337509155273
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 226,
+   "local": 16,
+   "psnr": 27.637788772583008,
+   "ssim": 0.8800024390220642,
+   "lpips": 0.1308007538318634,
+   "psnr_linear": 29.13750648498535
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 227,
+   "local": 17,
+   "psnr": 27.729875564575195,
+   "ssim": 0.8771254420280457,
+   "lpips": 0.1337762326002121,
+   "psnr_linear": 29.380109786987305
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 228,
+   "local": 18,
+   "psnr": 27.500341415405273,
+   "ssim": 0.8744204044342041,
+   "lpips": 0.14451037347316742,
+   "psnr_linear": 29.102479934692383
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 229,
+   "local": 19,
+   "psnr": 27.48984146118164,
+   "ssim": 0.8763876557350159,
+   "lpips": 0.13615810871124268,
+   "psnr_linear": 29.20461654663086
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 230,
+   "local": 20,
+   "psnr": 27.296653747558594,
+   "ssim": 0.8724052906036377,
+   "lpips": 0.1306045949459076,
+   "psnr_linear": 29.001981735229492
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 231,
+   "local": 21,
+   "psnr": 27.328609466552734,
+   "ssim": 0.874722957611084,
+   "lpips": 0.12979280948638916,
+   "psnr_linear": 29.159976959228516
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 232,
+   "local": 22,
+   "psnr": 27.18260955810547,
+   "ssim": 0.8760533332824707,
+   "lpips": 0.12752941250801086,
+   "psnr_linear": 29.12999153137207
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 233,
+   "local": 23,
+   "psnr": 26.889087677001953,
+   "ssim": 0.8710148334503174,
+   "lpips": 0.1311347484588623,
+   "psnr_linear": 28.865394592285156
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 234,
+   "local": 24,
+   "psnr": 26.601877212524414,
+   "ssim": 0.8691376447677612,
+   "lpips": 0.13692864775657654,
+   "psnr_linear": 28.45989418029785
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 235,
+   "local": 25,
+   "psnr": 26.446664810180664,
+   "ssim": 0.8663595914840698,
+   "lpips": 0.12979449331760406,
+   "psnr_linear": 28.233577728271484
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 236,
+   "local": 26,
+   "psnr": 26.238040924072266,
+   "ssim": 0.8657841086387634,
+   "lpips": 0.14147812128067017,
+   "psnr_linear": 27.854225158691406
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 237,
+   "local": 27,
+   "psnr": 26.70871925354004,
+   "ssim": 0.8763776421546936,
+   "lpips": 0.14085814356803894,
+   "psnr_linear": 28.378463745117188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 238,
+   "local": 28,
+   "psnr": 26.637889862060547,
+   "ssim": 0.8738681674003601,
+   "lpips": 0.14818865060806274,
+   "psnr_linear": 28.256969451904297
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 7,
+   "frame": 239,
+   "local": 29,
+   "psnr": 27.10089111328125,
+   "ssim": 0.8823075890541077,
+   "lpips": 0.1375742405653,
+   "psnr_linear": 28.508304595947266
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 255,
+   "local": 15,
+   "psnr": 28.035808563232422,
+   "ssim": 0.8810174465179443,
+   "lpips": 0.14792506396770477,
+   "psnr_linear": 28.731002807617188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 256,
+   "local": 16,
+   "psnr": 27.834718704223633,
+   "ssim": 0.8774104118347168,
+   "lpips": 0.16134628653526306,
+   "psnr_linear": 28.73025131225586
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 257,
+   "local": 17,
+   "psnr": 27.43623924255371,
+   "ssim": 0.87236088514328,
+   "lpips": 0.17042024433612823,
+   "psnr_linear": 28.47521209716797
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 258,
+   "local": 18,
+   "psnr": 27.321598052978516,
+   "ssim": 0.8654173016548157,
+   "lpips": 0.17511269450187683,
+   "psnr_linear": 28.41851234436035
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 259,
+   "local": 19,
+   "psnr": 27.35536766052246,
+   "ssim": 0.8601158857345581,
+   "lpips": 0.16908781230449677,
+   "psnr_linear": 28.357158660888672
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 260,
+   "local": 20,
+   "psnr": 27.127180099487305,
+   "ssim": 0.8566222786903381,
+   "lpips": 0.18703778088092804,
+   "psnr_linear": 27.96599578857422
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 261,
+   "local": 21,
+   "psnr": 27.45201873779297,
+   "ssim": 0.8688341379165649,
+   "lpips": 0.17623773217201233,
+   "psnr_linear": 28.248083114624023
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 262,
+   "local": 22,
+   "psnr": 27.189735412597656,
+   "ssim": 0.875461995601654,
+   "lpips": 0.16776993870735168,
+   "psnr_linear": 27.759593963623047
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 263,
+   "local": 23,
+   "psnr": 27.00836181640625,
+   "ssim": 0.8687378764152527,
+   "lpips": 0.1525619924068451,
+   "psnr_linear": 27.7627010345459
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 264,
+   "local": 24,
+   "psnr": 26.578123092651367,
+   "ssim": 0.857718825340271,
+   "lpips": 0.1794399917125702,
+   "psnr_linear": 27.37826156616211
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 265,
+   "local": 25,
+   "psnr": 26.47174072265625,
+   "ssim": 0.8581143617630005,
+   "lpips": 0.17109164595603943,
+   "psnr_linear": 27.10162353515625
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 266,
+   "local": 26,
+   "psnr": 26.0787410736084,
+   "ssim": 0.8535391688346863,
+   "lpips": 0.1579853743314743,
+   "psnr_linear": 26.852096557617188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 267,
+   "local": 27,
+   "psnr": 26.53182029724121,
+   "ssim": 0.8627567887306213,
+   "lpips": 0.15945006906986237,
+   "psnr_linear": 27.338245391845703
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 268,
+   "local": 28,
+   "psnr": 27.167076110839844,
+   "ssim": 0.8831857442855835,
+   "lpips": 0.14864066243171692,
+   "psnr_linear": 27.90994644165039
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 8,
+   "frame": 269,
+   "local": 29,
+   "psnr": 27.56106185913086,
+   "ssim": 0.896131694316864,
+   "lpips": 0.13228461146354675,
+   "psnr_linear": 28.10123634338379
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 285,
+   "local": 15,
+   "psnr": 30.47245216369629,
+   "ssim": 0.9184079766273499,
+   "lpips": 0.0822378545999527,
+   "psnr_linear": 30.90956687927246
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 286,
+   "local": 16,
+   "psnr": 30.27634620666504,
+   "ssim": 0.9184685349464417,
+   "lpips": 0.08062651008367538,
+   "psnr_linear": 30.73784637451172
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 287,
+   "local": 17,
+   "psnr": 30.234432220458984,
+   "ssim": 0.917148768901825,
+   "lpips": 0.07699152827262878,
+   "psnr_linear": 30.590932846069336
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 288,
+   "local": 18,
+   "psnr": 30.474323272705078,
+   "ssim": 0.9189052581787109,
+   "lpips": 0.07739453762769699,
+   "psnr_linear": 30.95680046081543
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 289,
+   "local": 19,
+   "psnr": 30.47201919555664,
+   "ssim": 0.9203938245773315,
+   "lpips": 0.07811438292264938,
+   "psnr_linear": 30.991456985473633
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 290,
+   "local": 20,
+   "psnr": 30.376319885253906,
+   "ssim": 0.920128345489502,
+   "lpips": 0.0743589997291565,
+   "psnr_linear": 30.83856201171875
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 291,
+   "local": 21,
+   "psnr": 29.364870071411133,
+   "ssim": 0.8959784507751465,
+   "lpips": 0.11483632773160934,
+   "psnr_linear": 29.463119506835938
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 292,
+   "local": 22,
+   "psnr": 29.93341827392578,
+   "ssim": 0.9070152044296265,
+   "lpips": 0.10650954395532608,
+   "psnr_linear": 30.162126541137695
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 293,
+   "local": 23,
+   "psnr": 29.35739517211914,
+   "ssim": 0.8939806818962097,
+   "lpips": 0.12190093100070953,
+   "psnr_linear": 29.553396224975586
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 294,
+   "local": 24,
+   "psnr": 29.110595703125,
+   "ssim": 0.8879621028900146,
+   "lpips": 0.12219749391078949,
+   "psnr_linear": 29.223430633544922
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 295,
+   "local": 25,
+   "psnr": 28.989973068237305,
+   "ssim": 0.885215699672699,
+   "lpips": 0.12892299890518188,
+   "psnr_linear": 29.106048583984375
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 296,
+   "local": 26,
+   "psnr": 29.017972946166992,
+   "ssim": 0.8873740434646606,
+   "lpips": 0.12784290313720703,
+   "psnr_linear": 29.11393165588379
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 297,
+   "local": 27,
+   "psnr": 28.96347427368164,
+   "ssim": 0.8859156370162964,
+   "lpips": 0.1294521540403366,
+   "psnr_linear": 29.113792419433594
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 298,
+   "local": 28,
+   "psnr": 28.50934600830078,
+   "ssim": 0.8774281740188599,
+   "lpips": 0.13712702691555023,
+   "psnr_linear": 28.6358642578125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 9,
+   "frame": 299,
+   "local": 29,
+   "psnr": 28.42104148864746,
+   "ssim": 0.8769450783729553,
+   "lpips": 0.13438276946544647,
+   "psnr_linear": 28.612869262695312
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 315,
+   "local": 15,
+   "psnr": 25.53001594543457,
+   "ssim": 0.8359358906745911,
+   "lpips": 0.17498643696308136,
+   "psnr_linear": 26.183883666992188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 316,
+   "local": 16,
+   "psnr": 25.727096557617188,
+   "ssim": 0.8465715646743774,
+   "lpips": 0.18484871089458466,
+   "psnr_linear": 26.561853408813477
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 317,
+   "local": 17,
+   "psnr": 25.71251106262207,
+   "ssim": 0.8489285707473755,
+   "lpips": 0.18419387936592102,
+   "psnr_linear": 26.547250747680664
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 318,
+   "local": 18,
+   "psnr": 25.616554260253906,
+   "ssim": 0.848613440990448,
+   "lpips": 0.1700303703546524,
+   "psnr_linear": 26.47782325744629
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 319,
+   "local": 19,
+   "psnr": 25.597183227539062,
+   "ssim": 0.849228024482727,
+   "lpips": 0.17728039622306824,
+   "psnr_linear": 26.549358367919922
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 320,
+   "local": 20,
+   "psnr": 25.6639461517334,
+   "ssim": 0.8565285205841064,
+   "lpips": 0.17623046040534973,
+   "psnr_linear": 26.750476837158203
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 321,
+   "local": 21,
+   "psnr": 25.86449432373047,
+   "ssim": 0.8573564887046814,
+   "lpips": 0.16833001375198364,
+   "psnr_linear": 27.13518524169922
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 322,
+   "local": 22,
+   "psnr": 25.402889251708984,
+   "ssim": 0.8456109166145325,
+   "lpips": 0.17148937284946442,
+   "psnr_linear": 26.74362564086914
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 323,
+   "local": 23,
+   "psnr": 25.3764705657959,
+   "ssim": 0.8459320664405823,
+   "lpips": 0.16491448879241943,
+   "psnr_linear": 26.702911376953125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 324,
+   "local": 24,
+   "psnr": 24.997282028198242,
+   "ssim": 0.838171124458313,
+   "lpips": 0.17371851205825806,
+   "psnr_linear": 26.268815994262695
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 325,
+   "local": 25,
+   "psnr": 25.54351806640625,
+   "ssim": 0.8559757471084595,
+   "lpips": 0.16089795529842377,
+   "psnr_linear": 27.037887573242188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 326,
+   "local": 26,
+   "psnr": 25.642005920410156,
+   "ssim": 0.8683624267578125,
+   "lpips": 0.15022045373916626,
+   "psnr_linear": 27.122526168823242
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 327,
+   "local": 27,
+   "psnr": 25.5013427734375,
+   "ssim": 0.8599833846092224,
+   "lpips": 0.15207147598266602,
+   "psnr_linear": 26.88230323791504
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 328,
+   "local": 28,
+   "psnr": 25.0800724029541,
+   "ssim": 0.829852819442749,
+   "lpips": 0.20908865332603455,
+   "psnr_linear": 26.51066017150879
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 10,
+   "frame": 329,
+   "local": 29,
+   "psnr": 25.177640914916992,
+   "ssim": 0.8360355496406555,
+   "lpips": 0.19278393685817719,
+   "psnr_linear": 26.67689323425293
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 345,
+   "local": 15,
+   "psnr": 26.195802688598633,
+   "ssim": 0.8300889730453491,
+   "lpips": 0.17985837161540985,
+   "psnr_linear": 25.48295021057129
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 346,
+   "local": 16,
+   "psnr": 26.101167678833008,
+   "ssim": 0.837444007396698,
+   "lpips": 0.17416851222515106,
+   "psnr_linear": 25.430740356445312
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 347,
+   "local": 17,
+   "psnr": 26.3602237701416,
+   "ssim": 0.8512716889381409,
+   "lpips": 0.1522335410118103,
+   "psnr_linear": 25.77671241760254
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 348,
+   "local": 18,
+   "psnr": 26.23769760131836,
+   "ssim": 0.8516032099723816,
+   "lpips": 0.1655333787202835,
+   "psnr_linear": 25.726211547851562
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 349,
+   "local": 19,
+   "psnr": 26.81258201599121,
+   "ssim": 0.8665676712989807,
+   "lpips": 0.16738460958003998,
+   "psnr_linear": 26.52353286743164
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 350,
+   "local": 20,
+   "psnr": 26.696569442749023,
+   "ssim": 0.8624851703643799,
+   "lpips": 0.17517012357711792,
+   "psnr_linear": 26.625490188598633
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 351,
+   "local": 21,
+   "psnr": 27.03497886657715,
+   "ssim": 0.8703535795211792,
+   "lpips": 0.15780971944332123,
+   "psnr_linear": 27.203256607055664
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 352,
+   "local": 22,
+   "psnr": 26.493452072143555,
+   "ssim": 0.86068195104599,
+   "lpips": 0.1959029734134674,
+   "psnr_linear": 26.716154098510742
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 353,
+   "local": 23,
+   "psnr": 26.67908477783203,
+   "ssim": 0.8653882741928101,
+   "lpips": 0.18744131922721863,
+   "psnr_linear": 26.944360733032227
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 354,
+   "local": 24,
+   "psnr": 27.057960510253906,
+   "ssim": 0.8715595602989197,
+   "lpips": 0.1581481248140335,
+   "psnr_linear": 27.41519546508789
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 355,
+   "local": 25,
+   "psnr": 27.12444496154785,
+   "ssim": 0.8686147332191467,
+   "lpips": 0.1711050570011139,
+   "psnr_linear": 27.404193878173828
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 356,
+   "local": 26,
+   "psnr": 27.347429275512695,
+   "ssim": 0.873390257358551,
+   "lpips": 0.17923063039779663,
+   "psnr_linear": 27.723663330078125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 357,
+   "local": 27,
+   "psnr": 27.537431716918945,
+   "ssim": 0.8756301999092102,
+   "lpips": 0.1758110374212265,
+   "psnr_linear": 27.878318786621094
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 358,
+   "local": 28,
+   "psnr": 27.4149169921875,
+   "ssim": 0.8738325238227844,
+   "lpips": 0.16608068346977234,
+   "psnr_linear": 27.747556686401367
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 11,
+   "frame": 359,
+   "local": 29,
+   "psnr": 27.46446990966797,
+   "ssim": 0.8739995956420898,
+   "lpips": 0.16986986994743347,
+   "psnr_linear": 27.71078872680664
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 375,
+   "local": 15,
+   "psnr": 24.069091796875,
+   "ssim": 0.7758435010910034,
+   "lpips": 0.1864900290966034,
+   "psnr_linear": 24.13041114807129
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 376,
+   "local": 16,
+   "psnr": 23.876300811767578,
+   "ssim": 0.7616090774536133,
+   "lpips": 0.2282775640487671,
+   "psnr_linear": 23.911211013793945
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 377,
+   "local": 17,
+   "psnr": 23.99582862854004,
+   "ssim": 0.7709552049636841,
+   "lpips": 0.21725019812583923,
+   "psnr_linear": 24.09404945373535
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 378,
+   "local": 18,
+   "psnr": 23.98137664794922,
+   "ssim": 0.7747513651847839,
+   "lpips": 0.18363872170448303,
+   "psnr_linear": 24.066478729248047
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 379,
+   "local": 19,
+   "psnr": 23.87849998474121,
+   "ssim": 0.7666410803794861,
+   "lpips": 0.20522429049015045,
+   "psnr_linear": 23.85235595703125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 380,
+   "local": 20,
+   "psnr": 24.092378616333008,
+   "ssim": 0.7731987833976746,
+   "lpips": 0.21844182908535004,
+   "psnr_linear": 24.124359130859375
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 381,
+   "local": 21,
+   "psnr": 24.164676666259766,
+   "ssim": 0.775425136089325,
+   "lpips": 0.21711908280849457,
+   "psnr_linear": 24.165699005126953
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 382,
+   "local": 22,
+   "psnr": 24.010330200195312,
+   "ssim": 0.7708958387374878,
+   "lpips": 0.1975809633731842,
+   "psnr_linear": 24.02480697631836
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 383,
+   "local": 23,
+   "psnr": 23.941143035888672,
+   "ssim": 0.7684910297393799,
+   "lpips": 0.21162524819374084,
+   "psnr_linear": 23.96117401123047
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 384,
+   "local": 24,
+   "psnr": 24.19579315185547,
+   "ssim": 0.78471440076828,
+   "lpips": 0.2075713723897934,
+   "psnr_linear": 24.285926818847656
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 385,
+   "local": 25,
+   "psnr": 24.41156005859375,
+   "ssim": 0.7896724939346313,
+   "lpips": 0.1944480836391449,
+   "psnr_linear": 24.51238441467285
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 386,
+   "local": 26,
+   "psnr": 24.100566864013672,
+   "ssim": 0.7786027193069458,
+   "lpips": 0.2077314853668213,
+   "psnr_linear": 24.194496154785156
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 387,
+   "local": 27,
+   "psnr": 24.110076904296875,
+   "ssim": 0.7834315896034241,
+   "lpips": 0.19597302377223969,
+   "psnr_linear": 24.194660186767578
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 388,
+   "local": 28,
+   "psnr": 23.890151977539062,
+   "ssim": 0.7734986543655396,
+   "lpips": 0.20665252208709717,
+   "psnr_linear": 24.005321502685547
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 12,
+   "frame": 389,
+   "local": 29,
+   "psnr": 24.463760375976562,
+   "ssim": 0.7931408882141113,
+   "lpips": 0.19916312396526337,
+   "psnr_linear": 24.718212127685547
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 405,
+   "local": 15,
+   "psnr": 26.270740509033203,
+   "ssim": 0.860577404499054,
+   "lpips": 0.1402330845594406,
+   "psnr_linear": 26.438581466674805
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 406,
+   "local": 16,
+   "psnr": 26.171096801757812,
+   "ssim": 0.8618283867835999,
+   "lpips": 0.134139284491539,
+   "psnr_linear": 26.317005157470703
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 407,
+   "local": 17,
+   "psnr": 26.1922607421875,
+   "ssim": 0.8624783158302307,
+   "lpips": 0.13779181241989136,
+   "psnr_linear": 26.341053009033203
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 408,
+   "local": 18,
+   "psnr": 26.10814666748047,
+   "ssim": 0.8617309331893921,
+   "lpips": 0.14867743849754333,
+   "psnr_linear": 26.249950408935547
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 409,
+   "local": 19,
+   "psnr": 25.813520431518555,
+   "ssim": 0.8487834334373474,
+   "lpips": 0.1526978462934494,
+   "psnr_linear": 25.855567932128906
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 410,
+   "local": 20,
+   "psnr": 24.867660522460938,
+   "ssim": 0.8174117207527161,
+   "lpips": 0.1801316887140274,
+   "psnr_linear": 24.902450561523438
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 411,
+   "local": 21,
+   "psnr": 24.752490997314453,
+   "ssim": 0.812101423740387,
+   "lpips": 0.16866585612297058,
+   "psnr_linear": 24.87924575805664
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 412,
+   "local": 22,
+   "psnr": 24.45642852783203,
+   "ssim": 0.7967971563339233,
+   "lpips": 0.19125542044639587,
+   "psnr_linear": 24.560049057006836
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 413,
+   "local": 23,
+   "psnr": 25.11326789855957,
+   "ssim": 0.8187457323074341,
+   "lpips": 0.17684191465377808,
+   "psnr_linear": 25.280292510986328
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 414,
+   "local": 24,
+   "psnr": 25.308338165283203,
+   "ssim": 0.8275201916694641,
+   "lpips": 0.16970130801200867,
+   "psnr_linear": 25.47018814086914
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 415,
+   "local": 25,
+   "psnr": 25.410964965820312,
+   "ssim": 0.8300583958625793,
+   "lpips": 0.14964091777801514,
+   "psnr_linear": 25.47861099243164
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 416,
+   "local": 26,
+   "psnr": 25.354690551757812,
+   "ssim": 0.8229969143867493,
+   "lpips": 0.17981202900409698,
+   "psnr_linear": 25.42445945739746
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 417,
+   "local": 27,
+   "psnr": 25.301345825195312,
+   "ssim": 0.8226561546325684,
+   "lpips": 0.17716708779335022,
+   "psnr_linear": 25.41497802734375
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 418,
+   "local": 28,
+   "psnr": 25.255374908447266,
+   "ssim": 0.8221093416213989,
+   "lpips": 0.1551370769739151,
+   "psnr_linear": 25.398719787597656
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 13,
+   "frame": 419,
+   "local": 29,
+   "psnr": 25.148143768310547,
+   "ssim": 0.8125450611114502,
+   "lpips": 0.17243444919586182,
+   "psnr_linear": 25.312789916992188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 435,
+   "local": 15,
+   "psnr": 25.39535903930664,
+   "ssim": 0.8215308785438538,
+   "lpips": 0.1566852480173111,
+   "psnr_linear": 25.920503616333008
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 436,
+   "local": 16,
+   "psnr": 25.703718185424805,
+   "ssim": 0.8320708870887756,
+   "lpips": 0.17508277297019958,
+   "psnr_linear": 26.294723510742188
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 437,
+   "local": 17,
+   "psnr": 25.750715255737305,
+   "ssim": 0.8420111536979675,
+   "lpips": 0.17214660346508026,
+   "psnr_linear": 26.378360748291016
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 438,
+   "local": 18,
+   "psnr": 25.325204849243164,
+   "ssim": 0.8338993191719055,
+   "lpips": 0.17834803462028503,
+   "psnr_linear": 25.58742332458496
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 439,
+   "local": 19,
+   "psnr": 25.35449981689453,
+   "ssim": 0.8488910794258118,
+   "lpips": 0.14561614394187927,
+   "psnr_linear": 25.247577667236328
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 440,
+   "local": 20,
+   "psnr": 25.093006134033203,
+   "ssim": 0.8417916893959045,
+   "lpips": 0.18550899624824524,
+   "psnr_linear": 24.745933532714844
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 441,
+   "local": 21,
+   "psnr": 24.973909378051758,
+   "ssim": 0.8414838910102844,
+   "lpips": 0.18597067892551422,
+   "psnr_linear": 24.720901489257812
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 442,
+   "local": 22,
+   "psnr": 24.979198455810547,
+   "ssim": 0.8396620750427246,
+   "lpips": 0.16544850170612335,
+   "psnr_linear": 24.9874267578125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 443,
+   "local": 23,
+   "psnr": 25.340993881225586,
+   "ssim": 0.8537412285804749,
+   "lpips": 0.15667824447155,
+   "psnr_linear": 25.444602966308594
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 444,
+   "local": 24,
+   "psnr": 25.9744930267334,
+   "ssim": 0.8701091408729553,
+   "lpips": 0.16089308261871338,
+   "psnr_linear": 26.230533599853516
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 445,
+   "local": 25,
+   "psnr": 26.183002471923828,
+   "ssim": 0.8730422854423523,
+   "lpips": 0.15263523161411285,
+   "psnr_linear": 26.57525634765625
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 446,
+   "local": 26,
+   "psnr": 26.438983917236328,
+   "ssim": 0.876183032989502,
+   "lpips": 0.13256166875362396,
+   "psnr_linear": 26.94951057434082
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 447,
+   "local": 27,
+   "psnr": 26.214120864868164,
+   "ssim": 0.8689969778060913,
+   "lpips": 0.13277116417884827,
+   "psnr_linear": 26.853797912597656
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 448,
+   "local": 28,
+   "psnr": 26.405231475830078,
+   "ssim": 0.8720610737800598,
+   "lpips": 0.13695305585861206,
+   "psnr_linear": 27.153587341308594
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 14,
+   "frame": 449,
+   "local": 29,
+   "psnr": 26.754528045654297,
+   "ssim": 0.8736419081687927,
+   "lpips": 0.13315464556217194,
+   "psnr_linear": 27.52107810974121
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 465,
+   "local": 15,
+   "psnr": 26.408206939697266,
+   "ssim": 0.857631504535675,
+   "lpips": 0.151296466588974,
+   "psnr_linear": 27.651472091674805
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 466,
+   "local": 16,
+   "psnr": 25.982934951782227,
+   "ssim": 0.8451392650604248,
+   "lpips": 0.1435704082250595,
+   "psnr_linear": 27.23293113708496
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 467,
+   "local": 17,
+   "psnr": 24.277462005615234,
+   "ssim": 0.793724536895752,
+   "lpips": 0.18688443303108215,
+   "psnr_linear": 24.7830753326416
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 468,
+   "local": 18,
+   "psnr": 24.62590789794922,
+   "ssim": 0.8020284175872803,
+   "lpips": 0.21183960139751434,
+   "psnr_linear": 25.232147216796875
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 469,
+   "local": 19,
+   "psnr": 24.756729125976562,
+   "ssim": 0.8022482991218567,
+   "lpips": 0.21262428164482117,
+   "psnr_linear": 25.530187606811523
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 470,
+   "local": 20,
+   "psnr": 24.48648452758789,
+   "ssim": 0.797916054725647,
+   "lpips": 0.19559629261493683,
+   "psnr_linear": 25.241487503051758
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 471,
+   "local": 21,
+   "psnr": 24.35218048095703,
+   "ssim": 0.7938854098320007,
+   "lpips": 0.1997252255678177,
+   "psnr_linear": 25.136869430541992
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 472,
+   "local": 22,
+   "psnr": 24.314468383789062,
+   "ssim": 0.7972574234008789,
+   "lpips": 0.2057284414768219,
+   "psnr_linear": 25.145532608032227
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 473,
+   "local": 23,
+   "psnr": 24.38866424560547,
+   "ssim": 0.7963934540748596,
+   "lpips": 0.19832590222358704,
+   "psnr_linear": 25.200481414794922
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 474,
+   "local": 24,
+   "psnr": 24.243518829345703,
+   "ssim": 0.7908982038497925,
+   "lpips": 0.20756801962852478,
+   "psnr_linear": 25.091663360595703
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 475,
+   "local": 25,
+   "psnr": 24.464580535888672,
+   "ssim": 0.7937034964561462,
+   "lpips": 0.1892339587211609,
+   "psnr_linear": 25.348207473754883
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 476,
+   "local": 26,
+   "psnr": 24.42460060119629,
+   "ssim": 0.7946328520774841,
+   "lpips": 0.20158511400222778,
+   "psnr_linear": 25.280637741088867
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 477,
+   "local": 27,
+   "psnr": 24.688966751098633,
+   "ssim": 0.8035941123962402,
+   "lpips": 0.19417919218540192,
+   "psnr_linear": 25.668197631835938
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 478,
+   "local": 28,
+   "psnr": 24.6028995513916,
+   "ssim": 0.8037165403366089,
+   "lpips": 0.1919248104095459,
+   "psnr_linear": 25.719223022460938
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 15,
+   "frame": 479,
+   "local": 29,
+   "psnr": 24.746135711669922,
+   "ssim": 0.8058137893676758,
+   "lpips": 0.17703261971473694,
+   "psnr_linear": 25.82322120666504
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 495,
+   "local": 15,
+   "psnr": 27.321054458618164,
+   "ssim": 0.8949831128120422,
+   "lpips": 0.13064834475517273,
+   "psnr_linear": 28.353193283081055
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 496,
+   "local": 16,
+   "psnr": 27.22327423095703,
+   "ssim": 0.8958051800727844,
+   "lpips": 0.12947708368301392,
+   "psnr_linear": 28.292869567871094
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 497,
+   "local": 17,
+   "psnr": 27.258220672607422,
+   "ssim": 0.8950172066688538,
+   "lpips": 0.1341220736503601,
+   "psnr_linear": 28.359272003173828
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 498,
+   "local": 18,
+   "psnr": 26.830196380615234,
+   "ssim": 0.8908433318138123,
+   "lpips": 0.13524793088436127,
+   "psnr_linear": 27.88846206665039
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 499,
+   "local": 19,
+   "psnr": 26.733505249023438,
+   "ssim": 0.884880781173706,
+   "lpips": 0.13767139613628387,
+   "psnr_linear": 27.719791412353516
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 500,
+   "local": 20,
+   "psnr": 26.730148315429688,
+   "ssim": 0.8824560046195984,
+   "lpips": 0.1464657038450241,
+   "psnr_linear": 27.7353515625
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 501,
+   "local": 21,
+   "psnr": 27.238157272338867,
+   "ssim": 0.8908704519271851,
+   "lpips": 0.1421213150024414,
+   "psnr_linear": 28.289478302001953
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 502,
+   "local": 22,
+   "psnr": 27.042308807373047,
+   "ssim": 0.888419508934021,
+   "lpips": 0.14200270175933838,
+   "psnr_linear": 28.121469497680664
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 503,
+   "local": 23,
+   "psnr": 27.05816078186035,
+   "ssim": 0.8861463665962219,
+   "lpips": 0.13588716089725494,
+   "psnr_linear": 28.0960750579834
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 504,
+   "local": 24,
+   "psnr": 26.98681640625,
+   "ssim": 0.8860305547714233,
+   "lpips": 0.15432551503181458,
+   "psnr_linear": 28.045181274414062
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 505,
+   "local": 25,
+   "psnr": 26.9454288482666,
+   "ssim": 0.8839924335479736,
+   "lpips": 0.14588221907615662,
+   "psnr_linear": 28.10622215270996
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 506,
+   "local": 26,
+   "psnr": 26.972782135009766,
+   "ssim": 0.8865684866905212,
+   "lpips": 0.12702862918376923,
+   "psnr_linear": 28.119842529296875
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 507,
+   "local": 27,
+   "psnr": 27.12833595275879,
+   "ssim": 0.8944676518440247,
+   "lpips": 0.13499002158641815,
+   "psnr_linear": 28.193374633789062
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 508,
+   "local": 28,
+   "psnr": 27.668331146240234,
+   "ssim": 0.907471239566803,
+   "lpips": 0.13454881310462952,
+   "psnr_linear": 28.731386184692383
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 16,
+   "frame": 509,
+   "local": 29,
+   "psnr": 28.02989959716797,
+   "ssim": 0.9146815538406372,
+   "lpips": 0.1240847110748291,
+   "psnr_linear": 29.156986236572266
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 525,
+   "local": 15,
+   "psnr": 29.286964416503906,
+   "ssim": 0.9173081517219543,
+   "lpips": 0.14509892463684082,
+   "psnr_linear": 30.583694458007812
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 526,
+   "local": 16,
+   "psnr": 28.995487213134766,
+   "ssim": 0.9160751700401306,
+   "lpips": 0.1419678032398224,
+   "psnr_linear": 30.288333892822266
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 527,
+   "local": 17,
+   "psnr": 28.3931941986084,
+   "ssim": 0.9014034271240234,
+   "lpips": 0.15282319486141205,
+   "psnr_linear": 29.698963165283203
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 528,
+   "local": 18,
+   "psnr": 26.526460647583008,
+   "ssim": 0.8736711144447327,
+   "lpips": 0.19601863622665405,
+   "psnr_linear": 27.485328674316406
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 529,
+   "local": 19,
+   "psnr": 26.389392852783203,
+   "ssim": 0.867324948310852,
+   "lpips": 0.19254976511001587,
+   "psnr_linear": 27.190773010253906
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 530,
+   "local": 20,
+   "psnr": 26.364795684814453,
+   "ssim": 0.8668480515480042,
+   "lpips": 0.17715111374855042,
+   "psnr_linear": 27.054109573364258
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 531,
+   "local": 21,
+   "psnr": 26.391305923461914,
+   "ssim": 0.8641074895858765,
+   "lpips": 0.1902766078710556,
+   "psnr_linear": 27.060863494873047
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 532,
+   "local": 22,
+   "psnr": 26.870201110839844,
+   "ssim": 0.8823636174201965,
+   "lpips": 0.18566171824932098,
+   "psnr_linear": 27.68306541442871
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 533,
+   "local": 23,
+   "psnr": 26.990455627441406,
+   "ssim": 0.885669469833374,
+   "lpips": 0.18538349866867065,
+   "psnr_linear": 27.780227661132812
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 534,
+   "local": 24,
+   "psnr": 26.830900192260742,
+   "ssim": 0.88213050365448,
+   "lpips": 0.1723499447107315,
+   "psnr_linear": 27.567947387695312
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 535,
+   "local": 25,
+   "psnr": 26.651973724365234,
+   "ssim": 0.8829456567764282,
+   "lpips": 0.16536974906921387,
+   "psnr_linear": 27.480083465576172
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 536,
+   "local": 26,
+   "psnr": 26.6484432220459,
+   "ssim": 0.8893201947212219,
+   "lpips": 0.15993355214595795,
+   "psnr_linear": 27.526615142822266
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 537,
+   "local": 27,
+   "psnr": 26.551898956298828,
+   "ssim": 0.8880529403686523,
+   "lpips": 0.15141558647155762,
+   "psnr_linear": 27.52707290649414
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 538,
+   "local": 28,
+   "psnr": 26.16912078857422,
+   "ssim": 0.8762690424919128,
+   "lpips": 0.16176244616508484,
+   "psnr_linear": 27.128097534179688
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 17,
+   "frame": 539,
+   "local": 29,
+   "psnr": 26.01498031616211,
+   "ssim": 0.8705942630767822,
+   "lpips": 0.16019442677497864,
+   "psnr_linear": 26.99384307861328
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 555,
+   "local": 15,
+   "psnr": 28.55217742919922,
+   "ssim": 0.9131726622581482,
+   "lpips": 0.11121851205825806,
+   "psnr_linear": 29.778789520263672
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 556,
+   "local": 16,
+   "psnr": 29.208026885986328,
+   "ssim": 0.9252182841300964,
+   "lpips": 0.11362340301275253,
+   "psnr_linear": 30.25598907470703
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 557,
+   "local": 17,
+   "psnr": 29.432945251464844,
+   "ssim": 0.9278374314308167,
+   "lpips": 0.10717513412237167,
+   "psnr_linear": 30.443992614746094
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 558,
+   "local": 18,
+   "psnr": 28.577268600463867,
+   "ssim": 0.9204196333885193,
+   "lpips": 0.10061578452587128,
+   "psnr_linear": 29.469970703125
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 559,
+   "local": 19,
+   "psnr": 28.87963104248047,
+   "ssim": 0.9231829643249512,
+   "lpips": 0.10481081902980804,
+   "psnr_linear": 30.06424903869629
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 560,
+   "local": 20,
+   "psnr": 28.093521118164062,
+   "ssim": 0.9169383645057678,
+   "lpips": 0.11296114325523376,
+   "psnr_linear": 28.98503303527832
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 561,
+   "local": 21,
+   "psnr": 28.069847106933594,
+   "ssim": 0.9173876643180847,
+   "lpips": 0.10963432490825653,
+   "psnr_linear": 29.04027557373047
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 562,
+   "local": 22,
+   "psnr": 28.160594940185547,
+   "ssim": 0.9170567393302917,
+   "lpips": 0.10893087834119797,
+   "psnr_linear": 29.08576202392578
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 563,
+   "local": 23,
+   "psnr": 27.929302215576172,
+   "ssim": 0.9106719493865967,
+   "lpips": 0.11271355301141739,
+   "psnr_linear": 28.899385452270508
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 564,
+   "local": 24,
+   "psnr": 27.480472564697266,
+   "ssim": 0.900119960308075,
+   "lpips": 0.12781719863414764,
+   "psnr_linear": 28.639516830444336
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 565,
+   "local": 25,
+   "psnr": 28.03013038635254,
+   "ssim": 0.9056209921836853,
+   "lpips": 0.1269332468509674,
+   "psnr_linear": 29.274070739746094
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 566,
+   "local": 26,
+   "psnr": 27.985595703125,
+   "ssim": 0.9051501154899597,
+   "lpips": 0.1242072731256485,
+   "psnr_linear": 29.1494140625
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 567,
+   "local": 27,
+   "psnr": 27.68712615966797,
+   "ssim": 0.8980281352996826,
+   "lpips": 0.12465444207191467,
+   "psnr_linear": 28.75096321105957
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 568,
+   "local": 28,
+   "psnr": 27.416927337646484,
+   "ssim": 0.8950030207633972,
+   "lpips": 0.14647483825683594,
+   "psnr_linear": 28.467426300048828
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 18,
+   "frame": 569,
+   "local": 29,
+   "psnr": 27.011707305908203,
+   "ssim": 0.8839752078056335,
+   "lpips": 0.15135614573955536,
+   "psnr_linear": 27.898155212402344
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 585,
+   "local": 15,
+   "psnr": 25.85165786743164,
+   "ssim": 0.8594518303871155,
+   "lpips": 0.1578426957130432,
+   "psnr_linear": 26.63037872314453
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 586,
+   "local": 16,
+   "psnr": 25.492887496948242,
+   "ssim": 0.8482372760772705,
+   "lpips": 0.1674962341785431,
+   "psnr_linear": 26.24679183959961
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 587,
+   "local": 17,
+   "psnr": 25.419618606567383,
+   "ssim": 0.8440449237823486,
+   "lpips": 0.16161608695983887,
+   "psnr_linear": 26.158077239990234
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 588,
+   "local": 18,
+   "psnr": 24.95592498779297,
+   "ssim": 0.8332061767578125,
+   "lpips": 0.1723080277442932,
+   "psnr_linear": 25.578968048095703
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 589,
+   "local": 19,
+   "psnr": 25.521961212158203,
+   "ssim": 0.8458040356636047,
+   "lpips": 0.17066296935081482,
+   "psnr_linear": 26.272315979003906
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 590,
+   "local": 20,
+   "psnr": 25.214204788208008,
+   "ssim": 0.8412705659866333,
+   "lpips": 0.17776405811309814,
+   "psnr_linear": 25.850074768066406
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 591,
+   "local": 21,
+   "psnr": 24.94976806640625,
+   "ssim": 0.8353199362754822,
+   "lpips": 0.16610322892665863,
+   "psnr_linear": 25.414642333984375
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 592,
+   "local": 22,
+   "psnr": 24.87032699584961,
+   "ssim": 0.8223564028739929,
+   "lpips": 0.19937355816364288,
+   "psnr_linear": 25.253623962402344
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 593,
+   "local": 23,
+   "psnr": 24.75394058227539,
+   "ssim": 0.8210343718528748,
+   "lpips": 0.19456622004508972,
+   "psnr_linear": 25.082916259765625
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 594,
+   "local": 24,
+   "psnr": 24.561298370361328,
+   "ssim": 0.8189959526062012,
+   "lpips": 0.17394375801086426,
+   "psnr_linear": 24.737640380859375
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 595,
+   "local": 25,
+   "psnr": 24.40026092529297,
+   "ssim": 0.8096569180488586,
+   "lpips": 0.18676435947418213,
+   "psnr_linear": 24.40032958984375
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 596,
+   "local": 26,
+   "psnr": 24.50737762451172,
+   "ssim": 0.8093467950820923,
+   "lpips": 0.19843760132789612,
+   "psnr_linear": 24.470693588256836
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 597,
+   "local": 27,
+   "psnr": 24.21567726135254,
+   "ssim": 0.7987173795700073,
+   "lpips": 0.2031400203704834,
+   "psnr_linear": 23.855972290039062
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 598,
+   "local": 28,
+   "psnr": 23.852703094482422,
+   "ssim": 0.7917777299880981,
+   "lpips": 0.19197335839271545,
+   "psnr_linear": 23.37552833557129
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 19,
+   "frame": 599,
+   "local": 29,
+   "psnr": 23.936243057250977,
+   "ssim": 0.7891308069229126,
+   "lpips": 0.20098894834518433,
+   "psnr_linear": 23.417369842529297
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 615,
+   "local": 15,
+   "psnr": 28.012924194335938,
+   "ssim": 0.9083627462387085,
+   "lpips": 0.10593760013580322,
+   "psnr_linear": 28.15312957763672
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 616,
+   "local": 16,
+   "psnr": 28.037322998046875,
+   "ssim": 0.9090915322303772,
+   "lpips": 0.11428011953830719,
+   "psnr_linear": 28.262767791748047
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 617,
+   "local": 17,
+   "psnr": 27.983701705932617,
+   "ssim": 0.907784640789032,
+   "lpips": 0.1100110411643982,
+   "psnr_linear": 28.334562301635742
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 618,
+   "local": 18,
+   "psnr": 27.980480194091797,
+   "ssim": 0.9071027040481567,
+   "lpips": 0.09488240629434586,
+   "psnr_linear": 28.376781463623047
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 619,
+   "local": 19,
+   "psnr": 27.872005462646484,
+   "ssim": 0.9071440100669861,
+   "lpips": 0.09962578117847443,
+   "psnr_linear": 28.271488189697266
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 620,
+   "local": 20,
+   "psnr": 27.907485961914062,
+   "ssim": 0.9088007807731628,
+   "lpips": 0.1078607589006424,
+   "psnr_linear": 28.410118103027344
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 621,
+   "local": 21,
+   "psnr": 27.91463851928711,
+   "ssim": 0.9075629115104675,
+   "lpips": 0.10594228655099869,
+   "psnr_linear": 28.36054039001465
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 622,
+   "local": 22,
+   "psnr": 27.7747802734375,
+   "ssim": 0.9024991393089294,
+   "lpips": 0.10284580290317535,
+   "psnr_linear": 28.26067352294922
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 623,
+   "local": 23,
+   "psnr": 27.690784454345703,
+   "ssim": 0.9014915823936462,
+   "lpips": 0.11020661890506744,
+   "psnr_linear": 28.23019027709961
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 624,
+   "local": 24,
+   "psnr": 27.724332809448242,
+   "ssim": 0.9004608988761902,
+   "lpips": 0.1100262999534607,
+   "psnr_linear": 28.1043643951416
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 625,
+   "local": 25,
+   "psnr": 27.773475646972656,
+   "ssim": 0.8980386853218079,
+   "lpips": 0.11214816570281982,
+   "psnr_linear": 28.14391326904297
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 626,
+   "local": 26,
+   "psnr": 27.46796417236328,
+   "ssim": 0.8942457437515259,
+   "lpips": 0.11430993676185608,
+   "psnr_linear": 27.721879959106445
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 627,
+   "local": 27,
+   "psnr": 27.48539924621582,
+   "ssim": 0.8887640833854675,
+   "lpips": 0.11277614533901215,
+   "psnr_linear": 27.806711196899414
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 628,
+   "local": 28,
+   "psnr": 27.31609344482422,
+   "ssim": 0.8864908218383789,
+   "lpips": 0.12067332118749619,
+   "psnr_linear": 27.496984481811523
+  },
+  {
+   "scene": "ScifiFacility",
+   "segment": 20,
+   "frame": 629,
+   "local": 29,
+   "psnr": 27.787933349609375,
+   "ssim": 0.8964929580688477,
+   "lpips": 0.11762044578790665,
+   "psnr_linear": 27.957096099853516
+  }
+ ]
+}
