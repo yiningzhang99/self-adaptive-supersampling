@@ -1,7 +1,7 @@
 scene,n_frames,method,metric,value,std,n_seeds
-ScifiFacility,315,bicubic,psnr,,,0
-ScifiFacility,315,bicubic,ssim,,,0
-ScifiFacility,315,bicubic,lpips,,,0
+ScifiFacility,315,bicubic,psnr,23.560159774053666,,1
+ScifiFacility,315,bicubic,ssim,0.8082456446829296,,1
+ScifiFacility,315,bicubic,lpips,0.21941841003440676,,1
 ScifiFacility,315,pretrained,psnr,26.978505452473957,,1
 ScifiFacility,315,pretrained,ssim,0.8798099710827783,,1
 ScifiFacility,315,pretrained,lpips,0.1268339728670461,,1
@@ -19,9 +19,9 @@ ScifiFacility,315,gap,lpips_adapted_gain,0.004074988798016613,,
 ScifiFacility,315,gap,lpips_oracle_gain,0.004425101940120982,,
 ScifiFacility,315,gap,lpips_gap_closed,0.9208802086727076,,
 ScifiFacility,315,gap,lpips_gap_closed_std,0.10589815614596684,,
-mean,315,bicubic,psnr,,,0
-mean,315,bicubic,ssim,,,0
-mean,315,bicubic,lpips,,,0
+mean,315,bicubic,psnr,23.560159774053666,,1
+mean,315,bicubic,ssim,0.8082456446829296,,1
+mean,315,bicubic,lpips,0.21941841003440676,,1
 mean,315,pretrained,psnr,26.978505452473957,,1
 mean,315,pretrained,ssim,0.8798099710827783,,1
 mean,315,pretrained,lpips,0.1268339728670461,,1
@@ -39,7 +39,7 @@ mean,315,gap,lpips_adapted_gain,0.004074988798016613,,
 mean,315,gap,lpips_oracle_gain,0.004425101940120982,,
 mean,315,gap,lpips_gap_closed,0.9208802086727076,,
 mean,315,gap,lpips_gap_closed_std,0.10589815614596684,,
-mean,,bicubic,psnr_linear_paper,,,0
+mean,,bicubic,psnr_linear_paper,24.400414693923224,,1
 mean,,pretrained,psnr_linear_paper,27.538478372967433,,1
 mean,,adapted,psnr_linear_paper,27.603592383167733,,3
 mean,,oracle,psnr_linear_paper,27.727902393240146,,3

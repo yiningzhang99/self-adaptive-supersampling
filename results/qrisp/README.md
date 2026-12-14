@@ -149,7 +149,7 @@ python scripts/results_table.py --bicubic results/qrisp/eval/b11_bicubic_test_se
 - Temporal: NSS removes most of the bicubic jitter shimmer (tdiff ÷3). NSS `twarp` (1.9e-3) is
   below the reference's own `twarp_ref` (2.9e-3): it is temporally *smoother* than the reference
   (over-smoothing of changes, e.g. the very low twarp on AbandonedSchool, 7e-4 vs 1.7e-3).
-- Per segment the gain is fairly uniform (+2 to +3 dB), but the absolute level varies a lot:
+- Per segment the gain is +1.8 to +3.0 dB (per frame +0.9 to +5.9), but the absolute level varies more:
   AbandonedSchool seg 0 (dense foliage) 22.8 dB vs seg 1 32.9 dB; SpaceShipDemo seg 1 drops from
   ~35 to ~20 dB at its end (both methods, `outputs/b10/psnr_test.png`).
 - Visual (`outputs/b10/crops_*`, frame 225 of segment 0, box = largest bicubic error): NSS removes
@@ -188,3 +188,58 @@ python scripts/generalization_gap.py --eval-dir runs/eval --out results/qrisp/b9
 - **No re-split proposed.** What matters for Stage 2 is the oracle gain on dev (C3): as long as
   the oracle gains clearly more than 0.1 dB over pretrained, dev can tune Stage 2. If C finds
   the dev oracle gain tiny, re-check with a test-like dev scene (B4 runner-up) before H2.
+
+## Dev tables checked (B, Dec 14) (`h2_dev/table_dev_a10.md`, `c9/table_c9.md`)
+
+All 15 JSONs of `h2_dev/` and `c9/` recomputed from their per-frame rows: means match, and all
+score the same 315 frames as the B11 baselines. Both tables rebuilt with the bicubic row. Points to
+state next to them:
+- **SSIM** goes the other way on A10: 0.880 → 0.877 (adapted), 0.882 (oracle). LPIPS improves in
+  21 / 21 segments, PSNR and SSIM in 6 / 21. With `a_narrow`: PSNR 20 / 21, SSIM 18 / 21, LPIPS
+  21 / 21 (`python scripts/plot_segment_gains.py`, figure `outputs/b10/dev_segment_gains.png`).
+- The **A10 oracle** comes from a run without probe (`stage2_dev/oracle3_seeds.csv`), so it trains on
+  all 21 segments, while the adapted runs hold out 6 of 21 as probes. Its Gap Closed is therefore
+  slightly conservative. The `a_narrow` oracle uses the same training frames as the adapted runs.
+- **Q2 comparison.** "Fixed 2000 steps" is an unlucky step: in 2 of the 7 runs it is the worst of the
+  15 scored checkpoints, while steps 1800 and 2200 are normal (isolated dips, not steady drift).
+  A fairer statement, true in all 7 runs: the lowest-Q checkpoint has a better sRGB PSNR than at
+  least 11 of the 15 scored checkpoints (`stage2_dev/q_vs_quality.csv`, `q2_seeds.csv`).
+
+## B14. Where the errors are (`regions_test_pretrained.md`, `depth_test_rejection.md`)
+
+`scripts/failure_cases.py` puts every pixel of the scored halves in one region (definitions in
+`src/eval/regions.py`) and saves the worst crop per region (`outputs/b14/`, not in git). Pretrained
+A10 on the test scenes: share of pixels → share of the squared error (PSNR of the region):
+
+| Scene | no history | changed | detail | smooth |
+|---|---|---|---|---|
+| AbandonedSchool | 25% → 37% (23.5 dB) | 0.4% → 1% (21.2) | 13% → 42% (20.5) | 61% → 20% (30.2) |
+| SeaPort | 6% → 12% (22.4 dB) | 0.8% → 4% (18.6) | 13% → 69% (17.8) | 80% → 15% (32.1) |
+| SpaceShipDemo | 13% → 10% (28.2 dB) | **4% → 47% (16.7)** | 4% → 26% (18.7) | 79% → 16% (34.1) |
+
+- **Detail** (thin structures, fine texture) is the main error in two scenes.
+- **Changed** = the reference changes although the MVs say the surface is the same. In
+  SpaceShipDemo this is the animated energy core in segment 1 (glowing rings, sparks, light rays),
+  whose motion the MVs do not describe; the PSNR falls from ~35 to ~20 dB as it fills the view. Future samples are wrong targets
+  for such pixels too, so Stage 2 cannot fix them.
+
+**The depth test rejects usable history** (`python scripts/diagnostics/depth_test_rejection.py
+--config configs/qrisp.yaml --out results/qrisp/depth_test_rejection`). `history_validity` compares a
+surface's depth now with its depth one frame earlier (5 % tolerance). When the camera moves
+forward, the depth of every static surface shrinks by the same dz, so near surfaces fail
+although their history is fine. Shifting the previous depth by the frame's median dz recovers them:
+
+| Scored halves, mean over segments | accepted | recoverable with dz | other rejected | reference residual: accepted / recoverable / other |
+|---|---|---|---|---|
+| dev ScifiFacility (21 segments) | 61.6% | **30.1%** (6–53%) | 7.6% | 0.038 / 0.041 / 0.207 |
+| test (5 segments) | 84.5% | 6.7% (1–12%) | 7.7% | 0.045 / 0.029 / 0.139 |
+
+- The residual is the RMS of hr_t − W(hr_{t−1}) (sRGB). Recoverable pixels look like accepted ones;
+  the other rejected pixels (true disocclusions) are 3–5× worse.
+- The same test is used by the model (history blending), by the Stage 2 back-tracing (fewer valid
+  targets) and by the `tdiff` mask.
+- On dev, the adapted LPIPS gain per segment falls with the recoverable share (Spearman ρ = −0.75
+  with A10, −0.58 with `a_narrow`); for the A10 oracle, which does not use the test in its loss,
+  ρ = +0.10 (`a_narrow` oracle: −0.40). A correlation over 21 segments of one scene, not a proof.
+- **Nothing was changed:** the settings are frozen (H2) and the models were trained with this test.
+  For the report: limitation and future work (compare depths after removing the camera's dz).

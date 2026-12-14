@@ -576,6 +576,39 @@ cut yet.
   `adapt.py` prints, so the final table carries the temporal columns.
 - Tests: `tests/test_results_table.py` (10), `tests/test_q_quality.py` (5); pytest 146 passed.
 
+**B status (Dec 14, branch `b/final-eval`): everything that does not need H3 is done**
+
+| Task | Status |
+|---|---|
+| B1–B9, B11, B13 | done (PRs #10–#14) |
+| B12 + dev tables | done. The 15 dev JSONs (`h2_dev/`, `c9/`) rechecked from their per-frame rows; both tables rebuilt with the bicubic row. Test table waits for H3 |
+| B16 | done (script B, runs C); the plot now has separate panels for Q and PSNR |
+| B14 | tool + pretrained results done; adapted / oracle wait for the H3 checkpoints |
+| B10 | bicubic / pretrained + gain per segment (dev) done; adapted / oracle on test wait for H3 |
+| B15 | waits for H3; commands below |
+| Report (Data, Evaluation, Results) | all rows filled except adapted / oracle on the test scenes |
+
+- **For C: the history depth test rejects usable pixels** (`results/qrisp/README.md` §B14). Forward
+  camera motion changes the depth of every static surface by the same dz, so near surfaces fail the
+  5 % test: 30 % of the pixels on dev, 7 % on test. It also removes Stage 2 targets
+  (`trace_to_past`), and the adapted LPIPS gain per segment falls with it (ρ = −0.75 on A10).
+  Nothing changed (H2 is frozen); proposed as limitation / future work in the report.
+- **For C: wording of Q2 (findings §8.6).** Step 2000 is an isolated bad step (worst of 15 in 2 of
+  7 runs; 1800 and 2200 are normal), so "fixed 2000 steps drifts" overstates the effect. In all 7
+  runs the lowest-Q checkpoint beats at least 11 of the 15 scored checkpoints: use that instead.
+- **For C: SSIM and the A10 oracle.** On A10, SSIM drops a little (0.880 → 0.877), please mention it
+  next to the LPIPS gain. The A10 oracle trains on all 21 segments, the adapted runs on 15.
+- **For A (H3):** commit the 6 score JSONs to `results/qrisp/h3/`. For B10 / B14 only **seed 0**
+  checkpoints are needed: `h3_adapt_test_s0/<scene>/{best_q.pt,config.yaml}` and
+  `h3_oracle_test_s0/<scene>/{last.pt,config.yaml}` (0.5 MB each).
+- **After H3** (B, about 3 h on the Mac CPU):
+  1. `python scripts/results_table.py` with the H3 JSONs (first example in its docstring) → `table_test`.
+  2. `python scripts/plot_segment_gains.py --group "Test scenes" ...` (gain per segment).
+  3. `python scripts/failure_cases.py` with adapted and oracle (example in its docstring).
+  4. `python scripts/visualize.py crops | video`, same frames and boxes as before: frame 225; y x size
+     = AbandonedSchool 352 928 192, SeaPort 544 736 192, SpaceShipDemo 448 1536 192.
+  5. Fill the two TBD rows of the report.
+
 ### C — Stage 2
 | Task | Needs | Due |
 |---|---|---|

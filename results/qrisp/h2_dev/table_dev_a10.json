@@ -15,7 +15,7 @@
   "oracle"
  ],
  "n_seeds": {
-  "bicubic": 0,
+  "bicubic": 1,
   "pretrained": 1,
   "adapted": 3,
   "oracle": 3
@@ -26,9 +26,9 @@
    "n_frames": 315,
    "values": {
     "bicubic": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null
+     "psnr": 23.560159774053666,
+     "ssim": 0.8082456446829296,
+     "lpips": 0.21941841003440676
     },
     "pretrained": {
      "psnr": 26.978505452473957,
@@ -101,9 +101,9 @@
    "n_frames": 315,
    "values": {
     "bicubic": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null
+     "psnr": 23.560159774053666,
+     "ssim": 0.8082456446829296,
+     "lpips": 0.21941841003440676
     },
     "pretrained": {
      "psnr": 26.978505452473957,
@@ -173,12 +173,15 @@
   }
  ],
  "paper": {
-  "bicubic": null,
+  "bicubic": 24.400414693923224,
   "pretrained": 27.538478372967433,
   "adapted": 27.603592383167733,
   "oracle": 27.727902393240146
  },
  "sources": {
+  "bicubic": [
+   "results/qrisp/eval/a10_bicubic_adapt_dev_second_half.json"
+  ],
   "pretrained": [
    "results/qrisp/h2_dev/a10_pretrained.json"
   ],

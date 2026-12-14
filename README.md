@@ -83,14 +83,17 @@ Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 10 training 
 | Memory/speed benchmark | `python scripts/benchmark.py [--crop 128]` | done |
 | Dynamic signal check (model-free) | `python scripts/run_dynamic_check.py [--split source_train] [--num-future 8]` | runs on mock + QRISP |
 | Static signal check (model-free) | `python scripts/run_static_check.py [--split source_train]` | runs on mock + QRISP |
-| Evaluation (PSNR / SSIM / LPIPS, sRGB) | `python scripts/evaluate.py --method bicubic\|nss [--checkpoint runs/X/best.pt] --split test --frames second_half [--device mps]` | runs on mock + QRISP (bicubic) |
+| Evaluation (PSNR / SSIM / LPIPS, sRGB) | `python scripts/evaluate.py --method bicubic\|nss [--checkpoint runs/X/best.pt] --split test --frames second_half` (on CUDA or CPU; MPS gave wrong scores) | runs on mock + QRISP |
 | Bicubic setting sweep (B3 diagnostic) | `python scripts/run_bicubic_sweep.py --split test [--device mps]` | runs on QRISP |
 | Scene statistics for the dev split (B4) | `python scripts/run_scene_stats.py --config configs/qrisp.yaml [--device cpu] [--grid]` | runs on QRISP |
 | Temporal stability metric (B13) | add `--metrics psnr ssim lpips temporal` to `evaluate.py` → `tdiff`, `twarp`, `twarp_ref` (`src/eval/temporal.py`) | runs on QRISP |
 | Final results table (B12) | `python scripts/results_table.py --bicubic A.json --pretrained B.json --adapted C_s0.json C_s1.json C_s2.json --oracle D_s*.json [--reference E.json --reference-label A10] --out results/qrisp/table_test` (missing methods → TBD; several JSONs = seeds → mean ± std; Gap Closed on PSNR and LPIPS) | runs on QRISP |
 | Generalization gap (B9) | `python scripts/evaluate.py ... --split source_val --frames full`, then `python scripts/generalization_gap.py --out results/qrisp/b9_generalization_gap` | runs on QRISP |
-| Q vs quality, Direction 2 (B16) | `python scripts/diagnostics/stage2_q_vs_quality.py --config configs/qrisp.yaml --run LABEL=runs/adapt/<run>/ScifiFacility --pretrained results/qrisp/a10/best.pt` → `results/qrisp/stage2_dev/q_vs_quality.{csv,md}`, `outputs/stage2_next/q_vs_steps.png` | runs on mock; Q column needs C7 |
-| Figures / videos | `python scripts/visualize.py crops\|video\|masks\|psnr-plot ...` (see the script docstring) | runs on mock |
+| Q vs quality, Direction 2 (B16) | `python scripts/diagnostics/stage2_q_vs_quality.py --config configs/qrisp.yaml --run LABEL=runs/adapt/<run>/ScifiFacility --pretrained results/qrisp/a10/best.pt` → `results/qrisp/stage2_dev/q_vs_quality.{csv,md}`, `outputs/stage2_next/q_vs_steps.png` | runs on QRISP |
+| Figures / videos | `python scripts/visualize.py crops\|video\|masks\|psnr-plot ...` (see the script docstring) | runs on mock + QRISP |
+| Gain per segment, adapted vs oracle | `python scripts/plot_segment_gains.py --group TITLE PRE.json "ADAPTED_s?.json" "ORACLE_s?.json" --out outputs/b10/gains.png` | runs on QRISP |
+| Errors by region + failure crops (B14) | `python scripts/failure_cases.py --config configs/qrisp.yaml --split test -m bicubic -m pretrained=results/qrisp/a10/best.pt --subject pretrained --out results/qrisp/regions_test_pretrained` | runs on QRISP |
+| Depth-test rejection diagnostic (B14) | `python scripts/diagnostics/depth_test_rejection.py --config configs/qrisp.yaml --out results/qrisp/depth_test_rejection` | runs on QRISP |
 | Stage 2 adaptation (one model per scene, no HR) | `python scripts/adapt.py --checkpoint runs/X/best.pt --split adapt_dev\|test [--seed S] [--run-name NAME]`, then `evaluate.py --method nss --checkpoint "runs/adapt/NAME/{scene}/last.pt"` | runs on mock |
 | Oracle (reference fine-tuning, upper bound) | same as Stage 2 plus `--oracle` | runs on mock |
 | Stage 2 sweep on the dev scene | `python scripts/tune_adapt.py --checkpoint runs/X/best.pt --set lr 1e-5 1e-4 --set steps 200 500 [--oracle]` → `runs/tune/NAME/summary.csv` | runs on mock |

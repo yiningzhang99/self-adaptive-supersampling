@@ -164,26 +164,30 @@ def format_report(rows: list[dict], fixed_step: int | None = None) -> str:
 
 
 def plot_q_vs_steps(rows: list[dict], path: str | Path) -> Path:
-    """One panel per run: Q (left axis) and sRGB PSNR (right axis) against steps."""
+    """One row per run: Q (left panel) and sRGB PSNR (right panel) against steps, with the lowest-Q
+    step marked in both."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     runs = sorted({r["run"] for r in rows})
-    fig, axes = plt.subplots(len(runs), 1, figsize=(8, 3 * len(runs)), squeeze=False)
-    for ax, run in zip(axes[:, 0], runs):
+    fig, axes = plt.subplots(len(runs), 2, figsize=(10, 2.8 * len(runs)), squeeze=False)
+    for ax, run in zip(axes, runs):
         rs = sorted((r for r in rows if r["run"] == run), key=lambda r: r["step"])
-        steps = [r["step"] for r in rs]
-        ax.plot(steps, [r["Q"] for r in rs], "o-", color="tab:red", label="Q (held-out sample loss)")
-        ax.set_ylabel("Q", color="tab:red")
-        ax2 = ax.twinx()
-        ax2.plot(steps, [r["psnr"] for r in rs], "s-", color="tab:blue", label="sRGB PSNR (eval halves)")
-        ax2.set_ylabel("PSNR (dB)", color="tab:blue")
-        ax.set_title(run)
-        ax.set_xlabel("adaptation step")
+        withq = [r for r in rs if r["step"] > 0 and not math.isnan(r["Q"])]
+        for a, k, label in zip(ax, ("Q", "psnr"), ("Q (held-out sample loss)", "sRGB PSNR (dB)")):
+            a.plot([r["step"] for r in rs], [r[k] for r in rs], "o-", color="#2a78d6", lw=1.5, ms=4)
+            if withq:
+                best = min(withq, key=lambda r: r["Q"])
+                a.axvline(best["step"], color="#777777", lw=1, ls="--", label=f"lowest Q (step {best['step']})")
+                a.legend(frameon=False, fontsize=8)
+            a.set_title(run, fontsize=10)
+            a.set_xlabel("adaptation step")
+            a.set_ylabel(label)
+            a.grid(axis="y", color="#e6e6e6", lw=0.6)
+            a.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=120)
     plt.close(fig)
     return path
-

@@ -89,3 +89,18 @@ def test_plot_per_frame(tiny_root, ckpt):
     b = evaluate(NSSMethod(ckpt, device="cpu"), src, ["tiny"], "full", 0.5, ("psnr",), "cpu", verbose=False)
     p = plot_per_frame([a, b], tiny_root / "viz" / "psnr.png", source=src)
     assert p.exists() and p.stat().st_size > 0
+
+
+def test_segment_gains_and_plot(tmp_path):
+    from src.viz.plots import plot_segment_gains, segment_gains
+
+    def res(p0, p1, lp):
+        return {"per_frame": [{"scene": "A", "segment": g, "frame": i, "psnr": p, "lpips": lp}
+                              for g, p in ((0, p0), (1, p1)) for i in range(2)]}
+    pre, ada, ora = res(20, 30, 0.3), [res(21, 30, 0.2), res(23, 29, 0.2)], [res(24, 31, 0.1)]
+    assert segment_gains(pre, ada, "psnr") == {("A", 0): pytest.approx(2.0), ("A", 1): pytest.approx(-0.5)}
+    assert segment_gains(pre, ada, "lpips")[("A", 0)] == pytest.approx(0.1)      # lower LPIPS = positive gain
+    out = plot_segment_gains({"x": {"pretrained": pre, "adapted": ada, "oracle": ora}}, tmp_path / "g.png")
+    assert out.stat().st_size > 0
+    with pytest.raises(ValueError):
+        segment_gains(pre, [{"per_frame": pre["per_frame"][:3]}], "psnr")
