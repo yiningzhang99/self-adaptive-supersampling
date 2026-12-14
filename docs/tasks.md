@@ -2,6 +2,7 @@
 
 > **Current plan: §5 (Week 3 and delivery).** Week 2 (§4) and the week-1 task specs (§2, §3) are
 > kept for reference, with status notes.
+> **A and C: please check [Open requests from B (Dec 14)](#open-requests-from-b-dec-14)** (tick a box when done).
 
 Owner of this plan: C (project lead). Deadline for the whole project: **Dec 20** (extended; was Dec 16). Team target (Dec 14):
 **experiments and code finished by Dec 16, full report draft by Dec 17**, then only polishing.
@@ -404,6 +405,36 @@ Run any script on QRISP with `--config configs/qrisp.yaml` (merged over `default
 
 ## 5. Week 3 (Dec 7 – 13), wrap-up (Dec 14 – 17) and delivery (Dec 18 – 20)
 
+### Open requests from B (Dec 14)
+
+Everything in B's part that does not need H3 is done and on `main` (pushed directly, without a PR).
+Details and numbers: [results/qrisp/README.md](../results/qrisp/README.md).
+
+**For A — needed for the final table and figures (H3, Dec 15)**
+- [ ] Score the 6 H3 runs with `--metrics psnr ssim lpips temporal` (the command that `adapt.py`
+  prints does not include `temporal`) and commit the 6 JSONs to `results/qrisp/h3/`.
+- [ ] Share the **seed 0** checkpoints of the 3 test scenes through the shared folder, not git
+  (0.5 MB each): `h3_adapt_test_s0/<scene>/{best_q.pt,config.yaml}` and
+  `h3_oracle_test_s0/<scene>/{last.pt,config.yaml}`.
+
+B needs about 3 hours after both have arrived.
+
+**For C — report wording (draft due Dec 17)**
+- [ ] **SSIM on A10 (dev).** It drops a little (0.880 → 0.877) while LPIPS improves: please state both.
+  By region (seed 0), fine detail gains 0.20 dB and smooth areas lose 0.26 dB, so total PSNR stays flat.
+- [ ] **Flicker.** Adaptation adds none on dev (A10, seed 0): tdiff 1.71e-3 → 1.66e-3, lower in 17 of
+  21 segments.
+- [ ] **Q2 (findings §8.6).** Step 2000 is an isolated bad step: worst of the 15 checkpoints in 2 of 7
+  runs, while 1800 and 2200 are normal. "Fixed 2000 steps drifts" therefore overstates the effect.
+  Suggested: "in all 7 runs the lowest-Q checkpoint beats at least 11 of the 15 scored checkpoints".
+- [ ] **A10 oracle.** It trains on all 21 dev segments, the adapted runs on 15 (6 are probes): please say so.
+- [ ] **Depth test (please confirm).** When the camera moves forward, the history depth test rejects
+  usable pixels: about 30 % on dev, 7 % on test. Stage 2 loses targets there too, and segments with
+  more wrong rejections gain less LPIPS (ρ = −0.75 on A10, correlation only). The model is unchanged
+  (H2 is frozen); B wrote it up as limitation / future work. OK?
+- [ ] **For information.** B rebuilt `h2_dev/table_dev_a10.*` and `c9/table_c9.*` with a bicubic row; all
+  other numbers are unchanged.
+
 Planned per week, with **three fixed hand-offs**. Outside them nobody waits for anybody: every
 task below needs only your own machine, the data you already have, and the hand-offs listed
 before it. Checkpoints go to the team's shared folder (link in the group chat), not git; the one exception
@@ -589,19 +620,7 @@ cut yet.
 | B15 | waits for H3; commands below |
 | Report (Data, Evaluation, Results) | all rows filled except adapted / oracle on the test scenes |
 
-- **For C: the history depth test rejects usable pixels** (`results/qrisp/README.md` §B14). Forward
-  camera motion changes the depth of every static surface by the same dz, so near surfaces fail the
-  5 % test: 30 % of the pixels on dev, 7 % on test. It also removes Stage 2 targets
-  (`trace_to_past`), and the adapted LPIPS gain per segment falls with it (ρ = −0.75 on A10).
-  Nothing changed (H2 is frozen); proposed as limitation / future work in the report.
-- **For C: wording of Q2 (findings §8.6).** Step 2000 is an isolated bad step (worst of 15 in 2 of
-  7 runs; 1800 and 2200 are normal), so "fixed 2000 steps drifts" overstates the effect. In all 7
-  runs the lowest-Q checkpoint beats at least 11 of the 15 scored checkpoints: use that instead.
-- **For C: SSIM and the A10 oracle.** On A10, SSIM drops a little (0.880 → 0.877), please mention it
-  next to the LPIPS gain. The A10 oracle trains on all 21 segments, the adapted runs on 15.
-- **For A (H3):** commit the 6 score JSONs to `results/qrisp/h3/`. For B10 / B14 only **seed 0**
-  checkpoints are needed: `h3_adapt_test_s0/<scene>/{best_q.pt,config.yaml}` and
-  `h3_oracle_test_s0/<scene>/{last.pt,config.yaml}` (0.5 MB each).
+- Requests to A and C: see "Open requests from B" at the start of §5.
 - **After H3** (B, about 3 h on the Mac CPU):
   1. `python scripts/results_table.py` with the H3 JSONs (first example in its docstring) → `table_test`.
   2. `python scripts/plot_segment_gains.py --group "Test scenes" ...` (gain per segment).
