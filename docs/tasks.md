@@ -567,7 +567,7 @@ of this list. Tick each box when its files are pushed; commit messages start wit
   core), the smooth region, or the pixels the depth test rejects?
 - [x] (B, Dec 15: `outputs/b10/` crops at frame 225, videos of AbandonedSchool seg 1, SpaceShipDemo seg 1, SeaPort seg 0, per-frame PSNR / LPIPS / tdiff, test gain per segment; `outputs/b14/` failure crops of the adapted model) **B10 + B14 figures** with adapted and oracle (seed 0): zoomed crops, side-by-side video per
   test scene, per-frame PSNR, failure crops. Images and videos go to `outputs/` (not git).
-- [x] (B, Dec 15: 6 figures + `captions.txt`, going to the shared folder: 3 test crops, dev and test gain per segment, SpaceShipDemo failure crop) **Report figures.** Pick the figures for the report (suggested: one crop comparison per test
+- [x] (B, Dec 15: 6 figures + `captions.txt` in git instead of the shared folder, `docs/report/figures/` (4 MB, the only images in git; source files in `outputs/`): 3 test crops, dev and test gain per segment, SpaceShipDemo failure crop) **Report figures.** Pick the figures for the report (suggested: one crop comparison per test
   scene — bicubic / pretrained / adapted / oracle / reference; the dev gain-per-segment plot; one
   failure crop) and put them as PNG (or PDF) in the shared folder, one file per figure, with a one-line
   caption each in a text file next to them. C adds them to the LaTeX report.
