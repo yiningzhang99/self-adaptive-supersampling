@@ -17,7 +17,8 @@ coordinates, shapes). Run `python scripts/make_mock_data.py` and `pytest -q` onc
 1. **Work on a branch, merge through a pull request.** Branch names: `a/<task>`, `b/<task>`.
    `pytest -q` must pass before you open the PR. C reviews and merges. Do not push to `main`.
 2. **Data and checkpoints never go into git** (`data/`, `runs/`, `*.pt`, `*.npy`, `*.exr` are ignored).
-   One exception, agreed by the team on Dec 7: the H1 checkpoint `results/qrisp/a10/best.pt` (0.5 MB).
+   Exceptions agreed by the team: the H1 checkpoint `results/qrisp/a10/best.pt` (Dec 7) and the H3
+   seed-0 test checkpoints in `results/qrisp/h3/checkpoints_s0/` (Dec 15), 0.5 MB each.
    Do not commit QRISP files or anything derived from them. Small numeric results (JSON / CSV)
    may go into git; images and videos go to `outputs/` (git-ignored).
 3. **Conventions only in `src/data/conventions.py`.** Never hardcode MV signs/units, depth encoding,
@@ -413,7 +414,7 @@ Details and numbers: [results/qrisp/README.md](../results/qrisp/README.md).
 **For A — needed for the final table and figures (H3, Dec 15)**
 - [x] (A, Dec 15: done, `results/qrisp/h3/`) Score the 6 H3 runs with `--metrics psnr ssim lpips temporal` (the command that `adapt.py`
   prints does not include `temporal`) and commit the 6 JSONs to `results/qrisp/h3/`.
-- [ ] Share the **seed 0** checkpoints of the 3 test scenes through the shared folder, not git
+- [x] (A, Dec 15: done, in git at `results/qrisp/h3/checkpoints_s0/`, agreed by the team) Share the **seed 0** checkpoints of the 3 test scenes through the shared folder, not git
   (0.5 MB each): `h3_adapt_test_s0/<scene>/{best_q.pt,config.yaml}` and
   `h3_oracle_test_s0/<scene>/{last.pt,config.yaml}`.
 
@@ -437,8 +438,8 @@ B needs about 3 hours after both have arrived.
 
 Planned per week, with **three fixed hand-offs**. Outside them nobody waits for anybody: every
 task below needs only your own machine, the data you already have, and the hand-offs listed
-before it. Checkpoints go to the team's shared folder (link in the group chat), not git; the one exception
-(agreed Dec 7) is H1, committed in `results/qrisp/a10/`.
+before it. Checkpoints go to the team's shared folder (link in the group chat), not git; the exceptions
+are H1 (`results/qrisp/a10/`, Dec 7) and the H3 seed-0 checkpoints (`results/qrisp/h3/checkpoints_s0/`, Dec 15).
 
 | Hand-off | What | From → to | Date |
 |---|---|---|---|

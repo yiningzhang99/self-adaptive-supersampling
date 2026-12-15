@@ -9,6 +9,8 @@
 *.ckpt
 # Exception agreed by the team (Dec 7): the H1 hand-off checkpoint is shared through git
 !/results/qrisp/a10/best.pt
+# Second exception (Dec 15): the H3 seed-0 test checkpoints for B (0.5 MB each)
+!/results/qrisp/h3/checkpoints_s0/**/*.pt
 *.npz
 *.npy
 *.exr
