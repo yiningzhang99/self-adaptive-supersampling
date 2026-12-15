@@ -3,10 +3,13 @@
     python scripts/package_submission.py [--out outputs/submission.zip] [--prefix self-adaptive-supersampling]
 
 Takes the files tracked by git (so data/, runs/, outputs/, configs/local.yaml, CLAUDE.md and caches,
-which are git-ignored, are never included) and drops what must not be submitted: every checkpoint
-(*.pt, *.pth, *.ckpt, including results/qrisp/a10/best.pt, which is in git only as the H1 hand-off
-exception), arrays, images and videos. Everything else goes in: code, configs, docs, tests and the
-small results/ files (JSON / CSV / Markdown / logs). The zip unpacks into one folder, <prefix>/.
+which are git-ignored, are never included) and drops what must not be submitted: checkpoints
+(*.pt, *.pth, *.ckpt), arrays, images and videos. Exception (team decision, Dec 15): the small
+checkpoints that are tracked in git on purpose go in, so that the README's evaluation commands run
+for a grader who has QRISP: the A10 pretrained model (results/qrisp/a10/best.pt) and the seed-0
+test checkpoints (results/qrisp/h3/checkpoints_s0/), about 4 MB. Everything else goes in: code,
+configs, docs, tests and the small results/ files (JSON / CSV / Markdown / logs). The zip unpacks
+into one folder, <prefix>/.
 
 Check the zip with A11: unzip it, create the env from its README, run `pytest -q`.
 """
@@ -25,6 +28,8 @@ EXCLUDE_DIRS = ("data/", "runs/", "outputs/", "checkpoints/", "cache/", ".claude
 EXCLUDE_NAMES = ("CLAUDE.md", "local.yaml")
 EXCLUDE_SUFFIXES = (".pt", ".pth", ".ckpt", ".npy", ".npz", ".exr", ".zip",
                     ".mp4", ".gif", ".png", ".jpg", ".jpeg", ".pyc")
+# Checkpoints that are submitted anyway (tracked in git on purpose, ~0.5 MB each).
+INCLUDE_CHECKPOINTS = ("results/qrisp/a10/best.pt", "results/qrisp/h3/checkpoints_s0/")
 
 
 def keep(path: str) -> bool:
@@ -34,6 +39,9 @@ def keep(path: str) -> bool:
         return False
     if p.name in EXCLUDE_NAMES or "__pycache__" in p.parts:
         return False
+    if p.suffix.lower() == ".pt" and any(path == c or (c.endswith("/") and path.startswith(c))
+                                         for c in INCLUDE_CHECKPOINTS):
+        return True
     return p.suffix.lower() not in EXCLUDE_SUFFIXES
 
 

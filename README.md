@@ -94,13 +94,58 @@ Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 10 training 
 | Gain per segment, adapted vs oracle | `python scripts/plot_segment_gains.py --group TITLE PRE.json "ADAPTED_s?.json" "ORACLE_s?.json" --out outputs/b10/gains.png` | runs on QRISP |
 | Errors by region + failure crops (B14) | `python scripts/failure_cases.py --config configs/qrisp.yaml --split test -m bicubic -m pretrained=results/qrisp/a10/best.pt --subject pretrained --out results/qrisp/regions_test_pretrained` | runs on QRISP |
 | Depth-test rejection diagnostic (B14) | `python scripts/diagnostics/depth_test_rejection.py --config configs/qrisp.yaml --out results/qrisp/depth_test_rejection` | runs on QRISP |
-| Stage 2 adaptation (one model per scene, no HR) | `python scripts/adapt.py --checkpoint runs/X/best.pt --split adapt_dev\|test [--seed S] [--run-name NAME]`, then `evaluate.py --method nss --checkpoint "runs/adapt/NAME/{scene}/last.pt"` | runs on mock |
-| Oracle (reference fine-tuning, upper bound) | same as Stage 2 plus `--oracle` | runs on mock |
+| Stage 2 adaptation (one model per scene, no HR) | `python scripts/adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --split test [--seed S] [--run-name NAME]` (frozen settings: `adapt:` in `configs/qrisp.yaml`), then the score command it prints (`evaluate.py ... --checkpoint "runs/adapt/NAME/{scene}/best_q.pt"`: the lowest-Q checkpoint, chosen without HR) | runs on mock + QRISP (H3: `results/qrisp/h3/`) |
+| Oracle (reference fine-tuning, upper bound) | same as Stage 2 plus `--oracle`; scored at `last.pt` (printed) | runs on mock + QRISP |
 | Stage 2 sweep on the dev scene | `python scripts/tune_adapt.py --checkpoint runs/X/best.pt --set lr 1e-5 1e-4 --set steps 200 500 [--oracle]` → `runs/tune/NAME/summary.csv` | runs on mock |
 | Blur kernel K of the degradation-aware Stage 2 loss (`adapt.target_blur`) | `python scripts/fit_blur_kernel.py --config configs/qrisp.yaml [--scenes ...] [--out results/qrisp/calibration/blur_kernel.json]` (source scenes by default; test scenes refused) | needs QRISP (HR) |
-| Submission zip (A12) | `python scripts/package_submission.py` → `outputs/submission.zip`: git-tracked code, configs, docs, tests, `results/` (no data, checkpoints, `runs/`, `outputs/`) | done |
+| Probe split dry run (test scenes, LR only) | `python scripts/diagnostics/probe_dry_run.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --split test` | runs on QRISP |
+| Submission zip (A12) | `python scripts/package_submission.py` → `outputs/submission.zip`: git-tracked code, configs, docs, tests, `results/`, plus the A10 and seed-0 test checkpoints (no data, other checkpoints, `runs/`, `outputs/`) | done |
 
-## 4. Repository layout
+## 4. Reproducing the numbers in the report
+
+Every number in the report comes from a JSON or CSV in `results/` (tables: `scripts/results_table.py`).
+The commands below regenerate them on QRISP (section 2). On the RTX 5070 the whole Stage 2 part takes
+about 6 h; Stage 1 about 1 h with the frame cache. Without QRISP, use the mock rows of section 3.
+
+**Stage 1** (or use the committed `results/qrisp/a10/best.pt`):
+```
+python scripts/train.py --config configs/qrisp.yaml --max-steps 60000 --run-name a10                 # main model
+python scripts/train.py --config configs/qrisp_narrow.yaml --max-steps 20000 --run-name a_narrow     # 3 SunTemple scenes only
+```
+
+**Blur kernel K** (committed: `results/qrisp/stage2_dev/blur_kernel_dev_3x3.json`, fitted on the
+first halves of the dev scene; test scenes are refused):
+```
+python scripts/fit_blur_kernel.py --config configs/qrisp.yaml --scenes ScifiFacility --out results/qrisp/stage2_dev/blur_kernel_fitscript_dev.json
+```
+
+**Test scenes, main table** (frozen settings; each seed once; JSONs in `results/qrisp/h3/`):
+```
+python scripts/evaluate.py --config configs/qrisp.yaml --method bicubic --split test --frames second_half --metrics psnr ssim lpips temporal --name b11_bicubic_test_second_half
+python scripts/evaluate.py --config configs/qrisp.yaml --method nss --checkpoint results/qrisp/a10/best.pt --split test --frames second_half --metrics psnr ssim lpips temporal --name b11_pretrained_test_second_half
+# for S in 0 1 2:
+python scripts/adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --split test --seed S --run-name h3_adapt_test_sS
+python scripts/adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --split test --seed S --oracle --run-name h3_oracle_test_sS
+#   then the score command each run prints, plus --metrics psnr ssim lpips temporal
+python scripts/results_table.py --bicubic runs/eval/b11_bicubic_test_second_half.json --pretrained runs/eval/b11_pretrained_test_second_half.json --adapted runs/eval/h3_adapt_test_s*.json --oracle runs/eval/h3_oracle_test_s*.json --out results/qrisp/table_test
+```
+The same with `--checkpoint runs/a_narrow/best.pt` and run names `a18_*` gives the narrow-model test
+table (`results/qrisp/a18/`).
+
+**Dev scene** (Stage 2 development; `results/qrisp/h2_dev/`, `results/qrisp/c9/`,
+`results/qrisp/stage2_dev/`). The dev adaptation windows are 15 frames long, so the dev runs use a
+segment probe instead of the frozen `{frames: 20}`:
+```
+python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --set lr 3e-5 --set steps 3000 --set seed 0 1 2 --set probe null --set eval_every 0 --oracle --name oracle3
+python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint runs/a_narrow/best.pt --set lr 3e-5 --set steps 3000 --set seed 0 1 2 --set probe "{segments_every: 4}" --set eval_every 100 --oracle --name c9
+python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --set lr 1e-5 3e-5 1e-4 --set steps 3000 --set probe "{segments_every: 4}" --set eval_every 100 --set save_steps true --name q1
+python scripts/diagnostics/stage2_q_vs_quality.py --config configs/qrisp.yaml --run lr3e-5=runs/tune/q1/<run folder>/ScifiFacility --pretrained results/qrisp/a10/best.pt --every 2 --device cuda
+```
+The adapted dev models of the tables are the `best_q.pt` of these runs, scored with `evaluate.py
+--split adapt_dev` (`tune_adapt.py` itself scores `last.pt`). Findings and all intermediate results:
+`docs/stage2_dev_findings.md`.
+
+## 5. Repository layout
 
 ```
 configs/      scene splits, frame ranges, paths, hyperparameters

@@ -540,9 +540,14 @@ of this list. Tick each box when its files are pushed; commit messages start wit
   run it, C runs the same commands after downloading the test scenes.
 - [ ] **A15. Ablations on dev** (row A15 below, 3 seeds each). Most important: no K
   (`a15_no_k`). Every command needs `--set probe null --set eval_every 0`.
-- [ ] **A11 + A12 final pass.** Fresh clone of `main` → clean environment → README → `pytest`,
-  then build the zip with `python scripts/package_submission.py` and check that it has no `.pt`
-  files. If the code changes after this, rebuild the zip on Dec 18–20 (C will say so).
+- [ ] **A11 + A12 final pass.** Fresh clone of `main` → clean environment → README → `pytest`.
+  Also check README section 4 (*Reproducing the numbers in the report*, new Dec 15): every command
+  must at least start without an argument error (`--help`, or run it on mock where possible).
+  Then build the zip with `python scripts/package_submission.py`. **Decided Dec 15: the zip contains
+  the checkpoints that are in git on purpose** (`results/qrisp/a10/best.pt` and
+  `results/qrisp/h3/checkpoints_s0/`, about 4 MB), so that the README's evaluation commands run for a
+  grader; no other `.pt`, no data. The script already does this. If the code changes after this,
+  rebuild the zip on Dec 18–20 (C will say so).
 
 *B (CPU):*
 - [ ] **B15. Final test table** with the H3 JSONs: `python scripts/results_table.py --bicubic
@@ -562,8 +567,28 @@ of this list. Tick each box when its files are pushed; commit messages start wit
   core), the smooth region, or the pixels the depth test rejects?
 - [ ] **B10 + B14 figures** with adapted and oracle (seed 0): zoomed crops, side-by-side video per
   test scene, per-frame PSNR, failure crops. Images and videos go to `outputs/` (not git).
+- [ ] **Report figures.** Pick the figures for the report (suggested: one crop comparison per test
+  scene — bicubic / pretrained / adapted / oracle / reference; the dev gain-per-segment plot; one
+  failure crop) and put them as PNG (or PDF) in the shared folder, one file per figure, with a one-line
+  caption each in a text file next to them. C adds them to the LaTeX report.
 
-*C:* report (Method, Discussion, Intro); runs A18 instead of A if needed.
+*Report (Dec 15 decisions).* The report is written in LaTeX; C creates the project and invites A and
+B. Until then, write your sections locally (markdown is fine) and paste them in when invited. The
+course requires these sections; owners:
+
+| Section | Owner | Draft |
+|---|---|---|
+| Title, names | C | – |
+| Introduction | C | Dec 17 |
+| Related Work | A | Dec 17 |
+| Methodology | C | `docs/report/method.md` (local) |
+| Data | B | `docs/report/data_evaluation.md` |
+| Implementation Details (preprocessing, all hyperparameters: lr, Adam betas, batch size, weight decay, steps, hardware, run times) | C | Dec 17 |
+| Results | B (tables, figures, Evaluation text) + C (Stage 2 test text) | Dec 17 |
+| Discussion (what we learned, challenges, limitations) | C, with B's limitation paragraph | Dec 17 |
+| Appendix: data processing and reproduction | A | Dec 17 |
+
+*C:* done Dec 15: README Stage 2 rows + section 4 (reproduction), zip with the agreed checkpoints. Then the report (Intro, Method, Implementation Details, Discussion); runs A18 instead of A if needed.
 
 Fallbacks. H1 late: C tunes on SunTempleBush with the A9 checkpoint (held out in A9) and only
 re-checks the final settings on ScifiFacility; H2 stays Dec 10. Behind schedule overall: cut in
