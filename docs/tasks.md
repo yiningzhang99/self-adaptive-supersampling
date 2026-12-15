@@ -421,19 +421,19 @@ Details and numbers: [results/qrisp/README.md](../results/qrisp/README.md).
 B needs about 3 hours after both have arrived.
 
 **For C — report wording (draft due Dec 17)**
-- [ ] **SSIM on A10 (dev).** It drops a little (0.880 → 0.877) while LPIPS improves: please state both.
+- [x] (C, Dec 15: kept in both drafts, yours and Method / Discussion) **SSIM on A10 (dev).** It drops a little (0.880 → 0.877) while LPIPS improves: please state both.
   By region (seed 0), fine detail gains 0.20 dB and smooth areas lose 0.26 dB, so total PSNR stays flat.
-- [ ] **Flicker.** Adaptation adds none on dev (A10, seed 0): tdiff 1.71e-3 → 1.66e-3, lower in 17 of
+- [x] (C, Dec 15: used in the Discussion draft; on the test scenes tdiff rises slightly, +9 % / +4 % on AbandonedSchool / SpaceShipDemo, so the report says so) **Flicker.** Adaptation adds none on dev (A10, seed 0): tdiff 1.71e-3 → 1.66e-3, lower in 17 of
   21 segments.
-- [ ] **Q2 (findings §8.6).** Step 2000 is an isolated bad step: worst of the 15 checkpoints in 2 of 7
+- [x] (C, Dec 15: agreed and checked on the CSVs; findings §8.6 and the Method draft now use your sentence) **Q2 (findings §8.6).** Step 2000 is an isolated bad step: worst of the 15 checkpoints in 2 of 7
   runs, while 1800 and 2200 are normal. "Fixed 2000 steps drifts" therefore overstates the effect.
   Suggested: "in all 7 runs the lowest-Q checkpoint beats at least 11 of the 15 scored checkpoints".
-- [ ] **A10 oracle.** It trains on all 21 dev segments, the adapted runs on 15 (6 are probes): please say so.
-- [ ] **Depth test (please confirm).** When the camera moves forward, the history depth test rejects
+- [x] (C, Dec 15: noted in findings §8.6; C9 and the test oracles use the same 15 / 130-frame training data as the adapted runs) **A10 oracle.** It trains on all 21 dev segments, the adapted runs on 15 (6 are probes): please say so.
+- [x] (C, Dec 15: confirmed, keep it as limitation / future work; the Discussion draft also lists it as one possible cause of the PSNR loss on the test scenes) **Depth test (please confirm).** When the camera moves forward, the history depth test rejects
   usable pixels: about 30 % on dev, 7 % on test. Stage 2 loses targets there too, and segments with
   more wrong rejections gain less LPIPS (ρ = −0.75 on A10, correlation only). The model is unchanged
   (H2 is frozen); B wrote it up as limitation / future work. OK?
-- [ ] **For information.** B rebuilt `h2_dev/table_dev_a10.*` and `c9/table_c9.*` with a bicubic row; all
+- [x] (C, Dec 15: seen) **For information.** B rebuilt `h2_dev/table_dev_a10.*` and `c9/table_c9.*` with a bicubic row; all
   other numbers are unchanged.
 
 Planned per week, with **three fixed hand-offs**. Outside them nobody waits for anybody: every
@@ -519,6 +519,52 @@ finished by **Dec 16**; full report draft by **Dec 17**; Dec 18–20 polishing a
   B15 / B10 / B14 after H3.
 - **C**: C6 after H3; report text for Method and Stage 2 results now.
 
+**Dec 16: everything that is left before the report, in one pass.** `git pull` first. H3 is on
+`main` (test results: adapted LPIPS 0.1439 → 0.1370 on all 3 scenes, better than the oracle;
+PSNR 27.89 → 27.79, oracle 28.05; details in C's Discussion draft). The report itself is not part
+of this list. Tick each box when its files are pushed; commit messages start with the task name.
+
+*A, in this order (GPU):*
+- [ ] **A18. Narrow model on the test scenes** (new, Dec 15). Why: the PSNR gain with headroom
+  (Gap Closed 49 %, C9) was measured on the dev scene, where the settings were tuned. `a_narrow`
+  has headroom on the test scenes too, so this checks that the result transfers. Same frozen H2
+  settings, only the start model changes; each scene once per seed, nothing re-tuned. Seed 0
+  first (about 1.5 h on the 5070), seeds 1 and 2 only if time allows. With `runs/a_narrow/best.pt`:
+  ```
+  python scripts/evaluate.py --config configs/qrisp.yaml --method nss --checkpoint runs/a_narrow/best.pt --split test --frames second_half --metrics psnr ssim lpips temporal --name a18_pretrained_test
+  python scripts/adapt.py --config configs/qrisp.yaml --checkpoint runs/a_narrow/best.pt --split test --seed 0 --run-name a18_adapt_test_s0
+  python scripts/adapt.py --config configs/qrisp.yaml --checkpoint runs/a_narrow/best.pt --split test --seed 0 --oracle --run-name a18_oracle_test_s0
+  ```
+  Score both runs with the command `adapt.py` prints, plus `--metrics psnr ssim lpips temporal`
+  (as in A14). Commit the 3 JSONs (`runs/eval/a18_*.json`) to `results/qrisp/a18/`. If A cannot
+  run it, C runs the same commands after downloading the test scenes.
+- [ ] **A15. Ablations on dev** (row A15 below, 3 seeds each). Most important: no K
+  (`a15_no_k`). Every command needs `--set probe null --set eval_every 0`.
+- [ ] **A11 + A12 final pass.** Fresh clone of `main` → clean environment → README → `pytest`,
+  then build the zip with `python scripts/package_submission.py` and check that it has no `.pt`
+  files. If the code changes after this, rebuild the zip on Dec 18–20 (C will say so).
+
+*B (CPU):*
+- [ ] **B15. Final test table** with the H3 JSONs: `python scripts/results_table.py --bicubic
+  results/qrisp/eval/b11_bicubic_test_second_half.json --pretrained
+  results/qrisp/eval/b11_pretrained_test_second_half.json --adapted results/qrisp/h3/h3_adapt_test_s*.json
+  --oracle results/qrisp/h3/h3_oracle_test_s*.json --out results/qrisp/table_test` (with temporal
+  columns). Fill the TBD rows of your Evaluation draft from it.
+- [ ] **Direction 1 test table** after A18: the same script with `--pretrained
+  results/qrisp/a18/a18_pretrained_test.json --adapted results/qrisp/a18/a18_adapt_test_s*.json
+  --oracle results/qrisp/a18/a18_oracle_test_s*.json --reference
+  results/qrisp/eval/b11_pretrained_test_second_half.json --reference-label "A10 pretrained" --out
+  results/qrisp/a18/table_a18`.
+- [ ] **Region analysis of the test outputs** (B14 regions: no history / changed / detail /
+  smooth) for adapted and oracle, seed 0 (checkpoints in `results/qrisp/h3/checkpoints_s0/`).
+  Question from C: where does PSNR fall on AbandonedSchool and SpaceShipDemo (mostly their second
+  segments: −0.30 / −0.23 dB)? Is it the "changed" region (wrong MVs, e.g. the SpaceShipDemo energy
+  core), the smooth region, or the pixels the depth test rejects?
+- [ ] **B10 + B14 figures** with adapted and oracle (seed 0): zoomed crops, side-by-side video per
+  test scene, per-frame PSNR, failure crops. Images and videos go to `outputs/` (not git).
+
+*C:* report (Method, Discussion, Intro); runs A18 instead of A if needed.
+
 Fallbacks. H1 late: C tunes on SunTempleBush with the A9 checkpoint (held out in A9) and only
 re-checks the final settings on ScifiFacility; H2 stays Dec 10. Behind schedule overall: cut in
 the order of stage2_next_directions.md §4 (S4 → S2 → Q2 → Direction 1 seeds), then CLAUDE.md (ablations and viewer, then t+2, then a single test scene). Nothing is
@@ -530,11 +576,12 @@ cut yet.
 | A10. Final pretraining (§4) → **H1** | – | Dec 6 |
 | A11. **Clean-environment check of README** (hard rule 7: code that does not run gets zero): new conda env, follow README literally from install to `pytest`, mock training, evaluation, adaptation; fix every gap in README / `requirements.txt` (incl. the RTX 5070 CUDA 12.8 install) | – | Dec 9 |
 | A12. Packaging script for the submission zip (code, configs, docs, `results/` JSON/CSV; no data, checkpoints, `runs/`, `outputs/`, CLAUDE.md; **also exclude `results/qrisp/a10/best.pt`**, which is in git only as the H1 exception); test that the zip passes A11 | – | Dec 11 |
-| A13. (Optional, **lowest priority now**: run only when the GPU is free of A16 / A17 / A14; Stage 1 ablation) pretrain the closer-to-Mercier variants on the 9 source scenes, same settings as A10: (a) `use_depth_mask: false`, (b) `jitter_mode: none, jitter_channels: false`. B scores them on dev (B9 commands) | – | Dec 10 |
+| A13. **Cancelled Dec 14** (no time; it would compete with A14 / A15 for the GPU). (Optional, **lowest priority now**: run only when the GPU is free of A16 / A17 / A14; Stage 1 ablation) pretrain the closer-to-Mercier variants on the 9 source scenes, same settings as A10: (a) `use_depth_mask: false`, (b) `jitter_mode: none, jitter_channels: false`. B scores them on dev (B9 commands) | – | Dec 10 |
 | A14. **Oracle and self-adapted runs on the test scenes** (self-adaptation was C5, moved to A on Dec 7). Start only after H2 is pushed (`git pull`; the `adapt:` section of `configs/qrisp.yaml` then holds the frozen settings, including `target_blur` and `probe`). First, a 10-min dry run of the probe split on the test scenes (LR only, no training): `python scripts/diagnostics/probe_dry_run.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --split test --probe "{frames: 20}"`; each scene must print training windows, probe items and a finite `Q0` (C could not run it: no test scenes on C's machine). For each seed S in 0, 1, 2, on the `test` split only (the dev runs are done, Dec 14): `python scripts/adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --split test --seed S --run-name h3_adapt_test_sS`, then the same with `--oracle --run-name h3_oracle_test_sS`. The printed score command uses `best_q.pt` for self-adaptation and `last.pt` for the oracle; do not change it. Score each run with the command `adapt.py` prints at the end **plus `--metrics psnr ssim lpips temporal`** (B13; the command includes `--name <run-name>`, so the result lands in `runs/eval/<run-name>.json` and runs do not overwrite each other); commit these JSONs as `results/qrisp/h3/<run-name>.json`. Run the test scenes exactly once with the frozen settings; nothing is re-tuned after seeing test scores (hard rule 2). Put the `runs/adapt/h3_*` folders (checkpoints) in the shared folder → **H3**. On an RTX 5070, about 15 min per run (3 scenes), 18 runs | H1, H2 | Dec 15 |
 | A15. (Optional ablation, Stage 2) on dev, after H2, 3 seeds per change, one change at a time: `python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --set probe null --set eval_every 0 --set seed 0 1 2 --set target_blur null --name a15_no_k` (`probe null`: the frozen `{frames: 20}` does not fit the dev windows; the reference rows with the frozen settings are `results/qrisp/stage2_dev/oracle3_seeds.csv`). **No K (`target_blur null`) is the most important ablation.** Then `--set reject_edges false --name a15_no_edges` and `--set future_offsets "[1]" --name a15_t1` (same command with `--set probe null --set eval_every 0`, `target_blur` left as frozen). Commit each `runs/tune/<name>/summary.csv` as `results/qrisp/ablations/<name>.csv` | H1, H2 | Dec 16 |
 | A16. (**Supporting analysis only since Dec 10; no longer blocks H2**, which uses the dev-fitted K) Fit the blur kernel K on the 9 source scenes (`git pull` first; needs the 9 source scenes, about 1 min per scene, any GPU): `python scripts/fit_blur_kernel.py --config configs/qrisp.yaml`. It writes `results/qrisp/calibration/blur_kernel.json`: commit and push it, and paste the printed table (per-scene K and held-out MSE) into the commit message. The report uses the per-scene kernels to show whether K is a property of the renderer | – | when the GPU is free |
 | A17. **Direction 1: narrow source model `a_narrow`** (stage2_next_directions.md §1). Pretrain on the 3 SunTemple scenes only, with the A10 settings, as in the committed `configs/qrisp_narrow.yaml`: `python scripts/train.py --config configs/qrisp_narrow.yaml --max-steps 20000 --run-name a_narrow`. Then: (1) copy `runs/a_narrow/config.yaml` and `log.jsonl` to `results/qrisp/a_narrow/` and commit them; (2) put `runs/a_narrow/best.pt` in the shared folder under `a_narrow/best.pt` (not in git: the checkpoint exception covers A10 only); (3) fit its kernel: `python scripts/fit_blur_kernel.py --config configs/qrisp_narrow.yaml --out results/qrisp/a_narrow/blur_kernel.json` and commit it. Done when all three are pushed or uploaded | – | start Dec 7, done Dec 8 |
+| A18. **Narrow model on the test scenes** (Dec 15): frozen H2 settings, start model `a_narrow`; seed 0 first. Commands in the Dec 16 list above. JSONs → `results/qrisp/a18/` | H2, A17 | Dec 16 |
 | Report: Related Work; appendix "data processing and reproduction" (QRISP conventions, cache, how to rerun) | – | Dec 17 (draft) |
 
 ### B — evaluation, results, figures
@@ -547,7 +594,7 @@ cut yet.
 | B10. Figures and videos: bicubic / pretrained now (after H1); adapted / oracle after H3. Zoomed crops, side-by-side video per test scene, per-frame PSNR plot | H1, H3 | Dec 16 |
 | B14. Failure-case figures (occlusion, lighting, alpha / valid masks) and (optional) the viewer | H3 | Dec 16 |
 | B16. **Direction 2, Q1 analysis script** `scripts/diagnostics/stage2_q_vs_quality.py` (stage2_next_directions.md §2.2). Input: a run folder with checkpoints `step_*.pt` and the `Q` values that C7 logs in `log.jsonl`. For each checkpoint, run the evaluation runner (`src/eval/runner.evaluate`, second halves of the dev scene) → `results/qrisp/stage2_dev/q_vs_quality.csv` (step, Q, sRGB PSNR, linear PSNR, LPIPS), Spearman ρ of Q against each metric, and the plot `outputs/stage2_next/q_vs_steps.png`. You can write the evaluation part now (on any `runs/tune/*` checkpoints, e.g. from A15's sweeps or your own `tune_adapt.py` run); the `Q` column needs C7 (pushed by Dec 8, commit message starts with `C7`). Then the Q2 table: fixed steps vs `best_q.pt` vs best-by-HR checkpoint, 3 seeds | C7 for `Q` | Dec 9 |
-| B15. Score everything after H3 (adapted, oracle, A13 / A15 ablations) and fill the results table | H3 | Dec 16 |
+| B15. Score everything after H3 (adapted, oracle, A15 ablations, A18) and fill the results table (commands in the Dec 16 list) | H3 | Dec 16 |
 | Report: Data, Evaluation, Results tables and figures | – | Dec 17 (draft) |
 
 **B12 + B13 status (Dec 5, branch `b/results-table`): done**
@@ -641,7 +688,7 @@ cut yet.
 | C9. **Done Dec 14** (findings §8.7: Gap Closed 49 % sRGB, 89 % LPIPS, 3 seeds; C1 control removes the gain). **Direction 1 adaptation runs:** `a_narrow` on ScifiFacility, with the H2 candidate settings. Gap check first (go if the oracle gains ≥ 0.5 dB); then pretrained / adapted (`best_q.pt`) / oracle, 3 seeds; C1 control once. **H2 is frozen after C9** | A17 | A17 + 1 day |
 | C4. **Done Dec 14.** Freeze the settings in the `adapt:` section of `configs/qrisp.yaml` (with `target_blur: results/qrisp/stage2_dev/blur_kernel_dev_3x3.json`, the dev-fitted K, decided Dec 10; the report states that K comes from the dev scene) and push; commit message starts with `H2` → **H2** | C3, C7 (Q1/Q2), C9 | after C9; course deadline extended |
 | C5. ~~Self-adaptation on the test scenes~~ → moved to **A14** (Dec 7) | – | – |
-| C6. Analysis: Q vs PSNR over steps (dev done, §8.6), valid fraction per scene, where adaptation helps / hurts on the test scenes (with B14) | H3 | Dec 16 |
+| C6. Analysis: Q vs PSNR over steps (dev done, §8.6), valid fraction per scene, where adaptation helps / hurts on the test scenes (with B14). Dec 15: per-segment test gains done (PSNR loss is mostly in the second segment of AbandonedSchool and SpaceShipDemo: −0.30 / −0.23 dB; LPIPS improves in every segment). **For B:** region analysis (no history / changed / detail / smooth) of the adapted and oracle seed-0 outputs on the test scenes, to check the hypotheses in C's Discussion draft | H3 | Dec 16 |
 | Report: Intro, Method (incl. deviations from Mercier), Results / Discussion text for Stage 2 | – | Dec 17 (draft) |
 
 ### Delivery (Dec 18 – 20) — no new experiments

@@ -462,8 +462,11 @@ the same frames. "Best by HR" is an upper bound, not a method.
 - **The lowest-Q checkpoint does not drift.** In all 6 runs, sRGB stays within 0.04 dB of the
   pretrained model and LPIPS improves by 0.003–0.005. Mean over seeds at lr 3e-5: −0.003 dB,
   LPIPS −0.0037.
-- **Step 2000 drifts.** All 6 runs lose 0.08–0.39 dB sRGB at step 2000. The drift is not
-  monotonic: the full evaluation below shows only −0.04 dB at step 3000.
+- **A fixed step can be a bad step.** All 6 runs lose 0.08–0.39 dB sRGB at step 2000, but step
+  2000 is an isolated bad step: it is the worst checkpoint in only 2 of the 7 runs (Q1 + Q2), and
+  its neighbours 1800 and 2200 are normal. The full evaluation below shows only −0.04 dB at step 3000.
+  The fair summary: in all 7 runs, the lowest-Q checkpoint beats at least 11 of the other 14
+  scored checkpoints in sRGB PSNR (B, Dec 14; checked by C).
 - **The HR-chosen checkpoint does not gain sRGB either.** On dev, the method has no sRGB headroom
   to select from, so the claim is perceptual quality (LPIPS) without loss of PSNR, not a PSNR
   gain.
@@ -471,6 +474,9 @@ the same frames. "Best by HR" is an upper bound, not a method.
 
 **Full evaluation with a 3-seed oracle** (H2 candidate: K, lr 3e-5, 3000 steps; every frame
 of the evaluation halves; mean over seeds 0/1/2; oracle = same settings, L1 vs HR, `last.pt`).
+Note: this oracle ran without a probe, so it trains on all 21 dev segments, while the adapted
+runs train on 15 (6 are probe segments). In C9 (§8.7) and on the test scenes (H2), the oracle uses
+the same training frames as the adapted model.
 Results: `results/qrisp/stage2_dev/oracle3_seeds.csv` and `bestq_full_eval.csv`.
 
 | Model | sRGB PSNR | LPIPS | linear PSNR |
