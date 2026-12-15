@@ -190,8 +190,11 @@ Whether there is room for adaptation is measured directly by the oracle gain: on
 is only +0.18 dB (below), so the dev scene has little headroom; on the test scenes it is +0.16 dB
 on average (+0.07 to +0.24 dB per scene), equally small.
 
-**Qualitative results.** Zoomed crops and side-by-side videos of bicubic, pretrained, (adapted,
-TBD) and reference frames (`scripts/visualize.py`, `outputs/b10/`). The pretrained model removes
+**Qualitative results.** Zoomed crops and side-by-side videos of bicubic, pretrained, adapted,
+oracle (seed 0) and reference frames (`scripts/visualize.py`, `outputs/b10/`). At frame level the three
+NSS models are hard to tell apart (e.g. AbandonedSchool frame 225: 22.57 / 22.50 / 22.68 dB); the
+differences of the tables are spread thinly over the image. In SpaceShipDemo all NSS models turn
+the small particles of the reference into larger blue blobs. The pretrained model removes
 the jagged, flickering edges of bicubic but blurs thin structures, such as bare branches and
 small text in AbandonedSchool, which the reference shows sharply. Per-frame PSNR follows the
 content: both methods drop together, e.g. from about 35 to 20 dB at the end of the second
