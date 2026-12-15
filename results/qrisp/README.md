@@ -272,3 +272,61 @@ although their history is fine. Shifting the previous depth by the frame's media
   ρ = +0.10 (`a_narrow` oracle: −0.40). A correlation over 21 segments of one scene, not a proof.
 - **Nothing was changed:** the settings are frozen (H2) and the models were trained with this test.
   For the report: limitation and future work (compare depths after removing the camera's dz).
+
+## B15. Final test table (`table_test.md`, H3 = `h3/h3_{adapt,oracle}_test_s{0,1,2}.json`)
+
+```
+python scripts/results_table.py --bicubic results/qrisp/eval/b11_bicubic_test_second_half.json --pretrained results/qrisp/eval/b11_pretrained_test_second_half.json --adapted results/qrisp/h3/h3_adapt_test_s*.json --oracle results/qrisp/h3/h3_oracle_test_s*.json --out results/qrisp/table_test
+```
+
+Checked (B, Dec 15): all 6 H3 JSONs score the same 750 frames as the B11 baselines, and their means
+match a recomputation from the per-frame rows.
+
+| Test, mean over scenes | PSNR | SSIM | LPIPS | tdiff |
+|---|---|---|---|---|
+| Bicubic | 25.37 | 0.795 | 0.2173 | 5.41e-3 |
+| Pretrained | 27.89 | 0.856 | 0.1439 | 1.89e-3 |
+| Adapted (3 seeds) | 27.79 ± 0.05 | 0.853 | 0.1370 ± 0.0009 | 1.96e-3 |
+| Oracle (3 seeds) | 28.05 ± 0.01 | 0.861 | 0.1382 ± 0.0001 | 1.89e-3 |
+| Gap Closed | −56 % (−0.09 of +0.16 dB) | | 122 % | |
+
+- **LPIPS** improves on every scene and in 5 / 5 segments, more than with the oracle on AbandonedSchool
+  and SpaceShipDemo (Gap Closed 380 % and 126 %), less on SeaPort (25 %).
+- **PSNR** falls on AbandonedSchool (−0.19 dB) and SpaceShipDemo (−0.12), +0.04 on SeaPort; better in
+  1 / 5 segments (oracle: 5 / 5). Figure: `python scripts/plot_segment_gains.py --group "A10 on the test
+  scenes (segment)" results/qrisp/eval/b11_pretrained_test_second_half.json "results/qrisp/h3/h3_adapt_test_s?.json"
+  "results/qrisp/h3/h3_oracle_test_s?.json" --out outputs/b10/test_segment_gains.png`.
+- **tdiff** rises slightly: AbandonedSchool +9 %, SpaceShipDemo +4 %, SeaPort −3 % (oracle unchanged).
+
+## B14 after adaptation: where the PSNR goes (test, seed 0) (`regions_test_h3_s0.md`, `regions_test_h3_s0_deltas.md`)
+
+```
+python scripts/failure_cases.py --config configs/qrisp.yaml --split test -m pretrained=results/qrisp/a10/best.pt -m "adapted=results/qrisp/h3/checkpoints_s0/h3_adapt_test_s0/{scene}/best_q.pt" -m "oracle=results/qrisp/h3/checkpoints_s0/h3_oracle_test_s0/{scene}/last.pt" --subject adapted --base pretrained --out results/qrisp/regions_test_h3_s0 --device cpu
+```
+
+`--base` adds `_deltas.md`: the change of each region's PSNR, and the region's share of the change
+of the total squared error, per scene and per segment. A second partition splits the pixels by the
+history depth test: `history` (accepted), `recoverable` (rejected only because of the camera's depth
+change, see the depth-test section above) and `lost`. Seed 0 is worse than the 3-seed mean on
+SpaceShipDemo (per-frame PSNR −0.25 dB vs −0.12). Change of the adapted model vs pretrained, seed 0,
+second segments, where most of the loss is (C's question):
+
+| Segment (seed 0, pooled PSNR) | total | no history | changed | detail | smooth | recoverable pixels |
+|---|---|---|---|---|---|---|
+| AbandonedSchool seg 1 | −0.30 | −0.26 [26 %] | −0.30 [1 %] | +0.03 [−2 %] | **−0.54 [75 %]** | −0.24 [11 %] |
+| SpaceShipDemo seg 1 | −0.34 | −0.20 [5 %] | **−0.39 [65 %]** | −0.11 [8 %] | −0.63 [22 %] | −0.35 [1 %] |
+
+(dB; in brackets the share of the increase of the total squared error.)
+
+- **AbandonedSchool:** the loss is mostly in **smooth** areas (75 %), not in fine detail (+0.03 dB).
+- **SpaceShipDemo:** two thirds of the loss is in the **changed** region (4 % of the pixels: the
+  animated energy core, whose motion the MVs do not describe); smooth areas add 22 %.
+- **Depth test:** the wrongly rejected (`recoverable`) pixels explain little of it (11 % and 1 %).
+- **Pattern on all three scenes:** smooth areas get worse after adaptation (−0.21, −0.46, −0.44 dB over
+  the whole scene) and fine detail stays the same or improves (SeaPort +0.18 dB). This matches the
+  LPIPS gain and the PSNR loss, and the dev result (detail +0.20 dB, smooth −0.26 dB). The oracle
+  improves smooth areas on every scene (+0.17 to +0.48 dB).
+- Failure crops of the adapted model: `outputs/b14/failure_<scene>_<region>_adapted.png` (not in git).
+  The thin branches of AbandonedSchool stay blurred in all three models; the adapted rock texture is
+  slightly sharper.
+

@@ -23,29 +23,14 @@ import sys
 from pathlib import Path
 
 import torch
-import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.config import load_config  # noqa: E402
 from src.data.sources import make_source  # noqa: E402
 from src.eval.metrics import to_metric_space  # noqa: E402
+from src.eval.regions import rejection_masks  # noqa: E402
 from src.eval.runner import scored_range  # noqa: E402
 from src.geometry import backward_warp, upsample_mv  # noqa: E402
-from src.geometry.occlusion import depth_consistent  # noqa: E402
-
-
-def rejection_masks(depth_cur, depth_prev, mv_hr, scale: int, thr: float = 0.05) -> tuple[dict, float]:
-    """({accepted, outside, recoverable, rejected: (1,1,H,W) bool}, dz). Depths (1,1,h,w), mv_hr (1,2,H,W).
-    The four masks partition the frame; accepted = geometry.history_validity."""
-    up = lambda d: F.interpolate(d.float(), scale_factor=scale, mode="nearest")  # noqa: E731
-    cur = up(depth_cur)
-    prev, inside = backward_warp(up(depth_prev), mv_hr, mode="nearest")
-    inside = inside > 0.5
-    ok = depth_consistent(cur, prev, thr) > 0.5
-    dz = float((cur - prev)[inside].median()) if inside.any() else 0.0
-    ok_dz = depth_consistent(cur, prev + dz, thr) > 0.5
-    return {"accepted": inside & ok, "outside": ~inside, "recoverable": inside & ~ok & ok_dz,
-            "rejected": inside & ~ok & ~ok_dz}, dz
 
 
 def main():

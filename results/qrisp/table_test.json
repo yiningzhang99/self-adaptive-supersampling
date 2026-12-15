@@ -22,8 +22,8 @@
  "n_seeds": {
   "bicubic": 1,
   "pretrained": 1,
-  "adapted": 0,
-  "oracle": 0
+  "adapted": 3,
+  "oracle": 3
  },
  "rows": [
   {
@@ -47,20 +47,20 @@
      "twarp_ref": 0.0016460144187649744
     },
     "adapted": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 27.644208694034152,
+     "ssim": 0.8139195275306702,
+     "lpips": 0.1470588347978062,
+     "tdiff": 0.0018652817312161784,
+     "twarp": 0.0009309861436419507,
+     "twarp_ref": 0.0016460795043841952
     },
     "oracle": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 27.89990848329332,
+     "ssim": 0.8166818171077305,
+     "lpips": 0.15537859925793276,
+     "tdiff": 0.0017516721889588374,
+     "twarp": 0.0008013211504506722,
+     "twarp_ref": 0.0016460795043841952
     }
    },
    "std": {
@@ -81,40 +81,44 @@
      "twarp_ref": null
     },
     "adapted": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 0.006348135311884668,
+     "ssim": 0.000832938749836291,
+     "lpips": 0.0004201996296526263,
+     "tdiff": 2.8093392440938104e-05,
+     "twarp": 4.510057963510934e-05,
+     "twarp_ref": 0.0
     },
     "oracle": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 0.01293713895032552,
+     "ssim": 0.0005368019788676967,
+     "lpips": 0.0004672788422830674,
+     "tdiff": 4.147246449297469e-05,
+     "twarp": 6.788118534224318e-05,
+     "twarp_ref": 0.0
     }
    },
    "gaps": {
     "psnr": {
-     "adapted_gain": null,
-     "oracle_gain": null,
+     "adapted_gain": -0.1902482329474573,
+     "oracle_gain": 0.06545155631171085,
      "gap_closed": null,
      "gap_closed_seeds": [],
      "gap_closed_std": null
     },
     "lpips": {
-     "adapted_gain": null,
-     "oracle_gain": null,
-     "gap_closed": null,
-     "gap_closed_seeds": [],
-     "gap_closed_std": null
+     "adapted_gain": 0.01129327794743909,
+     "oracle_gain": 0.0029735134873125346,
+     "gap_closed": 3.7979575326042894,
+     "gap_closed_seeds": [
+      3.689065819279979,
+      3.74715775065587,
+      3.9576490278770096
+     ],
+     "gap_closed_std": 0.14131418318616856
     }
    },
-   "adapted_gain": null,
-   "oracle_gain": null,
+   "adapted_gain": -0.1902482329474573,
+   "oracle_gain": 0.06545155631171085,
    "gap_closed": null
   },
   {
@@ -138,20 +142,20 @@
      "twarp_ref": 0.0019109674029449944
     },
     "adapted": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 25.286202223036025,
+     "ssim": 0.8425349854098426,
+     "lpips": 0.1654315295153194,
+     "tdiff": 0.001550797608230988,
+     "twarp": 0.0011011295348600644,
+     "twarp_ref": 0.0019110592059973133
     },
     "oracle": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 25.43558158874512,
+     "ssim": 0.8575006298224132,
+     "lpips": 0.15929958262377317,
+     "tdiff": 0.0015631462461018198,
+     "twarp": 0.0013416820211347477,
+     "twarp_ref": 0.0019110592059973133
     }
    },
    "std": {
@@ -172,41 +176,49 @@
      "twarp_ref": null
     },
     "adapted": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 0.03811412408368892,
+     "ssim": 0.0030824400385327,
+     "lpips": 0.0004174696163430908,
+     "tdiff": 3.482711130062926e-05,
+     "twarp": 5.2816235084394155e-05,
+     "twarp_ref": 0.0
     },
     "oracle": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 0.030539089117104214,
+     "ssim": 0.0005416921353975703,
+     "lpips": 0.0006206497366206942,
+     "tdiff": 4.350472795823539e-05,
+     "twarp": 5.859449096148228e-05,
+     "twarp_ref": 0.0
     }
    },
    "gaps": {
     "psnr": {
-     "adapted_gain": null,
-     "oracle_gain": null,
-     "gap_closed": null,
-     "gap_closed_seeds": [],
-     "gap_closed_std": null
+     "adapted_gain": 0.037229737175835,
+     "oracle_gain": 0.1866091028849297,
+     "gap_closed": 0.19950654389455091,
+     "gap_closed_seeds": [
+      0.007733822619223926,
+      0.17650740821272184,
+      0.41427840085168793
+     ],
+     "gap_closed_std": 0.20424579237804677
     },
     "lpips": {
-     "adapted_gain": null,
-     "oracle_gain": null,
-     "gap_closed": null,
-     "gap_closed_seeds": [],
-     "gap_closed_std": null
+     "adapted_gain": 0.002069668935404889,
+     "oracle_gain": 0.008201615826951114,
+     "gap_closed": 0.25234892478184656,
+     "gap_closed_seeds": [
+      0.30697278194538113,
+      0.20624664869414516,
+      0.24382734370601347
+     ],
+     "gap_closed_std": 0.0509008986950175
     }
    },
-   "adapted_gain": null,
-   "oracle_gain": null,
-   "gap_closed": null
+   "adapted_gain": 0.037229737175835,
+   "oracle_gain": 0.1866091028849297,
+   "gap_closed": 0.19950654389455091
   },
   {
    "scene": "SpaceShipDemo",
@@ -229,20 +241,20 @@
      "twarp_ref": 0.005261075494913934
     },
     "adapted": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 30.452273576524522,
+     "ssim": 0.9021881224049463,
+     "lpips": 0.09854115527951056,
+     "tdiff": 0.0024689755545615507,
+     "twarp": 0.003433967561357866,
+     "twarp_ref": 0.00526122268599383
     },
     "oracle": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 30.815849929385717,
+     "ssim": 0.9085645935270521,
+     "lpips": 0.1000498222021593,
+     "tdiff": 0.0023556638172981905,
+     "twarp": 0.0037815523155199974,
+     "twarp_ref": 0.00526122268599383
     }
    },
    "std": {
@@ -263,41 +275,49 @@
      "twarp_ref": null
     },
     "adapted": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 0.12063454805794327,
+     "ssim": 0.002920420127452106,
+     "lpips": 0.0023566562485282817,
+     "tdiff": 4.985112531487688e-05,
+     "twarp": 0.0001454659734534943,
+     "twarp_ref": 0.0
     },
     "oracle": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 0.01043573349365792,
+     "ssim": 0.00032098105786333497,
+     "lpips": 0.001120736393741052,
+     "tdiff": 1.7968963080344707e-06,
+     "twarp": 6.511758109523018e-05,
+     "twarp_ref": 0.0
     }
    },
    "gaps": {
     "psnr": {
-     "adapted_gain": null,
-     "oracle_gain": null,
-     "gap_closed": null,
-     "gap_closed_seeds": [],
-     "gap_closed_std": null
+     "adapted_gain": -0.12285647286309143,
+     "oracle_gain": 0.24071987999810318,
+     "gap_closed": -0.5103711121161223,
+     "gap_closed_seeds": [
+      -1.0324858131586512,
+      -0.46539073647263934,
+      -0.03323678671707637
+     ],
+     "gap_closed_std": 0.5011407784803392
     },
     "lpips": {
-     "adapted_gain": null,
-     "oracle_gain": null,
-     "gap_closed": null,
-     "gap_closed_seeds": [],
-     "gap_closed_std": null
+     "adapted_gain": 0.00723173557884163,
+     "oracle_gain": 0.0057230686561928895,
+     "gap_closed": 1.2636115366213934,
+     "gap_closed_seeds": [
+      0.9376509742627093,
+      1.1267974874195839,
+      1.7263861481818898
+     ],
+     "gap_closed_std": 0.4117819285599801
     }
    },
-   "adapted_gain": null,
-   "oracle_gain": null,
-   "gap_closed": null
+   "adapted_gain": -0.12285647286309143,
+   "oracle_gain": 0.24071987999810318,
+   "gap_closed": -0.5103711121161223
   },
   {
    "scene": "mean",
@@ -320,20 +340,20 @@
      "twarp_ref": 0.0029393524388746342
     },
     "adapted": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 27.794228164531564,
+     "ssim": 0.8528808784484863,
+     "lpips": 0.13701050653087873,
+     "tdiff": 0.0019616849646695725,
+     "twarp": 0.0018220277466199605,
+     "twarp_ref": 0.002939453798791779
     },
     "oracle": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 28.050446667141383,
+     "ssim": 0.8609156801523986,
+     "lpips": 0.13824266802795507,
+     "tdiff": 0.0018901607507862829,
+     "twarp": 0.0019748518290351393,
+     "twarp_ref": 0.002939453798791779
     }
    },
    "std": {
@@ -354,48 +374,56 @@
      "twarp_ref": null
     },
     "adapted": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 0.054883067282690635,
+     "ssim": 0.0021772142111936075,
+     "lpips": 0.0008843503741204246,
+     "tdiff": 1.8385611169740292e-05,
+     "twarp": 6.0678999731036796e-05,
+     "twarp_ref": 0.0
     },
     "oracle": {
-     "psnr": null,
-     "ssim": null,
-     "lpips": null,
-     "tdiff": null,
-     "twarp": null,
-     "twarp_ref": null
+     "psnr": 0.012568747768790548,
+     "ssim": 0.00013828633047570957,
+     "lpips": 6.976465433360366e-05,
+     "tdiff": 2.3433419435682262e-05,
+     "twarp": 5.398953998753551e-05,
+     "twarp_ref": 0.0
     }
    },
    "gaps": {
     "psnr": {
-     "adapted_gain": null,
-     "oracle_gain": null,
-     "gap_closed": null,
-     "gap_closed_seeds": [],
-     "gap_closed_std": null
+     "adapted_gain": -0.09195832287823791,
+     "oracle_gain": 0.16426017973158125,
+     "gap_closed": -0.5598333267898993,
+     "gap_closed_seeds": [
+      -0.9004538221420053,
+      -0.5464348002585591,
+      -0.23261135796909008
+     ],
+     "gap_closed_std": 0.3341227762710077
     },
     "lpips": {
-     "adapted_gain": null,
-     "oracle_gain": null,
-     "gap_closed": null,
-     "gap_closed_seeds": [],
-     "gap_closed_std": null
+     "adapted_gain": 0.006864894153895185,
+     "oracle_gain": 0.005632732656818851,
+     "gap_closed": 1.2187502180819303,
+     "gap_closed_seeds": [
+      1.1157048065286324,
+      1.1410991458786557,
+      1.3994467018385124
+     ],
+     "gap_closed_std": 0.15700201447513254
     }
    },
-   "adapted_gain": null,
-   "oracle_gain": null,
-   "gap_closed": null
+   "adapted_gain": -0.09195832287823791,
+   "oracle_gain": 0.16426017973158125,
+   "gap_closed": -0.5598333267898993
   }
  ],
  "paper": {
   "bicubic": 28.06987594180637,
   "pretrained": 30.524029322730172,
-  "adapted": null,
-  "oracle": null
+  "adapted": 30.512959664662677,
+  "oracle": 30.75460611202099
  },
  "sources": {
   "bicubic": [
@@ -403,6 +431,16 @@
   ],
   "pretrained": [
    "results/qrisp/eval/b11_pretrained_test_second_half.json"
+  ],
+  "adapted": [
+   "results/qrisp/h3/h3_adapt_test_s0.json",
+   "results/qrisp/h3/h3_adapt_test_s1.json",
+   "results/qrisp/h3/h3_adapt_test_s2.json"
+  ],
+  "oracle": [
+   "results/qrisp/h3/h3_oracle_test_s0.json",
+   "results/qrisp/h3/h3_oracle_test_s1.json",
+   "results/qrisp/h3/h3_oracle_test_s2.json"
   ]
  }
 }

@@ -17,10 +17,23 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.config import REPO_ROOT, load_config  # noqa: E402
 from src.data.sources import make_source  # noqa: E402
-from src.eval.regions import format_regions  # noqa: E402
+from src.eval.regions import format_region_deltas, format_regions  # noqa: E402
 from src.eval.runner import default_device  # noqa: E402
 from src.viz.common import parse_method  # noqa: E402
 from src.viz.failures import analyze_scene  # noqa: E402
+
+
+def format_deltas(results: dict, base: str, others: list[str]) -> str:
+    """Markdown: per scene and method, change vs base by region, for the whole scene and each segment,
+    for both partitions (REGIONS and NO_HISTORY_SPLIT)."""
+    parts = []
+    for scene, s in results.items():
+        for m in others:
+            for key, title in (("regions", "regions"), ("history_split", "history (depth test)")):
+                rows = {"all": s if key == "regions" else s[key]}
+                rows.update({g: v[key] for g, v in s["segments"].items()})
+                parts.append(f"**{scene}**, {title}. " + format_region_deltas(rows, base, m))
+    return "\n".join(parts)
 
 
 def main():
@@ -34,6 +47,9 @@ def main():
     ap.add_argument("--out", required=True, help="output prefix (.json, .md)")
     ap.add_argument("--fig-dir", default=str(REPO_ROOT / "outputs" / "b14"))
     ap.add_argument("--device", default=None)
+    ap.add_argument("--base", default=None,
+                    help="label of a method: also write <out>_deltas.md, the change of every other NSS method "
+                         "vs this one by region and segment")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -49,6 +65,10 @@ def main():
             print("->", p)
         out.with_suffix(".json").write_text(json.dumps(results, indent=1), encoding="utf-8")
         out.with_suffix(".md").write_text(format_regions(results), encoding="utf-8")
+        if args.base:
+            others = [m.name for m in methods if m.name != args.base and m.name != "bicubic"]
+            delta_md = format_deltas(results, args.base, others)
+            out.with_name(out.name + "_deltas.md").write_text(delta_md, encoding="utf-8")
     print(format_regions(results))
 
 

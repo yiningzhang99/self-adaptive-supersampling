@@ -11,7 +11,7 @@ import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
 from ..data.sources import FrameSource  # noqa: E402
-from ..eval.regions import REGIONS, RegionAccumulator, region_masks, squared_error  # noqa: E402
+from ..eval.regions import NO_HISTORY_SPLIT, REGIONS, RegionAccumulator, history_split, region_masks, squared_error  # noqa: E402
 from ..eval.runner import INPUT_KEYS, Method, scored_range  # noqa: E402
 from .common import to_display  # noqa: E402
 
@@ -79,14 +79,18 @@ def analyze_scene(methods: list[Method], source: FrameSource, scene: str, subjec
 
     Methods run from each segment start (as in the evaluation runner). subject: name of the method
     whose worst crops are shown (its alpha / validity maps too, if it is an NSS model).
-    Returns: (RegionAccumulator.summary(), figure paths).
+    Returns: (summary, figure paths). summary = RegionAccumulator.summary() of the scene, plus
+        "history_split": the same for the NO_HISTORY_SPLIT partition, and
+        "segments": {"seg <i> [s,e)": {"regions": summary, "history_split": summary}} per segment.
     """
     names = [m.name for m in methods]
     if subject not in names or len(set(names)) != len(names):
         raise ValueError(f"subject {subject!r} must be one of the (unique) method names {names}")
     scale = source.conventions.scale
     acc, worst = RegionAccumulator(), WorstCrops(crop)
-    for s, e in source.segments(scene):
+    acc_h, segs = RegionAccumulator(NO_HISTORY_SPLIT), {}
+    for g, (s, e) in enumerate(source.segments(scene)):
+        seg_acc, seg_h = RegionAccumulator(), RegionAccumulator(NO_HISTORY_SPLIT)
         first, _ = scored_range(s, e, "second_half", adapt_fraction)
         for m in methods:
             m.reset(scene)
@@ -101,18 +105,21 @@ def analyze_scene(methods: list[Method], source: FrameSource, scene: str, subjec
             if prev is not None:
                 masks = region_masks(prev[0], hr, frame["mv"], prev[1], frame["depth"], scale)
                 errs = {n: squared_error(o, hr) for n, o in outs.items()}
-                acc.add(masks, errs)
+                split = history_split(frame["mv"], prev[1], frame["depth"], scale)
+                for a, m in ((acc, masks), (seg_acc, masks), (acc_h, split), (seg_h, split)):
+                    a.add(m, errs)
                 aux = next(m for m in methods if m.name == subject).aux()
                 maps = {lab: aux[k][0].cpu() for lab, k in (("alpha (1 = current frame)", "alpha"),
                                                             ("history valid", "valid")) if k in aux}
                 worst.update(idx, masks, errs[subject], {**{n: o[0].cpu() for n, o in outs.items()},
                                                          "reference": hr[0].cpu()}, maps)
             prev = (hr, frame["depth"])
+        segs[f"seg {g} [{s},{e})"] = {"regions": seg_acc.summary(), "history_split": seg_h.summary()}
         if verbose:
             print(f"  {scene} [{s},{e}) done", flush=True)
     paths = [failure_figure(c, r, scene, subject, Path(out_dir) / f"failure_{scene}_{r}_{subject}.png")
              for r, c in worst.best.items()]
-    return acc.summary(), paths
+    return {**acc.summary(), "history_split": acc_h.summary(), "segments": segs}, paths
 
 
 __all__ = ["CASES", "REGIONS", "WorstCrops", "analyze_scene", "failure_figure"]

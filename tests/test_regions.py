@@ -8,7 +8,8 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data.sources import MockSource  # noqa: E402
 from src.eval.metrics import to_metric_space  # noqa: E402
-from src.eval.regions import REGIONS, RegionAccumulator, format_regions, region_masks, squared_error  # noqa: E402
+from src.eval.regions import (REGIONS, RegionAccumulator, format_region_deltas, format_regions, history_split,  # noqa: E402
+                               region_deltas, region_masks, squared_error)
 from src.eval.runner import BicubicMethod, scored_range  # noqa: E402
 from src.viz.failures import analyze_scene  # noqa: E402
 
@@ -71,14 +72,16 @@ def test_analyze_scene_reads_scored_hr_only(tiny_root, tmp_path):
     assert {i for i, hr in src.calls if hr} == set(range(first, b))
     assert sum(s["pixel_share"].values()) == pytest.approx(1.0)
     assert sum(v["error_share"] for v in s["methods"]["bicubic"].values()) == pytest.approx(1.0)
+    assert sum(s["history_split"]["pixel_share"].values()) == pytest.approx(1.0)
+    seg = next(iter(s["segments"].values()))
+    assert seg["regions"]["pixel_share"] == pytest.approx(s["pixel_share"])          # one segment only
     assert paths and all(p.stat().st_size > 0 for p in paths)
     with pytest.raises(ValueError):
         analyze_scene([BicubicMethod()], src, "tiny", "nss", tmp_path)
 
 
 def test_depth_rejection_diagnostic_recovers_forward_motion():
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "diagnostics"))
-    from depth_test_rejection import rejection_masks
+    from src.eval.regions import rejection_masks
     from src.geometry import history_validity
     prev = torch.full((1, 1, H, W), 20.0)
     prev[..., :, :10] = 2.0                                      # near wall
@@ -90,3 +93,27 @@ def test_depth_rejection_diagnostic_recovers_forward_motion():
     assert (sum(v.int() for v in m.values()) == 1).all()
     assert torch.equal(m["accepted"], history_validity(cur, prev, mv, S) > 0.5)
     assert m["recoverable"][..., : S * 10].all() and m["rejected"].sum() == S * 2 * S * 4
+    split = history_split(torch.zeros(1, 2, H, W), prev, cur, S)
+    assert (sum(v.int() for v in split.values()) == 1).all()
+    nh = region_masks(torch.zeros(1, 3, S * H, S * W), torch.zeros(1, 3, S * H, S * W), torch.zeros(1, 2, H, W),
+                      prev, cur, S)["no_history"]
+    assert torch.equal(split["recoverable"] | split["lost"], nh)
+
+
+def test_region_deltas_split_the_total_change():
+    hr, mv, d = scene()
+    m = region_masks(hr, hr, mv, d, d, S)
+    m = {"no_history": torch.zeros_like(m["smooth"]), "changed": torch.zeros_like(m["smooth"]),
+         "detail": m["smooth"].clone(), "smooth": m["smooth"].clone()}
+    m["detail"][..., S * H // 2:, :] = False
+    m["smooth"][..., : S * H // 2, :] = False
+    a, b = hr.clone(), hr.clone()
+    a[...] = 0.25
+    b[..., : S * H // 2, :] = 0.3                                # worse on detail
+    b[..., S * H // 2:, :] = 0.21                                # better on smooth
+    acc = RegionAccumulator()
+    acc.add(m, {"a": squared_error(a, hr), "b": squared_error(b, hr)})
+    d = region_deltas(acc.summary(), "a", "b")
+    assert sum(d[r]["contribution"] for r in ("detail", "smooth")) == pytest.approx(1.0)
+    assert d["smooth"]["d_psnr"] > 0 > d["detail"]["d_psnr"]
+    assert "[" in format_region_deltas({"all": acc.summary()}, "a", "b")

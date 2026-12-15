@@ -98,7 +98,8 @@ def plot_segment_gains(groups: dict[str, dict], path: str | Path) -> Path:
                 a.scatter(range(len(order)), [gains[m][w][k] for k in order], s=34, color=c, edgecolor="white",
                           linewidth=0.8, label="adapted (no reference)" if w == "adapted" else "oracle", zorder=3)
             a.axhline(0, color="#555555", lw=0.8, zorder=2)
-            a.set_xticks(range(len(order)), [f"{s}\nseg {i}" if several else str(i) for s, i in order], fontsize=8)
+            a.set_xticks(range(len(order)), [f"{s} {i}" if several else str(i) for s, i in order], fontsize=8,
+                         rotation=30 if several else 0, ha="right" if several else "center")
             a.set_ylabel(label)
             a.set_title(title, fontsize=10)
             a.set_xlabel("" if several else "segment (sorted by oracle PSNR gain)")

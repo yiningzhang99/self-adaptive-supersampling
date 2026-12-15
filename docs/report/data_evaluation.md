@@ -1,7 +1,7 @@
 # Report draft: Data and Evaluation sections (owner: B)
 
-Draft for the final report (due Dec 16). Numbers marked **TBD** need C's Stage 2 / oracle runs
-on the test scenes (H3); everything else is measured (pretrained = A10 `best.pt`). Sources for every number:
+Draft for the final report. All numbers are measured (pretrained = A10 `best.pt`; test-scene
+adapted / oracle = A's H3 runs, 3 seeds, `results/qrisp/table_test.md`). Sources for every number:
 `results/qrisp/README.md` and `results/mock/README.md`.
 
 ---
@@ -103,8 +103,8 @@ PSNR averaged over scenes, only to place our numbers next to the paper's.
 | Adapted NSS (Stage 2, ours) | + LR inputs of the test adaptation half, no references | our method |
 | Oracle | + references of the test adaptation half | upper bound for adaptation |
 
-Gap Closed = (adapted − pretrained) / (oracle − pretrained), computed on sRGB PSNR of the scored
-halves. It is the fraction of the improvement available from scene-specific references that the
+Gap Closed = (adapted − pretrained) / (oracle − pretrained), computed on sRGB PSNR and on LPIPS
+of the scored halves (n/a when the oracle gain is below 0.1 dB or 0.001 LPIPS). It is the fraction of the improvement available from scene-specific references that the
 reference-free adaptation recovers.
 
 **Results (scored second halves, sRGB).**
@@ -113,11 +113,23 @@ reference-free adaptation recovers.
 |---|---|---|---|---|---|
 | Bicubic | 25.37 | 0.795 | 0.217 | 5.4e-3 | 28.07 (full set: 29.22; paper: 29.51) |
 | Pretrained NSS | 27.89 | 0.856 | 0.144 | 1.9e-3 | 30.52 |
-| Adapted NSS | TBD | TBD | TBD | TBD | TBD |
-| Oracle | TBD | TBD | TBD | TBD | TBD |
+| Adapted NSS (ours) | 27.79 ± 0.05 | 0.853 | 0.137 ± 0.001 | 2.0e-3 | 30.51 |
+| Oracle | 28.05 ± 0.01 | 0.861 | 0.138 ± 0.000 | 1.9e-3 | 30.75 |
+| *Gap Closed* | *−56 % (−0.09 of +0.16 dB)* | | *122 %* | | |
+
+Mean over the 3 scenes; adapted and oracle: mean ± std over 3 seeds (each scene adapted once per seed,
+settings frozen on the dev scene before any test run).
 
 Per scene (sRGB PSNR, bicubic → pretrained): AbandonedSchool 25.12 → 27.83, SeaPort 22.79 →
 25.25, SpaceShipDemo 28.20 → 30.58 dB. The pretrained model gains +2.4 to +2.7 dB on every scene.
+
+On the test scenes, adaptation without references improves LPIPS on every scene (AbandonedSchool
+0.158 → 0.147, SeaPort 0.168 → 0.165, SpaceShipDemo 0.106 → 0.099) and in all 5 segments, on average
+more than the oracle does (−0.0069 vs −0.0056). PSNR, however, falls slightly (−0.09 dB; per scene
+−0.19, +0.04, −0.12 dB) while the oracle gains +0.16 dB: adaptation does not recover the oracle's
+PSNR gain on the test scenes. SSIM follows PSNR (0.856 → 0.853; oracle 0.861). The loss is
+concentrated in the second segments of AbandonedSchool (−0.30 dB) and SpaceShipDemo (−0.23 dB)
+(`outputs/b10/test_segment_gains.png`); the region analysis below looks at where it comes from.
 
 **Temporal stability.** Since NSS is recurrent, adaptation could add flicker that per-frame
 metrics miss. For consecutive scored frames we warp the previous output and the previous
@@ -127,7 +139,10 @@ changes: tdiff = mean((D_out − D_ref)²), with D = x_t − warp(x_{t−1}) in 
 changes exactly like the reference). It uses only references of scored frames. Bicubic flickers
 with the camera jitter (tdiff 5.4e-3); the pretrained model removes most of it (1.9e-3). Its own
 frame-to-frame change (1.9e-3) is even below the reference's (2.9e-3): it is temporally smoother
-than the reference.
+than the reference. After adaptation on the test scenes, tdiff rises slightly (1.89e-3 → 1.96e-3 ±
+0.02e-3; AbandonedSchool +9 %, SpaceShipDemo +4 %, SeaPort −3 %), while the oracle stays at 1.89e-3.
+This is small next to the bicubic level (5.4e-3), but adaptation does make the output a little less
+stable on two of the three scenes.
 
 SeaPort is the hardest scene and SpaceShipDemo the easiest. Even the native 1080p render scores
 only 32.0 dB against the reference over the full set (35.5 dB in linear RGB), because the
@@ -172,7 +187,8 @@ and +3.32 dB on the dev scene (23.79 → 27.11); on the test second halves it ga
 Measured against bicubic, the pretrained model therefore generalizes to the unseen dev scene as
 well as to new clips of its training scenes, and the test scenes are somewhat harder than dev.
 Whether there is room for adaptation is measured directly by the oracle gain: on the dev scene it
-is only +0.18 dB (below), so the dev scene has little headroom; the test scenes are TBD.
+is only +0.18 dB (below), so the dev scene has little headroom; on the test scenes it is +0.16 dB
+on average (+0.07 to +0.24 dB per scene), equally small.
 
 **Qualitative results.** Zoomed crops and side-by-side videos of bicubic, pretrained, (adapted,
 TBD) and reference frames (`scripts/visualize.py`, `outputs/b10/`). The pretrained model removes
@@ -196,7 +212,19 @@ reference gradients) and *smooth* (the rest). For the pretrained model on the te
 (share of pixels → share of the squared error). Fine detail dominates in two scenes. In
 SpaceShipDemo almost half of the error comes from 4 % of the pixels: an animated energy core
 (glowing rings, sparks, light rays) whose motion the motion vectors do not describe. Samples of future frames are wrong targets for such pixels too, so our
-adaptation cannot correct them. (Adapted and oracle on the test scenes: TBD.)
+adaptation cannot correct them.
+
+**Where adaptation loses PSNR.** Comparing the adapted model (seed 0) with the pretrained one region by
+region, smooth areas get worse on all three test scenes (−0.21, −0.46 and −0.44 dB), while fine
+detail stays the same or improves (SeaPort +0.18 dB); the oracle improves smooth areas everywhere
+(+0.17 to +0.48 dB). The same split appears on the dev scene (detail +0.20 dB, smooth −0.26 dB).
+This is consistent with the better LPIPS and the lower PSNR. In the second AbandonedSchool segment,
+where PSNR falls most (−0.30 dB), 75 % of the added squared error is in smooth areas. In the second
+SpaceShipDemo segment (−0.34 dB), 65 % is in the 4 % of pixels around the animated energy core,
+whose motion the MVs do not describe: there the Stage 2 targets, traced along those MVs, are wrong.
+Pixels that the depth test rejects only because the camera moves forward account for 11 % and 1 %
+of the added error, so they do not explain the loss. These are one seed's numbers; seed 0 loses more
+PSNR on SpaceShipDemo than the 3-seed mean (−0.25 vs −0.12 dB).
 
 **Limitation: the depth test.** History is rejected when a surface's depth differs by more than 5 %
 between two frames. Forward camera motion changes the depth of all static surfaces by the same

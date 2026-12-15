@@ -550,7 +550,7 @@ of this list. Tick each box when its files are pushed; commit messages start wit
   rebuild the zip on Dec 18–20 (C will say so).
 
 *B (CPU):*
-- [ ] **B15. Final test table** with the H3 JSONs: `python scripts/results_table.py --bicubic
+- [x] (B, Dec 15: `results/qrisp/table_test.md`; H3 JSONs checked, same 750 frames; report rows filled) **B15. Final test table** with the H3 JSONs: `python scripts/results_table.py --bicubic
   results/qrisp/eval/b11_bicubic_test_second_half.json --pretrained
   results/qrisp/eval/b11_pretrained_test_second_half.json --adapted results/qrisp/h3/h3_adapt_test_s*.json
   --oracle results/qrisp/h3/h3_oracle_test_s*.json --out results/qrisp/table_test` (with temporal
@@ -560,7 +560,7 @@ of this list. Tick each box when its files are pushed; commit messages start wit
   --oracle results/qrisp/a18/a18_oracle_test_s*.json --reference
   results/qrisp/eval/b11_pretrained_test_second_half.json --reference-label "A10 pretrained" --out
   results/qrisp/a18/table_a18`.
-- [ ] **Region analysis of the test outputs** (B14 regions: no history / changed / detail /
+- [x] (B, Dec 15: `results/qrisp/regions_test_h3_s0{.md,_deltas.md}`, summary in `results/qrisp/README.md` §B14 after adaptation. Answer: AbandonedSchool seg 1 → mostly **smooth** areas (75 % of the added error); SpaceShipDemo seg 1 → mostly the **changed** region (energy core, 65 %); wrongly rejected depth-test pixels only 11 % / 1 %. On all 3 scenes smooth areas lose 0.2–0.5 dB while detail stays or improves) **Region analysis of the test outputs** (B14 regions: no history / changed / detail /
   smooth) for adapted and oracle, seed 0 (checkpoints in `results/qrisp/h3/checkpoints_s0/`).
   Question from C: where does PSNR fall on AbandonedSchool and SpaceShipDemo (mostly their second
   segments: −0.30 / −0.23 dB)? Is it the "changed" region (wrong MVs, e.g. the SpaceShipDemo energy
