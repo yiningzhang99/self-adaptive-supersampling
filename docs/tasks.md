@@ -411,7 +411,7 @@ Everything in B's part that does not need H3 is done and on `main` (pushed direc
 Details and numbers: [results/qrisp/README.md](../results/qrisp/README.md).
 
 **For A — needed for the final table and figures (H3, Dec 15)**
-- [ ] Score the 6 H3 runs with `--metrics psnr ssim lpips temporal` (the command that `adapt.py`
+- [x] (A, Dec 15: done, `results/qrisp/h3/`) Score the 6 H3 runs with `--metrics psnr ssim lpips temporal` (the command that `adapt.py`
   prints does not include `temporal`) and commit the 6 JSONs to `results/qrisp/h3/`.
 - [ ] Share the **seed 0** checkpoints of the 3 test scenes through the shared folder, not git
   (0.5 MB each): `h3_adapt_test_s0/<scene>/{best_q.pt,config.yaml}` and
