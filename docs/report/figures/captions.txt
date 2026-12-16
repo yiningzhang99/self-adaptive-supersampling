@@ -1,5 +1,5 @@
 Figures for the report (B, Dec 15). One file per figure; all from the scored second halves, sRGB.
-Adapted = self-adapted A10 (seed 0, best_q.pt); oracle = fine-tuned on references (seed 0, last.pt).
+Adapted = self-adapted main network (seed 0, best_q.pt); oracle = fine-tuned on references (seed 0, last.pt).
 
 fig_crops_AbandonedSchool.png
   AbandonedSchool, frame 225: full frame (top) and zoomed 192 px crop (bottom) for bicubic, pretrained, adapted, oracle and reference; PSNR of the full frame in the titles. NSS removes the jagged edges of bicubic but blurs the thin branches and the small text, which the reference shows sharply; the three NSS models look almost the same.
@@ -11,13 +11,13 @@ fig_crops_SpaceShipDemo.png
   SpaceShipDemo, frame 225, as above. The small blue particles of the reference are larger blobs in every output, including bicubic.
 
 fig_dev_segment_gains.png
-  Dev scene (ScifiFacility, 21 segments): gain over the pretrained model per segment, adapted (no reference) vs oracle, mean over 3 seeds; left PSNR, right LPIPS reduction. Top: main model A10; bottom: narrow model (SunTemple only). LPIPS improves in all 21 segments for both; PSNR in 6 / 21 (A10) and 20 / 21 (narrow).
+  Dev scene (ScifiFacility, 21 segments): gain over the pretrained model per segment, adapted (no reference) vs oracle, mean over 3 seeds; left PSNR, right LPIPS reduction. Top: main network; bottom: narrow network (SunTemple only). LPIPS improves in all 21 segments for both; PSNR in 6 / 21 (main) and 20 / 21 (narrow).
 
 fig_test_segment_gains.png
-  Test scenes (5 segments): gain over the pretrained A10 model per segment, adapted vs oracle, mean over 3 seeds. LPIPS improves in all 5 segments (more than the oracle in 3); PSNR falls in 4 of 5, mostly in the second segments of AbandonedSchool (-0.30 dB) and SpaceShipDemo (-0.23 dB), while the oracle gains in all 5.
+  Test scenes (5 segments; #1 / #2 = first / second segment of a scene): gain over the pretrained main network per segment, adapted vs oracle, mean over 3 seeds. LPIPS improves in all 5 segments (more than the oracle in 3); PSNR falls in 4 of 5, mostly in the second segments of AbandonedSchool (-0.30 dB) and SpaceShipDemo (-0.23 dB), while the oracle gains in all 5.
 
 fig_failure_SpaceShipDemo_changed.png
   Failure case: SpaceShipDemo, frame 593, worst crop of the "changed" region (the reference changes along the motion although the motion vectors say the surface is the same: the animated energy core). Top: pretrained, adapted, oracle, reference. Bottom: error of the adapted model, region mask, the model's blending weight alpha (1 = current frame only) and history validity. Over the whole scene this region is 4 % of the pixels but 47 % of the pretrained model's squared error; in this segment it accounts for 65 % of the error added by adaptation (seed 0).
 
 fig_test_segment_gains_both_models.png  (use this one or fig_test_segment_gains.png, not both)
-  Test scenes (5 segments): gain over the pretrained model per segment, adapted vs oracle, mean over 3 seeds. Top: main model A10; bottom: narrow model (SunTemple only). LPIPS improves in all 5 segments for both models; PSNR improves in 1 / 5 (A10) and 2 / 5 (narrow).
+  Test scenes (5 segments; #1 / #2 = first / second segment of a scene): gain over the pretrained model per segment, adapted vs oracle, mean over 3 seeds. Top: main network; bottom: narrow network (SunTemple only). LPIPS improves in all 5 segments for both models; PSNR improves in 1 / 5 (main) and 2 / 5 (narrow).
