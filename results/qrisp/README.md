@@ -219,7 +219,7 @@ on the CPU (`eval/b_dev_adapted_s0.json`, `eval/b_dev_oracle_s0.json`). Same low
 | Oracle | 27.14 | 0.882 | 0.1212 | 1.69e-3 | 1.39e-3 |
 
 **Adaptation adds no flicker on dev:** tdiff is 3 % lower than pretrained on average, lower in 17 of
-21 segments, and at most 1 % higher in the others. One seed, A10 only.
+21 segments, and at most 1 % higher in the others. Per segment: `tdiff_dev_segments_s0.md`. One seed, A10 only.
 
 ## B14. Where the errors are (`regions_test_pretrained.md`, `depth_test_rejection.md`)
 
