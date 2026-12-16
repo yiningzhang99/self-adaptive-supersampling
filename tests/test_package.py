@@ -4,6 +4,8 @@ import importlib.util
 import zipfile
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location("package_submission", ROOT / "scripts" / "package_submission.py")
 pkg = importlib.util.module_from_spec(_spec)
@@ -37,6 +39,8 @@ def test_build_zip(tmp_path):
                                         "proj/results/qrisp/a10/config.yaml", "proj/src/a.py"]
 
 
+@pytest.mark.skipif(not (ROOT / ".git").exists(),
+                    reason="needs a git checkout (the unzipped submission has no .git)")
 def test_repo_zip_checkpoints_are_the_agreed_ones():
     files = pkg.tracked_files()
     packed = [f for f in files if f.endswith(".pt") and pkg.keep(f)]

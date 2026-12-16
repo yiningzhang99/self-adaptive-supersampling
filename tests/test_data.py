@@ -208,10 +208,17 @@ def test_clip_dataset_shapes_and_alignment(tiny_root):
     assert (hr_down - c["color"]).abs().mean() < 0.1
 
 
-def test_config_override_merges_over_default():
-    """--config configs/qrisp.yaml only changes the keys it lists."""
-    from src.config import load_config
-    base, q = load_config(), load_config("configs/qrisp.yaml")
+def test_config_override_merges_over_default(tmp_path, monkeypatch):
+    """--config configs/qrisp.yaml only changes the keys it lists.
+
+    Runs on a copy of configs/ without local.yaml, so a machine's own local.yaml (README §2: e.g.
+    dataset.name: qrisp_cache) cannot make the test fail."""
+    import shutil
+    import src.config as config
+    root = Path(__file__).resolve().parents[1]
+    shutil.copytree(root / "configs", tmp_path / "configs", ignore=shutil.ignore_patterns("local.yaml"))
+    monkeypatch.setattr(config, "REPO_ROOT", tmp_path)
+    base, q = config.load_config(), config.load_config(tmp_path / "configs" / "qrisp.yaml")
     assert q["dataset"]["name"] == "qrisp" and q["dataset"]["scale"] == base["dataset"]["scale"]
     assert q["splits"]["test"] == ["AbandonedSchool", "SeaPort", "SpaceShipDemo"]
     assert q["splits"]["test_adapt_fraction"] == base["splits"]["test_adapt_fraction"]

@@ -540,7 +540,7 @@ of this list. Tick each box when its files are pushed; commit messages start wit
   run it, C runs the same commands after downloading the test scenes.
 - [x] (A, Dec 16: `results/qrisp/ablations/` + README) **A15. Ablations on dev** (row A15 below, 3 seeds each). Most important: no K
   (`a15_no_k`). Every command needs `--set probe null --set eval_every 0`.
-- [ ] **A11 + A12 final pass.** Fresh clone of `main` → clean environment → README → `pytest`.
+- [x] (A, Dec 16: from the unzipped zip in a new env, pytest 154 passed / 5 skipped, README §3 + §4 checked, 2 test fixes (no git in the zip; local.yaml), A10 dev score reproduced exactly; zip `outputs/submission.zip`, 6.1 MB) **A11 + A12 final pass.** Fresh clone of `main` → clean environment → README → `pytest`.
   Also check README section 4 (*Reproducing the numbers in the report*, new Dec 15): every command
   must at least start without an argument error (`--help`, or run it on mock where possible).
   Then build the zip with `python scripts/package_submission.py`. **Decided Dec 15: the zip contains

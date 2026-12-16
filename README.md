@@ -33,9 +33,12 @@ One build (torch 2.7.1 + CUDA 12.8) for all team GPUs; tested on Windows 11 with
 (6 GB, NVIDIA driver 555) and an RTX 5070 Laptop GPU (8 GB, driver 592.27; Blackwell needs this
 CUDA 12.8 build, older CUDA builds of torch do not run on it). Long trainings run on the RTX 5070.
 
-Clean-environment check (A11, Dec 14): a fresh clone + `conda env create -f environment.yml` on
-Windows 11 / RTX 5070 runs every mock row of §3 below; `pytest -q` gives 145 passed, 4 skipped
-(3 need QRISP on disk, 1 needs an Apple GPU). Two Windows tips:
+Clean-environment check (A11, final pass Dec 16): the unzipped submission
+(`scripts/package_submission.py`) + `conda env create -f environment.yml` on Windows 11 / RTX 5070
+runs every mock row of §3 and every command of §4 (on mock data, or `--help` for QRISP-only
+scripts); `pytest -q` gives 154 passed, 5 skipped (3 need QRISP on disk, 1 needs an Apple GPU, 1
+needs a git checkout). With QRISP, the committed `results/qrisp/a10/best.pt` reproduces the dev
+score exactly (26.98 dB / 0.880 / 0.127). Two Windows tips:
 - If packages installed with `pip install --user` shadow the env's own, run with user site-packages
   off: `set PYTHONNOUSERSITE=1` (cmd) or `$env:PYTHONNOUSERSITE=1` (PowerShell).
 - If a console shows garbled arrows (`→`) on a non-UTF-8 code page, `set PYTHONIOENCODING=utf-8`.
@@ -140,6 +143,12 @@ python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint results/qr
 python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint runs/a_narrow/best.pt --set lr 3e-5 --set steps 3000 --set seed 0 1 2 --set probe "{segments_every: 4}" --set eval_every 100 --oracle --name c9
 python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --set lr 1e-5 3e-5 1e-4 --set steps 3000 --set probe "{segments_every: 4}" --set eval_every 100 --set save_steps true --name q1
 python scripts/diagnostics/stage2_q_vs_quality.py --config configs/qrisp.yaml --run lr3e-5=runs/tune/q1/<run folder>/ScifiFacility --pretrained results/qrisp/a10/best.pt --every 2 --device cuda
+```
+Ablations of Stage 2 on dev (A15; `results/qrisp/ablations/`, one change each, scored at `last.pt`):
+```
+python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --set probe null --set eval_every 0 --set seed 0 1 2 --set target_blur null --name a15_no_k
+python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --set probe null --set eval_every 0 --set seed 0 1 2 --set reject_edges false --name a15_no_edges
+python scripts/tune_adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --set probe null --set eval_every 0 --set seed 0 1 2 --set future_offsets "[1]" --name a15_t1
 ```
 The adapted dev models of the tables are the `best_q.pt` of these runs, scored with `evaluate.py
 --split adapt_dev` (`tune_adapt.py` itself scores `last.pt`). Findings and all intermediate results:
