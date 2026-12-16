@@ -323,7 +323,7 @@ second segments, where most of the loss is (C's question):
   animated energy core, whose motion the MVs do not describe); smooth areas add 22 %.
 - **Depth test:** the wrongly rejected (`recoverable`) pixels explain little of it (11 % and 1 %).
 - **Pattern on all three scenes:** smooth areas get worse after adaptation (−0.21, −0.46, −0.44 dB over
-  the whole scene) and fine detail stays the same or improves (SeaPort +0.18 dB). This matches the
+  the whole scene) and fine detail changes little or improves (−0.02, +0.18, −0.08 dB). This matches the
   LPIPS gain and the PSNR loss, and the dev result (detail +0.20 dB, smooth −0.26 dB). The oracle
   improves smooth areas on every scene (+0.17 to +0.48 dB).
 - Failure crops of the adapted model: `outputs/b14/failure_<scene>_<region>_adapted.png` (not in git).

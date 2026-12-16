@@ -560,7 +560,7 @@ of this list. Tick each box when its files are pushed; commit messages start wit
   --oracle results/qrisp/a18/a18_oracle_test_s*.json --reference
   results/qrisp/eval/b11_pretrained_test_second_half.json --reference-label "A10 pretrained" --out
   results/qrisp/a18/table_a18`.
-- [x] (B, Dec 15: `results/qrisp/regions_test_h3_s0{.md,_deltas.md}`, summary in `results/qrisp/README.md` §B14 after adaptation. Answer: AbandonedSchool seg 1 → mostly **smooth** areas (75 % of the added error); SpaceShipDemo seg 1 → mostly the **changed** region (energy core, 65 %); wrongly rejected depth-test pixels only 11 % / 1 %. On all 3 scenes smooth areas lose 0.2–0.5 dB while detail stays or improves) **Region analysis of the test outputs** (B14 regions: no history / changed / detail /
+- [x] (B, Dec 15: `results/qrisp/regions_test_h3_s0{.md,_deltas.md}`, summary in `results/qrisp/README.md` §B14 after adaptation. Answer: AbandonedSchool seg 1 → mostly **smooth** areas (75 % of the added error); SpaceShipDemo seg 1 → mostly the **changed** region (energy core, 65 %); wrongly rejected depth-test pixels only 11 % / 1 %. On all 3 scenes smooth areas lose 0.2–0.5 dB while detail changes little or improves) **Region analysis of the test outputs** (B14 regions: no history / changed / detail /
   smooth) for adapted and oracle, seed 0 (checkpoints in `results/qrisp/h3/checkpoints_s0/`).
   Question from C: where does PSNR fall on AbandonedSchool and SpaceShipDemo (mostly their second
   segments: −0.30 / −0.23 dB)? Is it the "changed" region (wrong MVs, e.g. the SpaceShipDemo energy
@@ -599,6 +599,15 @@ is left outside the report except the final zip:
   `outputs/submission.zip` you built and checked on Dec 16. If any code changes after that, C will
   ask for one more build + unzip check (Dec 18–20).
 - *B:* nothing open. Keep `docs/report/data_evaluation.md` as the source for Data / Evaluation.
+  - (B, Dec 16) `data_evaluation.md` is updated: **A18 and A15 sections added**, result tables and gains
+    recomputed from the per-frame JSONs (all match). **C: please take the new version.** Wording corrected:
+    the oracle does train on test references; detail is not "same or better" everywhere (−0.02 / +0.18 /
+    −0.08 dB); the depth test is no longer called the most direct improvement (it explains little of the
+    test PSNR loss); SeaPort caption (stone pavement, not a wooden floor).
+  - New optional figure: `docs/report/figures/fig_test_segment_gains_both_models.png` (A10 + narrow).
+  - **A / C, small wording point in `results/qrisp/ablations/README.md`:** "No edge rejection halves the
+    linear-PSNR gain" is +0.124 → +0.080 dB, about one third less; the LPIPS difference is within the
+    seed spread. Also worth a sentence from A18: tdiff rises 14 % on SpaceShipDemo.
 - The report figures stay in git (`docs/report/figures/`, 4 MB), agreed Dec 16; the zip excludes PNGs.
 
 Fallbacks. H1 late: C tunes on SunTempleBush with the A9 checkpoint (held out in A9) and only
