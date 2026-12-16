@@ -330,3 +330,27 @@ second segments, where most of the loss is (C's question):
   The thin branches of AbandonedSchool stay blurred in all three models; the adapted rock texture is
   slightly sharper.
 
+
+## A18. Narrow model on the test scenes (`a18/table_a18.md`, `a18/a18_*.json`)
+
+Start model `a_narrow` (pretrained on the 3 SunTemple scenes, 20k steps), frozen H2 settings,
+nothing re-tuned; 3 seeds (A, Dec 16). Table (C, Dec 16):
+
+```
+python scripts/results_table.py --bicubic results/qrisp/eval/b11_bicubic_test_second_half.json --pretrained results/qrisp/a18/a18_pretrained_test.json --adapted results/qrisp/a18/a18_adapt_test_s*.json --oracle results/qrisp/a18/a18_oracle_test_s*.json --reference results/qrisp/eval/b11_pretrained_test_second_half.json --reference-label "A10 pretrained" --out results/qrisp/a18/table_a18
+```
+
+| Test, mean over scenes | PSNR | SSIM | LPIPS | tdiff |
+|---|---|---|---|---|
+| Pretrained (narrow) | 27.32 | 0.838 | 0.1814 | 2.05e-3 |
+| Adapted (3 seeds) | 27.20 ± 0.02 | 0.834 | 0.1742 ± 0.0028 | 2.13e-3 |
+| Oracle (3 seeds) | 27.51 ± 0.01 | 0.844 | 0.1688 ± 0.0002 | 1.99e-3 |
+| Gap Closed | −60 % (−0.12 of +0.19 dB) | | 57 ± 22 % | |
+
+- **LPIPS** improves on every scene (Gap Closed AbandonedSchool 137 %, SeaPort 17 %, SpaceShipDemo
+  72 %) and in 8 of 9 scene × seed runs (SeaPort seed 0: +0.0022).
+- **PSNR** rises on SeaPort only (+0.08 dB, every seed), falls on AbandonedSchool (−0.21) and
+  SpaceShipDemo (−0.22). The dev PSNR gain of this model (C9: +0.21 dB, 49 %) does not transfer.
+- **Headroom:** the oracle gains only +0.19 dB, although the narrow model is 0.57 dB below A10 on these
+  scenes: 130 training frames per segment do not close that difference even with references.
+- With A10 (H3) LPIPS improves in 9 of 9 scene × seed runs, so 17 of 18 over both models.

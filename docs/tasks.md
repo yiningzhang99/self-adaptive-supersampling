@@ -555,7 +555,7 @@ of this list. Tick each box when its files are pushed; commit messages start wit
   results/qrisp/eval/b11_pretrained_test_second_half.json --adapted results/qrisp/h3/h3_adapt_test_s*.json
   --oracle results/qrisp/h3/h3_oracle_test_s*.json --out results/qrisp/table_test` (with temporal
   columns). Fill the TBD rows of your Evaluation draft from it.
-- [ ] **Direction 1 test table** after A18: the same script with `--pretrained
+- [x] (C, Dec 16: `results/qrisp/a18/table_a18.{md,csv,json}`, summary in `results/qrisp/README.md` §A18) **Direction 1 test table** after A18: the same script with `--pretrained
   results/qrisp/a18/a18_pretrained_test.json --adapted results/qrisp/a18/a18_adapt_test_s*.json
   --oracle results/qrisp/a18/a18_oracle_test_s*.json --reference
   results/qrisp/eval/b11_pretrained_test_second_half.json --reference-label "A10 pretrained" --out
@@ -589,6 +589,17 @@ course requires these sections; owners:
 | Appendix: data processing and reproduction | A | Dec 17 |
 
 *C:* done Dec 15: README Stage 2 rows + section 4 (reproduction), zip with the agreed checkpoints. Then the report (Intro, Method, Implementation Details, Discussion); runs A18 instead of A if needed.
+
+**Status Dec 16 (C).** Every run, score, table and figure is in; the Dec 16 list is complete. Nothing
+is left outside the report except the final zip:
+- The LaTeX project is open. C collects all report material (own sections, B's
+  Data / Evaluation, A18, A15, figures, references) in one local markdown file and moves it into
+  LaTeX. A and B: paste or send your sections as before.
+- *A:* Related Work and the appendix (data processing and reproduction), Dec 17. Send C the zip
+  `outputs/submission.zip` you built and checked on Dec 16. If any code changes after that, C will
+  ask for one more build + unzip check (Dec 18–20).
+- *B:* nothing open. Keep `docs/report/data_evaluation.md` as the source for Data / Evaluation.
+- The report figures stay in git (`docs/report/figures/`, 4 MB), agreed Dec 16; the zip excludes PNGs.
 
 Fallbacks. H1 late: C tunes on SunTempleBush with the A9 checkpoint (held out in A9) and only
 re-checks the final settings on ScifiFacility; H2 stays Dec 10. Behind schedule overall: cut in
