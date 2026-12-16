@@ -525,7 +525,7 @@ PSNR 27.89 → 27.79, oracle 28.05; details in C's Discussion draft). The report
 of this list. Tick each box when its files are pushed; commit messages start with the task name.
 
 *A, in this order (GPU):*
-- [ ] **A18. Narrow model on the test scenes** (new, Dec 15). Why: the PSNR gain with headroom
+- [x] (A, Dec 16: 3 seeds, `results/qrisp/a18/`) **A18. Narrow model on the test scenes** (new, Dec 15). Why: the PSNR gain with headroom
   (Gap Closed 49 %, C9) was measured on the dev scene, where the settings were tuned. `a_narrow`
   has headroom on the test scenes too, so this checks that the result transfers. Same frozen H2
   settings, only the start model changes; each scene once per seed, nothing re-tuned. Seed 0
@@ -538,7 +538,7 @@ of this list. Tick each box when its files are pushed; commit messages start wit
   Score both runs with the command `adapt.py` prints, plus `--metrics psnr ssim lpips temporal`
   (as in A14). Commit the 3 JSONs (`runs/eval/a18_*.json`) to `results/qrisp/a18/`. If A cannot
   run it, C runs the same commands after downloading the test scenes.
-- [ ] **A15. Ablations on dev** (row A15 below, 3 seeds each). Most important: no K
+- [x] (A, Dec 16: `results/qrisp/ablations/` + README) **A15. Ablations on dev** (row A15 below, 3 seeds each). Most important: no K
   (`a15_no_k`). Every command needs `--set probe null --set eval_every 0`.
 - [ ] **A11 + A12 final pass.** Fresh clone of `main` → clean environment → README → `pytest`.
   Also check README section 4 (*Reproducing the numbers in the report*, new Dec 15): every command
