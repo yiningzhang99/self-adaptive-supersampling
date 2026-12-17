@@ -96,6 +96,7 @@ Layout and conventions: `docs/data_conventions.md`. 3 test scenes + 10 training 
 | Figures / videos | `python scripts/visualize.py crops\|video\|masks\|psnr-plot ...` (see the script docstring) | runs on mock + QRISP |
 | Gain per segment, adapted vs oracle | `python scripts/plot_segment_gains.py --group TITLE PRE.json "ADAPTED_s?.json" "ORACLE_s?.json" --out outputs/b10/gains.png` | runs on QRISP |
 | Errors by region + failure crops (B14) | `python scripts/failure_cases.py --config configs/qrisp.yaml --split test -m bicubic -m pretrained=results/qrisp/a10/best.pt --subject pretrained --out results/qrisp/regions_test_pretrained` | runs on QRISP |
+| Figure 3: windows with the largest LPIPS reduction | `python scripts/lpips_crops.py --config configs/qrisp.yaml` (CPU, about 10 min) | done |
 | Depth-test rejection diagnostic (B14) | `python scripts/diagnostics/depth_test_rejection.py --config configs/qrisp.yaml --out results/qrisp/depth_test_rejection` | runs on QRISP |
 | Stage 2 adaptation (one model per scene, no HR) | `python scripts/adapt.py --config configs/qrisp.yaml --checkpoint results/qrisp/a10/best.pt --split test [--seed S] [--run-name NAME]` (frozen settings: `adapt:` in `configs/qrisp.yaml`), then the score command it prints (`evaluate.py ... --checkpoint "runs/adapt/NAME/{scene}/best_q.pt"`: the lowest-Q checkpoint, chosen without HR) | runs on mock + QRISP (H3: `results/qrisp/h3/`) |
 | Oracle (reference fine-tuning, upper bound) | same as Stage 2 plus `--oracle`; scored at `last.pt` (printed) | runs on mock + QRISP |

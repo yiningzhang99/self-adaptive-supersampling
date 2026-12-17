@@ -555,6 +555,10 @@ of this list. Tick each box when its files are pushed; commit messages start wit
   results/qrisp/eval/b11_pretrained_test_second_half.json --adapted results/qrisp/h3/h3_adapt_test_s*.json
   --oracle results/qrisp/h3/h3_oracle_test_s*.json --out results/qrisp/table_test` (with temporal
   columns). Fill the TBD rows of your Evaluation draft from it.
+- [x] (B, Dec 17) **Report on Overleaf rewritten** as connected prose, all review comments resolved (commits `8a4a05c`, `84fa352`,
+  `c678a80` there). No measured value changed. Section 5.2 is now "LPIPS gains are consistent, PSNR gains are not"; Related Work has three
+  paragraphs; training settings and hardware moved to Appendix C; Figure 3 is new (`scripts/lpips_crops.py`). **A, C: please read your
+  sections once.** Before submission: `\shownotesfalse` in `main.tex`.
 - [x] (C, Dec 16: `results/qrisp/a18/table_a18.{md,csv,json}`, summary in `results/qrisp/README.md` §A18) **Direction 1 test table** after A18: the same script with `--pretrained
   results/qrisp/a18/a18_pretrained_test.json --adapted results/qrisp/a18/a18_adapt_test_s*.json
   --oracle results/qrisp/a18/a18_oracle_test_s*.json --reference

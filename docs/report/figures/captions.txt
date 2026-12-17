@@ -21,3 +21,6 @@ fig_failure_SpaceShipDemo_changed.png
 
 fig_test_segment_gains_both_models.png  (use this one or fig_test_segment_gains.png, not both)
   Test scenes (5 segments; #1 / #2 = first / second segment of a scene): gain over the pretrained model per segment, adapted vs oracle, mean over 3 seeds. Top: main network; bottom: narrow network (SunTemple only). LPIPS improves in all 5 segments for both models; PSNR improves in 1 / 5 (main) and 2 / 5 (narrow).
+
+fig_crops_lpips.png  (Figure 3 of the report; scripts/lpips_crops.py)
+  AbandonedSchool and SpaceShipDemo, frame 225, seed 0: the 128 px window with the largest LPIPS reduction from pretrained to adapted (chosen by this rule, not by eye). Numbers: spatial LPIPS averaged over the window. LPIPS falls in 98 % (AbandonedSchool) and 97 % (SpaceShipDemo) of all windows (stride 32). The earlier fig_crops_AbandonedSchool.png is now in the appendix.
